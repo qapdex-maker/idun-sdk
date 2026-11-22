@@ -115,6 +115,9 @@ def cmd_login(args) -> int:
     if not p.needs_key:
         print(R.status("ok", f"{p.id} needs no API key ({p.notes or 'local'})."))
         return 0
+    if p.id == "azure":
+        print(R.status("info", "Foundry Agent Service uses Entra (`idun login`); "
+                       "this key is for data-plane inference only."))
     import getpass
     prompt = f"{p.label} key ({p.env_key}): "
     token = getpass.getpass(prompt)

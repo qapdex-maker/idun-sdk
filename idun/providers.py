@@ -165,9 +165,11 @@ REGISTRY: tuple[Provider, ...] = (
         # No tenant baked in: configure with IDUN_BASE / IDUN_PROJECT.
         base="https://<resource>.services.ai.azure.com",
         default_model="model-router",
-        env_keys=("IDUN_TOKEN", "AZURE_TOKEN"),
+        env_keys=("IDUN_AZURE_KEY", "AZURE_API_KEY", "IDUN_TOKEN", "AZURE_TOKEN"),
         models=("model-router",),
-        notes="Set IDUN_BASE + IDUN_PROJECT; Entra device-code via `idun login`.",
+        notes=("Set IDUN_BASE + IDUN_PROJECT; Entra device-code via `idun login`. "
+               "Foundry Agent Service requires Entra; an API key only works for "
+               "data-plane inference. IDUN_TOKEN/AZURE_TOKEN are legacy aliases."),
         transport="azure",
         verified=True,  # Azure AI Foundry client, used in production
     ),
@@ -496,7 +498,10 @@ def credential_status(p: Provider) -> str:
     """Human-readable credential state: env / file / keyring / none / n-a."""
     for key in p.env_keys:
         if os.environ.get(key):
-            return f"env:{key}"
+            # Generic Azure names predate per-provider keys. Keep them working,
+            # but never present them as a normal, provider-specific credential.
+            legacy = " (legacy)" if key in ("IDUN_TOKEN", "AZURE_TOKEN") else ""
+            return f"env:{key}{legacy}"
     if os.path.exists(p.token_file):
         return "file"
     try:
@@ -1028,17 +1033,11 @@ def complete(pid: str, prompt: str, *, model: str = "", system: str = "",
     """
     p = get_provider(pid)
     model = model or p.resolved_model()
-    token = resolve_credential(p)
-    if p.needs_key and not token:
-        env_hint = p.env_key or "the provider key"
-        raise RuntimeError(
-            f"{p.id}: no credential. Set {env_hint} or run "
-            f"`idun login --provider {p.id}`.")
-
     if p.transport == "azure":
-        # Azure Foundry keeps its own client (tool-agent trace, Entra auth).
-        # It does not take `images`/`tools` from this path; the agent tool
-        # trace is surfaced via the dedicated IdunClient instead.
+        # Foundry Agent Service accepts Entra ID only (Microsoft's auth matrix:
+        # basic inference allows API keys, the agents service does not). Do not
+        # resolve or require an API key here: the previous code checked one and
+        # then ignored it, which implied a key could drive this path.
         from idun.client import IdunClient  # local import: heavier deps
         res = IdunClient().complete(prompt, max_output_tokens=max_tokens)
         text = res.text
@@ -1048,6 +1047,13 @@ def complete(pid: str, prompt: str, *, model: str = "", system: str = "",
             return _one()
         return Completion(text=text, model=model, provider=p.id,
                           raw={"steps": len(getattr(res, "steps", []))})
+
+    token = resolve_credential(p)
+    if p.needs_key and not token:
+        env_hint = p.env_key or "the provider key"
+        raise RuntimeError(
+            f"{p.id}: no credential. Set {env_hint} or run "
+            f"`idun login --provider {p.id}`.")
 
     # Cache lookup (non-stream only; streaming is not cached).
     cache_key = None
