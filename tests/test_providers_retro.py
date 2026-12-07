@@ -129,7 +129,7 @@ def test_extract_usage_variants():
 def test_complete_returns_normalized_completion(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "k")
 
-    def fake_post(url, body, headers, timeout):
+    def fake_post(url, body, headers, timeout, **_kw):
         assert url.endswith("/chat/completions")
         assert headers["Authorization"] == "Bearer k"
         assert body["model"] == "test-model"
@@ -148,7 +148,7 @@ def test_complete_passes_system_prompt(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "k")
     seen = {}
 
-    def fake_post(url, body, headers, timeout):
+    def fake_post(url, body, headers, timeout, **_kw):
         seen.update(body)
         return {"choices": [{"message": {"content": "x"}}]}
 
@@ -162,7 +162,7 @@ def test_anthropic_uses_x_api_key(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "ak")
     seen = {}
 
-    def fake_post(url, body, headers, timeout):
+    def fake_post(url, body, headers, timeout, **_kw):
         seen["url"] = url
         seen["headers"] = headers
         return {"content": [{"type": "text", "text": "ok"}]}
@@ -178,7 +178,7 @@ def test_anthropic_uses_x_api_key(monkeypatch):
 def test_http_error_is_wrapped(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "k")
 
-    def boom(url, body, headers, timeout):
+    def boom(url, body, headers, timeout, **_kw):
         raise RuntimeError("HTTP 429 from x: rate limited")
 
     monkeypatch.setattr(P, "_post_json", boom)

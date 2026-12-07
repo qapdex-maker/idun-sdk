@@ -94,7 +94,7 @@ def test_cli_login_saves_via_provider_registry(monkeypatch, tmp_path, capsys):
     # saver only proved "it was called", hiding a broken write path.
     import idun.providers as P
     monkeypatch.setattr(P, "CONFIG_DIR", str(tmp_path))
-    monkeypatch.setattr("sys.stdin", __import__("io").StringIO("hf_secret\n"))
+    monkeypatch.setattr("getpass.getpass", lambda prompt="": "hf_secret")
     cli.cmd_login(argparse.Namespace(backend="hf"))
     token_file = tmp_path / "hf.token"
     assert token_file.is_file(), "login did not persist the hf token"

@@ -547,6 +547,9 @@ def _sanitize_error_body(body: str) -> str:
     body = re.sub(r"(?i)\b(sk|pk|api[_-]?key|token|secret)[=:\s]+[^\s\"',}]+",
                   r"\1=<redacted>", body)
     body = re.sub(r"\bpypi-[A-Za-z0-9._\-]{8,}", "<redacted>", body)
+    # OpenAI keys are `sk-...` / `sk-proj-...`. They have no `key=` prefix in
+    # echoed provider bodies, so the generic rule above never matched them.
+    body = re.sub(r"\bsk-(?:proj-)?[A-Za-z0-9._\-]{8,}", "<redacted>", body)
     return body
 
 
@@ -611,6 +614,33 @@ def cache_put(key: str, data: dict) -> None:
 _RETRYABLE = {429, 500, 502, 503, 504}
 
 
+class ProviderHTTPError(RuntimeError):
+    """Provider HTTP failure that keeps its status/headers for retry logic.
+
+    Plain RuntimeError used to lose both; with_retry then never saw a 429 from
+    _post_json and genuine rate limits were never retried.
+    """
+
+    def __init__(self, code, url, detail, headers=None, quota=False):
+        super().__init__(f"HTTP {code} from {url}: {detail}")
+        self.code = code
+        self.url = url
+        self.detail = detail
+        self.headers = headers or {}
+        self.quota = quota
+
+
+def _is_quota_error(raw_body: str, code: int) -> bool:
+    """429 can mean rate limit or exhausted credits; only the latter is fatal."""
+    if code != 429:
+        return False
+    low = raw_body.lower()
+    return any(marker in low for marker in (
+        "insufficient_quota", "no credits", "out of credits",
+        "billing hard limit", "exceeded your current quota",
+    ))
+
+
 def _backoff_sleep(attempt: int, retry_after: float | None) -> float:
     """Seconds to wait before retry ``attempt`` (0-based)."""
     if retry_after is not None:
@@ -631,14 +661,17 @@ def with_retry(fn, *, retries: int = 3):
     for attempt in range(retries + 1):
         try:
             return fn()
-        except urllib.error.HTTPError as e:
-            if e.code not in _RETRYABLE or attempt == retries:
+        except (urllib.error.HTTPError, ProviderHTTPError) as e:
+            if (e.code not in _RETRYABLE or attempt == retries
+                    or getattr(e, "quota", False)):
                 raise
             retry_after = None
             try:
-                ra = e.headers.get("Retry-After") if e.headers else None
-                if ra:
-                    retry_after = float(ra)
+                hdrs = e.headers
+                if hdrs is not None and hasattr(hdrs, "get"):
+                    ra = hdrs.get("Retry-After") if hdrs else None
+                    if ra:
+                        retry_after = float(ra)
             except (TypeError, ValueError):
                 retry_after = None
             last_exc = e
@@ -647,7 +680,8 @@ def with_retry(fn, *, retries: int = 3):
     raise last_exc or RuntimeError("retry loop exited without result")
 
 
-def _post_json(url: str, body: dict, headers: dict, timeout: int) -> dict:
+def _post_json(url: str, body: dict, headers: dict, timeout: int,
+               provider_id: str = "") -> dict:
     _require_http_url(url)
     req = urllib.request.Request(
         url, data=json.dumps(body).encode("utf-8"), headers=headers,
@@ -656,9 +690,25 @@ def _post_json(url: str, body: dict, headers: dict, timeout: int) -> dict:
         with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
             return json.loads(resp.read())
     except urllib.error.HTTPError as e:
-        detail = _sanitize_error_body(
-            e.read().decode("utf-8", "replace")[:400])
-        raise RuntimeError(f"HTTP {e.code} from {url}: {detail}") from e
+        raw = e.read().decode("utf-8", "replace")[:400]
+        detail = _sanitize_error_body(raw)
+        quota = _is_quota_error(raw, e.code)
+        if quota:
+            if provider_id == "openai":
+                detail = (
+                    "OpenAI account has no credits. Add credits at "
+                    "https://platform.openai.com/settings/organization/billing "
+                    "or use another provider."
+                )
+            else:
+                label = provider_id or "provider"
+                detail = (
+                    f"{label} account has no credits (quota exhausted, "
+                    f"HTTP 429). Add credits to the {label} account "
+                    "or use another provider."
+                )
+        hdrs = dict(e.headers.items()) if e.headers else {}
+        raise ProviderHTTPError(e.code, url, detail, hdrs, quota) from e
     except urllib.error.URLError as e:
         raise RuntimeError(f"cannot reach {url}: {e.reason}") from e
 
@@ -681,7 +731,7 @@ def _call_openai(p: Provider, prompt: str, model: str, token: str, *,
         if tool_choice is not None:
             body["tool_choice"] = tool_choice
     return _post_json(f"{p.resolved_base().rstrip('/')}/chat/completions",
-                      body, headers, timeout)
+                      body, headers, timeout, provider_id=p.id)
 
 
 def _stream_openai(p: Provider, model: str, token: str, messages: list[dict],
@@ -781,7 +831,7 @@ def _call_anthropic(p: Provider, prompt: str, model: str, token: str, *,
         if tool_choice is not None:
             body["tool_choice"] = tool_choice
     return _post_json(f"{p.resolved_base().rstrip('/')}/messages",
-                      body, headers, timeout)
+                      body, headers, timeout, provider_id=p.id)
 
 
 def _anthropic_tool(t: dict) -> dict:
@@ -814,7 +864,7 @@ def _call_hf(p: Provider, prompt: str, model: str, token: str, *,
                            "temperature": temperature,
                            "return_full_text": False}}
     return _post_json(f"{p.resolved_base().rstrip('/')}/{model}",
-                      body, headers, timeout)
+                      body, headers, timeout, provider_id=p.id)
 
 
 def _build_messages(system: str, prompt: str,

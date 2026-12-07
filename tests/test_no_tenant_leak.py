@@ -200,7 +200,7 @@ def test_hf_transport_prepends_system_prompt(monkeypatch):
     """
     captured = {}
 
-    def fake_post(url, body, headers, timeout):
+    def fake_post(url, body, headers, timeout, **_kw):
         captured["body"] = body
         # emulate an OpenAI-style response
         return {"choices": [{"message": {"content": "ok"}}]}

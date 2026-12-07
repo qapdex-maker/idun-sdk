@@ -3,7 +3,7 @@
 
 Usage:
   idun wizard                 # universal first-run setup (any user, any backend)
-  idun login  --backend hf    # store backend credentials
+  idun login  --backend hf|openai  # store backend credentials
   idun status                 # show active backend + credential state
   idun chat  --backend openai "your prompt"   # print final answer
   idun chat                              # live interactive session (REPL)
@@ -15,6 +15,7 @@ Stdlib-only; each backend has its own credential file (no single secret).
 from __future__ import annotations
 
 import argparse
+import getpass
 import os
 import sys
 import time
@@ -90,10 +91,22 @@ def cmd_login(args):
         do_login()
         return
     if backend == "hf":
-        tok = input("Hugging Face token (hf_...): ").strip()
+        tok = getpass.getpass("Hugging Face token (hf_...): ").strip()
         if tok:
             _save_backend_token("hf", tok)
             UI.ok("saved -> ~/.idun/hf.token")
+        return
+    if backend == "openai":
+        # The parser advertises this path; without a branch every documented
+        # setup ended in "login not supported" and the user had no OpenAI key.
+        # Prompt without echo, and reuse the registry saver so the key lands
+        # only in ~/.idun/openai.token (0600), never in openrouter/azure files.
+        tok = getpass.getpass("OpenAI API key (sk-...): ").strip()
+        if tok:
+            path = _save_backend_token("openai", tok)
+            UI.ok(f"saved -> {path}")
+        else:
+            UI.err("empty key, nothing stored.")
         return
     if backend == "github":
         # Previously this asked for a GitHub PAT and stored it in

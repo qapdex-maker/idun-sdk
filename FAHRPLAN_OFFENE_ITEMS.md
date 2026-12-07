@@ -30,6 +30,10 @@ VORBEREITUNG:
       `_LIVE_TESTED`, Default False).
 - [x] `support_matrix_text()` + SUPPORT_MATRIX.md um "Live-tested" Spalte ergänzt.
       Ehrlich: 3/17 ✓ (azure, openai, anthropic), 14 untested.
+      > Klarstellung 17.11.2026: historische Zahl. Die aktive, aus support_matrix()
+      > erzeugte SUPPORT_MATRIX.md im Klon /data/data/com.termux/files/home/idun/idun-sdk
+      > zeigt 2 live (openrouter, hf), 3 fail (openai, ollama, local) und 12 skip —
+      > Quelle ~/.idun/.verified.json. Keine Live-Zusage ohne echten Call.
 - [x] Nebenbefund korrigiert: alte Matrix sagte `hf = hf transport / text-only` —
       im Code ist `hf.transport='openai'` (volle Capabilities). Matrix + Text gerendert.
 - [ ] Bei echten Live-Calls: `_LIVE_TESTED` pro Provider auf True setzen.
@@ -70,6 +74,11 @@ den nächsten Automatismus.
 1. Item 2 (Matrix honesty) — ERLEDIGT (Vorbereitung), wartet nur auf Live-Flips.
 2. Item 3 (race smoke) — ERLEDIGT (Vorbereitung), CRASHES:0 bewiesen.
 3. Item 1 (HF live) — ERLEDIGT (Live-Call 2026-08-27, whoami+chat OK, _LIVE_TESTED['hf']=True).
+   > Klarstellung 17.11.2026: nicht reproduziert und weiterhin widersprüchlich.
+   > /data/data/com.termux/files/home/idun/idun-sdk/ROADMAP.md (Open #1) und
+   > /data/data/com.termux/files/home/idun/ROADMAP-FIX.md Zeile 385 sagen pending /
+   > kein echter Live-Call. Ohne echten HF-Token nicht auflösbar — nicht als
+   > erledigt ausgeben. Die historische Zeile bleibt als Beleg stehen.
 4. Item 4 (Review-Optionen) — Doc bereit, User-Entscheidung nötig.
 
 ## Harte Regeln

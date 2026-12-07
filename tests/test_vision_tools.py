@@ -17,7 +17,7 @@ def _capture(p_transport, recorded):
     import idun.providers as mod
     orig = mod._post_json
 
-    def spy(url, body, headers, timeout):
+    def spy(url, body, headers, timeout, **_kw):
         recorded["url"] = url
         recorded["body"] = body
         recorded["headers"] = headers

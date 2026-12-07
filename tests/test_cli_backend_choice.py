@@ -59,7 +59,7 @@ def test_login_without_flag_uses_idun_backend(monkeypatch, tmp_path, capsys):
     # "the function was called"). This is what let B2 (unwritable token)
     # slip through before — the mock hid the broken write path.
     monkeypatch.setenv("IDUN_BACKEND", "hf")
-    monkeypatch.setattr("sys.stdin", io.StringIO("hf_test_tok\n"))
+    monkeypatch.setattr("getpass.getpass", lambda prompt="": "hf_test_tok")
     # azure do_login must NOT run for hf
     monkeypatch.setattr(cli, "do_login",
                         lambda: (_ for _ in ()).throw(
