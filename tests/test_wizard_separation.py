@@ -39,14 +39,14 @@ def isolated(tmp_path, monkeypatch):
     return d
 
 
-def _run(args, inp: str, fn):
+def _run(args, inp: str, fn, token: str = ""):
     """Run wizard fn with faked TTY stdin, return (rc, stdout)."""
     buf = io.StringIO(inp)
     out = io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
         with mock.patch("sys.stdin", buf), \
              mock.patch("sys.stdin.isatty", return_value=True), \
-             mock.patch("getpass.getpass", return_value=""):
+             mock.patch("getpass.getpass", return_value=token):
             rc = fn(args)
     return rc, out.getvalue()
 
@@ -107,3 +107,28 @@ def test_no_shared_unified_wizard_symbol():
     assert idun_cli.cmd_wizard is not idun_multi.cmd_wizard, (
         "idun wizard and idun-multi wizard must not share an implementation"
     )
+
+
+def test_idun_multi_wizard_can_correct_stored_token(isolated, monkeypatch):
+    """Re-running the wizard must allow replacing a stored key.
+
+    Real-device repro: the wizard only prompted for a token when none was
+    stored, so a mistyped/rotated key could never be corrected there; the
+    stale token silently survived every later wizard run.
+    """
+    from idun_multi import cmd_wizard as mw
+    from idun.providers import REGISTRY
+
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_TOKEN", raising=False)
+    monkeypatch.delenv("IDUN_TOKEN", raising=False)
+    selection = str([p.id for p in REGISTRY].index("openai") + 1) + "\n"
+
+    rc, _out = _run([], selection, mw, token="tok-one")
+    assert rc == 0
+    tok = isolated / "openai.token"
+    assert tok.read_text(encoding="utf-8") == "tok-one"
+
+    rc, _out = _run([], selection, mw, token="tok-two")
+    assert rc == 0
+    assert tok.read_text(encoding="utf-8") == "tok-two"

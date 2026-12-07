@@ -914,17 +914,27 @@ def cmd_wizard(args) -> int:
     p = provs[idx]
     UI.info(f"selected {p.id}")
 
-    if p.needs_key and credential_status(p) == "none":
-        import getpass
-        try:
-            tok = getpass.getpass(f"  {p.env_key}: ").strip()
-        except (EOFError, KeyboardInterrupt):
-            tok = ""
-        if tok:
-            save_credential(p, tok)
-            UI.ok("credential stored (0600).")
-        else:
-            UI.info("no key stored — set it later via `idun-multi login`.")
+    if p.needs_key:
+        status = credential_status(p)
+        # Env keys win over files, so there is nothing to prompt for there.
+        # A stored file/keyring key is re-prompted: Enter keeps it, a new
+        # entry replaces it (save_credential overwrites atomically). Without
+        # this a mistyped key could never be corrected via the wizard.
+        if status == "none" or status in ("file", "keyring"):
+            import getpass
+            prompt = (f"  {p.env_key}: " if status == "none"
+                      else f"  {p.env_key} (Enter = keep stored key): ")
+            try:
+                tok = getpass.getpass(prompt).strip()
+            except (EOFError, KeyboardInterrupt):
+                tok = ""
+            if tok:
+                save_credential(p, tok)
+                UI.ok("credential stored (0600).")
+            elif status == "none":
+                UI.info("no key stored — set it later via `idun-multi login`.")
+            else:
+                UI.info("keeping the stored credential.")
 
     C.write_config({"defaults": {"provider": p.id}})
     UI.ok(f"wrote default provider '{p.id}' to {C.CONFIG_PATH}")
