@@ -245,10 +245,13 @@ REGISTRY: tuple[Provider, ...] = (
         id="gemini",
         label="Google Gemini (OpenAI-compat)",
         base="https://generativelanguage.googleapis.com/v1beta/openai",
-        default_model="gemini-2.0-flash",
+        default_model="gemini-2.5-flash",
         env_keys=("GEMINI_API_KEY", "GOOGLE_API_KEY"),
-        models=("gemini-2.0-flash", "gemini-2.5-pro"),
+        models=("gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"),
         free_tier=True,
+        notes="Google AI Studio API key (GEMINI_API_KEY or GOOGLE_API_KEY) "
+              "via the OpenAI-compatible endpoint; API keys have no web/OAuth "
+              "login flow (Vertex/ADC would be a separate provider).",
     ),
     Provider(
         id="xai",
