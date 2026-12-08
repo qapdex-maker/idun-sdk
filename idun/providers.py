@@ -662,8 +662,12 @@ def with_retry(fn, *, retries: int = 3):
         try:
             return fn()
         except (urllib.error.HTTPError, ProviderHTTPError) as e:
-            if (e.code not in _RETRYABLE or attempt == retries
-                    or getattr(e, "quota", False)):
+            # Only ProviderHTTPError carries .quota. Never getattr() it on a
+            # raw HTTPError: on Python 3.8/3.9 HTTPError.__getattr__ delegates
+            # to the underlying file and raises KeyError('file') instead of
+            # AttributeError, which would escape the retry handling entirely.
+            quota = isinstance(e, ProviderHTTPError) and e.quota
+            if (e.code not in _RETRYABLE or attempt == retries or quota):
                 raise
             retry_after = None
             try:

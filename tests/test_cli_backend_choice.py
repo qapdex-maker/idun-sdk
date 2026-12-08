@@ -4,7 +4,6 @@ IDUN_BACKEND / IDUN_PROVIDER, not silently force the azure/Foundry login.
 Fix in v0.2.3: --backend default changed from "azure" to None, and _client/_run
 resolve the real backend from the environment before falling back to azure.
 """
-import io
 import os
 
 import idun_cli as cli

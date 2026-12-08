@@ -111,6 +111,34 @@ def test_with_retry_backs_off_on_429(monkeypatch):
     assert sleeps[0] >= 1.0 and sleeps[1] >= 2.0
 
 
+def test_with_retry_never_probes_quota_attr_on_plain_http_error(monkeypatch):
+    # Python 3.8/3.9 HTTPError.__getattr__ delegates unknown attributes to
+    # the underlying file and raises KeyError('file') instead of
+    # AttributeError, so getattr(e, "quota", False) blew up there (CI run
+    # 47944834299). with_retry must only consult .quota on ProviderHTTPError.
+    import io
+    import urllib.error
+
+    class GrumpyHTTPError(urllib.error.HTTPError):
+        def __getattr__(self, name):
+            if name.startswith("__"):
+                raise AttributeError(name)
+            raise KeyError(name)
+
+    sleeps = []
+    monkeypatch.setattr(P.time, "sleep", lambda s: sleeps.append(s))
+    calls = {"n": 0}
+
+    def flaky():
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise GrumpyHTTPError("url", 429, "rate", {}, io.BytesIO(b""))
+        return "ok"
+
+    assert with_retry(flaky, retries=2) == "ok"
+    assert calls["n"] == 2
+
+
 def test_with_retry_gives_up_on_non_retryable(monkeypatch):
     import urllib.error
     monkeypatch.setattr(P.time, "sleep", lambda s: None)
