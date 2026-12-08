@@ -81,6 +81,35 @@ den nächsten Automatismus.
    > erledigt ausgeben. Die historische Zeile bleibt als Beleg stehen.
 4. Item 4 (Review-Optionen) — Doc bereit, User-Entscheidung nötig.
 
+## Nachtrag 08.12.2026 (Session nach dem 07.12.)
+
+Erledigt und gepusht (main @ 4252715, CI-Laeufe 177-179 gruen, 350 Tests lokal Exit 0):
+- 367a547: fehlender `idun login --backend openai`-Zweig ergaenzt (getpass, eigene
+  Token-Datei); ProviderHTTPError mit Quota-Erkennung (429-Guthabenabbau ohne
+  Retry, echte Rate-Limits weiter mit Retry); nackte sk-/sk-proj-Keys in
+  Fehlertexten redaktiert.
+- 3de210f: Multi-Wizard fragt jetzt auch bei vorhandenem Token nach (Enter =
+  behalten, Eingabe ersetzt). Vorher war ein falscher Key im Wizard
+  unkorrigierbar. Config-Sektionen der beiden Wizards stoeren sich dagegen
+  nachweislich nicht (Sequenz in isolierter Umgebung nachgestellt).
+- 667fc44: CI-Fix. Ruff F401 (ungenutztes io nach getpass-Umstellung) und
+  with_retry-KeyError auf Python 3.8/3.9 (getattr auf HTTPError loest dort
+  __getattr__-Delegation an die Datei aus -> KeyError 'file'; jetzt
+  isinstance-Check auf ProviderHTTPError).
+- ea4a0f7: Google ist Provider `gemini` (kein Duplikat `google` noetig);
+  Default-Modell gemini-2.5-flash, 4 Transport-/Login-Tests.
+- 4252715: SUPPORT_MATRIX.md nach Live-Verify neu gerendert.
+
+Live-Stand 08.12.2026 (ersetzt die widerspruechlichen HF-Angaben oben):
+openrouter ok (395 ms, frisch verifiziert). hf FAIL HTTP 401 - der
+hinterlegte Token ist ungueltig (der 29.09.-OK-Stand war echt, der Token
+ist seitdem ungueltig geworden); naechster Schritt ist Token-Erneuerung,
+kein Code-Problem. openai fail, wartet auf Guthaben-Aufladung (Nutzer).
+gemini noch ohne Key (Setup: `idun-multi login --provider gemini`).
+
+Aktueller Gesamtstand und naechste Schritte:
+`/data/data/com.termux/files/home/idun/IDUN-PROJEKTSTAND.md`.
+
 ## Harte Regeln
 - Push GitHub + PyPI NUR auf Auftrag ("Bescheid"). PyPI nie allein ohne GitHub-Push.
 - GitHub = Wahrheit. Tests lokal grün (pytest exit 0) vor jedem Push.
