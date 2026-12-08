@@ -15,7 +15,7 @@ Per-provider capability matrix. **Generated from the transports actually impleme
 | `gemini` | openai | ✓ | ✓ | ✓ | ✓ | — | ⊘ skip |
 | `xai` | openai | ✓ | ✓ | ✓ | ✓ | — | ⊘ skip |
 | `nous` | openai | ✓ | ✓ | ✓ | ✓ | — | ⊘ skip |
-| `hf` | openai | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ live |
+| `hf` | openai | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ fail |
 | `ollama` | openai | ✓ | ✓ | ✓ | ✓ | — | ✗ fail |
 | `local` | openai | ✓ | ✓ | ✓ | ✓ | — | ✗ fail |
 | `perplexity` | openai | ✓ | ✓ | ✓ | ✓ | — | ⊘ skip |
