@@ -1,0 +1,74 @@
+# IDUN ONE L1 — RKLLM-Workflow (HER-7)
+
+Vorbereitung für lokale 1–4B-Inferenz auf RK3576/Sige5: HF-Modell →
+`.rkllm` auf x86, Deployment und Messplan auf dem Gerät. Stand 2026-12-19.
+
+## Status
+
+- **Umgesetzt:** Konvertierungsskript, Doku, Benchmark-Plan, CPU-Referenz.
+- **Getestet:** Skript mit fake RKLLM-Toolkit (Orchestrierung, Manifest,
+  SHA-256, Validierungen) und x86-llama.cpp-CPU-Benchmark (23–25 tok/s für
+  Qwen2.5-1.5B Q4_K_M, 4 Kerne).
+- **Offen:** echter Konvertierungslauf mit echtem Toolkit/Modell, NPU-
+  Inferenz und Sige5-Messung (Hardware/Toolkit nicht in dieser Umgebung).
+  Kein `.rkllm` und keine NPU-Zahl wird hier behauptet.
+
+## Dateien
+
+- `L1_RKLLM_PREPARATION.md` — vollständiger Plan: Ziele, Quellen/Messwerte,
+  Toolchain, Skript, Deployment, Benchmark-Matrix, CPU-Fallback, Risiken,
+  Checkliste.
+- `scripts/rkllm_convert.py` — Konverter: Dry-Run, Validierung,
+  load/build/export, Manifest mit SHA-256.
+- `tests/test_rkllm_convert.py` — Tests mit fake RKLLM-Toolkit.
+- `docs/idun-one/bench/run_cpu_bench.sh` — drei llama.cpp-Läufe und Tokens/s-Ausgabe.
+- `docs/idun-one/bench/cpu_fallback.md` — x86-Messung, Reproduktion, Sige5-Plan.
+
+## Quick Start
+
+Dry-Run (ohne Toolkit/Modell-Gebrauch, prüft Pfade/Daten):
+
+```bash
+cd /pfad/zu/idun-sdk
+python3 scripts/rkllm_convert.py \
+  --model /pfad/zu/Qwen2.5-1.5B-Instruct \
+  --dataset /pfad/zu/data_quant.json \
+  --output /tmp/out.rkllm \
+  --dry-run
+```
+
+Echter Lauf (x86_64 Ubuntu, Python 3.10–3.12, RKLLM-Toolkit installiert):
+
+```bash
+python3 scripts/rkllm_convert.py \
+  --model /pfad/zu/Qwen2.5-1.5B-Instruct \
+  --dataset /pfad/zu/data_quant.json \
+  --output /tmp/out.rkllm \
+  --platform RK3576 --dtype W4A16 --cores 2 --optimization-level 0
+```
+
+Tests:
+
+```bash
+python3 -m pytest tests -q
+```
+
+CPU-Referenz (x86, 4 Kerne):
+
+```bash
+docs/idun-one/bench/run_cpu_bench.sh \
+  /pfad/zu/qwen15.gguf 4 64 "<prompt>"
+```
+
+Das Skript nimmt `llama-cli` aus PATH oder `LLAMA_CLI=/pfad/zu/llama-cli`.
+
+## Nächste Schritte
+
+1. Sige5/BPI-M5 Pro beschaften (HER-4) — Voraussetzung für die NPU-Messung.
+2. Echten Conversion-Host mit Toolchain v1.3.1 einrichten, Dry-Run prüfen.
+3. 1,5B/1,8B W4A16/RK3576 konvertieren, Manifest/Hash prüfen.
+4. Auf Sige5 deployen, Smoke-Test, NPU vs. CPU mit denselben Prompts messen.
+5. Ergebnis/Entscheidung in Linear HER-7 festhalten; erst dann L1 in die
+   idun-sdk-Runtime verdrahten.
+
+Details, Quellen und Grenzen: `docs/idun-one/L1_RKLLM_PREPARATION.md`.
