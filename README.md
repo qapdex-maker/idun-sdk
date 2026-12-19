@@ -4,7 +4,7 @@
 [![Python](https://img.shields.io/pypi/pyversions/idun-sdk)](https://pypi.org/project/idun-sdk/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/qapdex-maker/idun-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/qapdex-maker/idun-sdk/actions/workflows/ci.yml)
-[![Offline tests](https://img.shields.io/badge/tests-384%20offline-brightgreen.svg)](https://github.com/qapdex-maker/idun-sdk/actions)
+[![Offline tests](https://img.shields.io/badge/tests-387%20offline-brightgreen.svg)](https://github.com/qapdex-maker/idun-sdk/actions)
 [![Providers](https://img.shields.io/badge/providers-17-blue.svg)](./SUPPORT_MATRIX.md)
 [![Docs](https://img.shields.io/badge/docs-GitMCP-blue.svg)](https://gitmcp.io/qapdex-maker/idun-sdk)
 [![GitHub](https://img.shields.io/badge/source-qapdex--maker%2Fidun--sdk-black?logo=github)](https://github.com/qapdex-maker/idun-sdk)
@@ -28,7 +28,8 @@ keys.
   console), and `idun-mcp` (MCP server).
 - **Tenant-agnostic:** `~/.idun/config.toml` plus per-provider token files
   (`0600`); environment variables override the file.
-- **Offline first:** 384 tests, no network/API keys required; CI covers
+- **Offline first:** 387 offline tests (clean local run; CI matrix runs the
+  same suite), no network/API keys required; CI covers
   Python 3.9–3.14 and ruff 0.15.10.
 - **Portable:** stdlib-only at runtime, including Termux/Android; CI runs on
   Ubuntu, and local device tests cover the Android/Termux path.
