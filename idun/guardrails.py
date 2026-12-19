@@ -103,6 +103,16 @@ def _append_audit(path: str, record: dict) -> None:
             pass  # e.g. restrictive filesystem; the log stays local
 
 
+def append_audit_log(path: str, record: dict) -> None:
+    """Public JSONL-append shared by guardrails and the L0 watcher link.
+
+    Same discipline as the credential store: create-on-first-write 0600,
+    one JSON object per line, no secrets in the record (callers decide
+    the fields; the redaction rule lives in them).
+    """
+    _append_audit(path, record)
+
+
 def run_action(
     name: str,
     fn: Optional[Callable[..., Any]] = None,
@@ -194,6 +204,7 @@ __all__ = [
     "STATUS_DRY_RUN",
     "STATUS_ERROR",
     "ActionResult",
+    "append_audit_log",
     "audit_path",
     "run_action",
 ]

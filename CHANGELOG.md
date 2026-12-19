@@ -22,6 +22,30 @@ anything unconfirmed.
 - 12 offline tests (`tests/test_guardrails.py`); verified native and
   under emulated Debian/ARM64 (the Flipper-OS userspace stand-in).
 
+### Added: L0 watcher link — RP2350 protocol, host side (`idun.watcher`)
+
+First code for the IDUN ONE hardware layer (HER-6): the host side of the
+low-power MCU link plus a PTY-backed `FakeMCU`, so the whole wake → agent
+→ sleep loop is testable on x86 before any hardware exists.
+
+- Wire format: one JSON object per line (UTF-8, `\n`-terminated). MCU →
+  host: `wake` (button/mic/rtc), `sleep`, `power` (mw, batt_pct), `ping`.
+  Host → MCU: automatic `pong` on every ping, `sleep_ack` on sleep.
+- `AgentSupervisor`: a wake starts a session (any object with
+  `terminate()` — `subprocess.Popen` qualifies, so "wake starts the agent
+  process" is literally `Popen([...]); sleep` terminates it); a bouncing
+  second wake is logged and ignored; sleep terminates cleanly and ACKs
+  the MCU; power telemetry is sampled and audited.
+- `FakeMCU`: PTY stub of the RP2350 with `emit_wake/emit_sleep/emit_power/
+  emit_ping` and `recv_line` for the host's replies; the full loop runs
+  against a real PTY, no hardware needed.
+- 11 offline tests (`tests/test_watcher.py`) covering the protocol, the
+  link, the HER-6 acceptance criteria (wake starts, sleep stops cleanly,
+  telemetry in the JSONL) and a `Popen` session.
+- Audit goes through the shared `guardrails.append_audit_log`
+  (0600, one JSON object per line, no secrets); CLI:
+  `python -m idun.watcher --device … --log … --max-events N --idle-timeout S`.
+
 ## [1.0.34] — 2026-08-27
 
 ### Added: Solide-Stufe for the self-built PR reviewer (`idun-multi review`)
