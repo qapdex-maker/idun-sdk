@@ -155,7 +155,7 @@ class Provider:
 
 
 # --------------------------------------------------------------------------
-# Registry — 12 providers, OpenAI-dialect unless noted
+# Registry — 17 providers, OpenAI-dialect unless noted
 # --------------------------------------------------------------------------
 
 REGISTRY: tuple[Provider, ...] = (

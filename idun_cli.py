@@ -20,7 +20,7 @@ import os
 import sys
 import time
 
-from idun import IdunClient, login as do_login, load_token, logo_path
+from idun import IdunClient, __version__, login as do_login, load_token, logo_path
 from idun.client import IdunResult
 from idun.auth import maybe_refresh, _load_meta, REFRESH_SLACK
 from idun.welcome import maybe_welcome
@@ -387,6 +387,7 @@ def cmd_diff(args):
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="idun", description="NatureLM-Idun-5-MoE CLI (multi-backend)")
+    p.add_argument("--version", action="version", version=f"idun {__version__}")
     sub = p.add_subparsers(dest="command", required=True)
 
     pl = sub.add_parser(

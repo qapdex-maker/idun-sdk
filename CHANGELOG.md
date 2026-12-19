@@ -6,6 +6,15 @@ to semantic versioning (`MAJOR.MINOR.PATCH`).
 
 ## [Unreleased]
 
+### Fixed: `idun --version` and dynamic vision support footer
+
+- `idun --version` now prints the package version (`idun 1.0.34`).
+- `idun-multi support` derives the vision line from `_SUPPORT_VISION`
+  (openai + anthropic) instead of hardcoding "not wired into complete() for
+  any provider yet".
+- Updated the provider registry comment from 12 to 17 providers.
+- Regression tests cover the `--version` flag and the derived footer.
+
 ### Fixed: PEP 639 license metadata and Python 3.9+ minimum
 
 - `license = "MIT"` SPDX string; build backend `setuptools>=77.0.1`.

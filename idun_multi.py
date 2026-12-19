@@ -1092,7 +1092,7 @@ def cmd_support(_args) -> int:
     the code. ``live`` is the result of the most recent actual API call from
     this machine (`idun-multi verify` / `race`); `?` means never called here.
     """
-    from idun.providers import support_matrix_text
+    from idun.providers import _SUPPORT_VISION, support_matrix_text
     print(R.header("IDUN SUPPORT MATRIX", "per-provider capabilities"))
     print()
     print(support_matrix_text())
@@ -1100,7 +1100,10 @@ def cmd_support(_args) -> int:
     print(R.paint("streaming: true SSE (openai); azure = single chunk via agent "
                   "client; anthropic/hf = single-chunk fallback", "dim"))
     print(R.paint("tools: agent tool-trace surfaced (azure tool-agent only)", "dim"))
-    print(R.paint("vision: not wired into complete() for any provider yet", "dim"))
+    vision_providers = ", ".join(sorted(_SUPPORT_VISION)) if _SUPPORT_VISION else "none"
+    print(R.paint(f"vision: wired for {vision_providers}" if _SUPPORT_VISION
+                  else "vision: not wired into complete() for any provider yet",
+                  "dim"))
     print(R.paint("json_mode: response_format accepted by openai + azure transports",
                   "dim"))
     print(R.paint("declared: registry maintainer smoke-tested this provider",
