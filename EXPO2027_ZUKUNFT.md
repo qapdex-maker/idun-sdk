@@ -1,8 +1,8 @@
 # EXPO 2027 — idun-sdk + Website: Konzept & Fahrplan „Zukunft"
 
-Status: ENTWURF (lokal committet, nicht gepusht — Push nur auf Bescheid).
-Datum: 2026-12-19. Basis: echter Stand main @ b10355c (1.0.34), Suite grün
-(387 gesammelt, keine Fails), CI grün, PyPI = GitHub-Version.
+Status: RELEASE v1.0.35 (Tag v1.0.35).
+Datum: 2026-12-19. Basis: 1.0.35 (Tag v1.0.35), Suite grün
+(387 gesammelt, keine Fails), CI grün, PyPI 1.0.34 bis Publish.
 
 ---
 
@@ -97,8 +97,8 @@ idun-playground mit Demo-Modus, deploy-hygiene-Gate in CI (`deploy-hygiene.js`
 |---|---|---|
 | Tests | Suite grün (387 gesammelt, keine Fails) | ≥ 400 grün |
 | Provider live bewiesen | 1 ok / 3 fail / 12 skip (lokal 08.12.) | 17/17 ok |
-| Releases | 0 Tags/Releases | pro Feature-Release 1 Tag |
-| PyPI | = GitHub (1.0.34) | Trusted Publishing, <24h Drift |
+| Releases | v1.0.34 + v1.0.35 | pro Feature-Release 1 Tag |
+| PyPI | 1.0.34 published; Git v1.0.35 | Trusted Publishing, <24h Drift |
 | Support-Matrix-Fehler | 0 (Footer dynamisch, Regressionstest) | 0, mit Regressionstest |
 
 ## 6. Risiken

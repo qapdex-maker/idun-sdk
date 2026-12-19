@@ -4,11 +4,11 @@ All notable changes to the Idun SDK are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project adheres
 to semantic versioning (`MAJOR.MINOR.PATCH`).
 
-## [Unreleased]
+## [1.0.35] — 2026-12-19
 
 ### Fixed: `idun --version` and dynamic vision support footer
 
-- `idun --version` now prints the package version (`idun 1.0.34`).
+- `idun --version` now prints the package version (`idun 1.0.35`).
 - `idun-multi support` derives the vision line from `_SUPPORT_VISION`
   (openai + anthropic) instead of hardcoding "not wired into complete() for
   any provider yet".

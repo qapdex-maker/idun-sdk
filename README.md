@@ -17,12 +17,8 @@ Runtime is **stdlib-only**; the only optional dependency is `PyPDF2` for PDF
 ingestion via the `pdf` extra. The offline test suite needs no network or API
 keys.
 
-> **Release status:** PyPI **1.0.34** is the current published release.
-> `main` also contains unreleased IDUN ONE work: the L0 watcher
-> (`idun.watcher`), L3 guardrails (`idun.guardrails`), and L1 RKLLM prep
-> docs/tooling. Install `idun-sdk` for 1.0.34; use `pip install -e .` from a
-> clone for the unreleased code. The prep work makes no hardware/NPU/`.rkllm`
-> claims.
+> **Release status:** Git tag **v1.0.35**; PyPI **1.0.34** remains the published release until PyPI is updated.
+> The v1.0.35 tag includes the IDUN ONE work: L0 watcher (`idun.watcher`), L3 guardrails (`idun.guardrails`), and L1 RKLLM prep docs/tooling. Install `idun-sdk` for 1.0.34; use the v1.0.35 tag or `pip install -e .` from a clone for the tagged code. The prep work makes no hardware/NPU/`.rkllm` claims.
 
 ## At a glance
 
@@ -45,7 +41,7 @@ pip install idun-sdk
 pip install "idun-sdk[pdf]"   # pulls PyPDF2
 ```
 
-For the unreleased `main` work:
+For the v1.0.35 tag (or a clone):
 
 ```bash
 git clone https://github.com/qapdex-maker/idun-sdk.git
@@ -288,11 +284,11 @@ Both accept `.txt`/`.md` natively; PDF ingestion needs the `pdf` extra
 A tenant-agnostic mobile web UI that runs `idun matrix` against *your* Foundry
 resource: <https://qapdex-maker.github.io/idun-playground/matrix_app.html>
 
-## IDUN ONE (unreleased in 1.0.34)
+## IDUN ONE (in v1.0.35, not in PyPI 1.0.34)
 
 The repo now carries the host-side code and prep docs for the IDUN ONE
-agent-device concept. These are **not** part of the 1.0.34 wheel; use
-`pip install -e .` from a clone.
+agent-device concept. These are **not** part of the 1.0.34 wheel; they are
+included in the v1.0.35 tag. Use `pip install -e .` from a clone.
 
 ### L0 — RP2350 watcher (`idun.watcher`)
 
