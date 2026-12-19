@@ -1,11 +1,11 @@
 # idun-sdk
 
 [![PyPI version](https://img.shields.io/pypi/v/idun-sdk?label=PyPI&color=blueviolet)](https://pypi.org/project/idun-sdk/)
-[![Python](https://img.shields.io/badge/python-≥3.8-blue?logo=python&logoColor=white)](https://pypi.org/project/idun-sdk/)
+[![Python](https://img.shields.io/pypi/pyversions/idun-sdk)](https://pypi.org/project/idun-sdk/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Offline tests](https://img.shields.io/badge/tests-291%20passing-brightgreen.svg)](https://github.com/qapdex-maker/idun-sdk/actions)
-[![Providers](https://img.shields.io/badge/providers-17-blue.svg)](https://github.com/qapdex-maker/idun-sdk/blob/main/SUPPORT_MATRIX.md)
 [![CI](https://github.com/qapdex-maker/idun-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/qapdex-maker/idun-sdk/actions/workflows/ci.yml)
+[![Offline tests](https://img.shields.io/badge/tests-384%20offline-brightgreen.svg)](https://github.com/qapdex-maker/idun-sdk/actions)
+[![Providers](https://img.shields.io/badge/providers-17-blue.svg)](./SUPPORT_MATRIX.md)
 [![Docs](https://img.shields.io/badge/docs-GitMCP-blue.svg)](https://gitmcp.io/qapdex-maker/idun-sdk)
 [![GitHub](https://img.shields.io/badge/source-qapdex--maker%2Fidun--sdk-black?logo=github)](https://github.com/qapdex-maker/idun-sdk)
 
@@ -13,7 +13,29 @@ A thin, **dependency-free** Python client + CLI for **Azure AI Foundry** agents
 (Idun / NatureLM) and any OpenAI-compatible endpoint. Tenant-agnostic by design:
 bring your own Foundry resource — no hardcoded tenant coordinates.
 
----
+Runtime is **stdlib-only**; the only optional dependency is `PyPDF2` for PDF
+ingestion via the `pdf` extra. The offline test suite needs no network or API
+keys.
+
+> **Release status:** PyPI **1.0.34** is the current published release.
+> `main` also contains unreleased IDUN ONE work: the L0 watcher
+> (`idun.watcher`), L3 guardrails (`idun.guardrails`), and L1 RKLLM prep
+> docs/tooling. Install `idun-sdk` for 1.0.34; use `pip install -e .` from a
+> clone for the unreleased code. The prep work makes no hardware/NPU/`.rkllm`
+> claims.
+
+## At a glance
+
+- **17 providers** in four groups: OpenAI-compatible, Anthropic, Azure, and
+  local/OpenAI-compatible endpoints.
+- **Three entry points:** `idun` (Azure Foundry), `idun-multi` (multi-provider
+  console), and `idun-mcp` (MCP server).
+- **Tenant-agnostic:** `~/.idun/config.toml` plus per-provider token files
+  (`0600`); environment variables override the file.
+- **Offline first:** 384 tests, no network/API keys required; CI covers
+  Python 3.8–3.14 and ruff 0.15.10.
+- **Portable:** stdlib-only at runtime, including Termux/Android; CI runs on
+  Ubuntu, and local device tests cover the Android/Termux path.
 
 ## Install
 
@@ -21,6 +43,14 @@ bring your own Foundry resource — no hardcoded tenant coordinates.
 pip install idun-sdk
 # with optional PDF ingest:
 pip install "idun-sdk[pdf]"   # pulls PyPDF2
+```
+
+For the unreleased `main` work:
+
+```bash
+git clone https://github.com/qapdex-maker/idun-sdk.git
+cd idun-sdk
+pip install -e .
 ```
 
 ## Quick start (SDK)
@@ -33,39 +63,7 @@ out = client.complete("Summarize the quarterly risk report.")
 print(out["text"])
 ```
 
-### Two CLIs — two separate setup wizards (intentionally, not one)
-
-This package ships **two** command-line tools with distinct purposes. They are
-**intentionally kept separate** — `idun` is the Azure AI Foundry client,
-`idun-multi` is the multi-provider LLM console. There is **no** unified
-`idun-wizard`; each tool has its **own** first-run setup wizard:
-
-- **`idun`** — the Azure AI Foundry client. Agent completions, trajectory
-  export, document matrix (`idun matrix`), prompt packs (`idun run` /
-  `idun packs`), and Hugging Face Hub operations (`idun hf`). Azure-specific.
-  - `idun wizard` configures the **Azure Foundry client** (endpoint /
-    project / agent) in `~/.idun/config.toml`.
-- **`idun-multi`** — the multi-provider LLM console. Talks to any of the 17
-  registered providers (OpenAI, Anthropic, Groq, OpenRouter, HF, …) plus
-  `race`, `cost`, `models`, `doctor`, `support`. Provider-agnostic.
-  - `idun-multi wizard` configures the **default LLM provider** (picks one of
-    the 17 registered providers and prints the provider table so you can
-    choose) in `~/.idun/config.toml`.
-
-**Both wizards write only to `~/.idun/config.toml`** (never `~/.idunrc`,
-which is no longer used). Credentials live in per-provider `~/.idun/<id>.token`
-files (0600).
-
-```text
-idun-multi providers        # list providers + credential status
-idun-multi -p openrouter ask "hello"   # -p goes BEFORE the subcommand
-idun-multi race "explain quantum"      # compare providers on one prompt
-idun-multi doctor            # environment + credential audit (also checks scripts)
-idun-multi wizard            # pick the default LLM provider
-idun wizard                  # configure the Azure Foundry client
-```
-
-### Async
+Async:
 
 ```python
 import asyncio
@@ -79,9 +77,43 @@ async def main():
 asyncio.run(main())
 ```
 
-## CLI
+## Two CLIs — two setup wizards (intentionally, not one)
 
-**`idun`** — Azure AI Foundry client:
+This package ships two primary CLIs with distinct purposes, plus an MCP
+server. They are **intentionally kept separate**: `idun` is the Idun agent CLI
+(Azure AI Foundry default),
+`idun-multi` is the multi-provider LLM console. There is **no** unified
+`idun-wizard`; each tool has its **own** first-run setup wizard.
+
+- **`idun`** — the Idun agent CLI (multi-backend; Azure AI Foundry default).
+  Agent completions, trajectory export, document matrix (`idun matrix`),
+  prompt packs (`idun run` / `idun packs`), Hugging Face Hub operations
+  (`idun hf`), and document diff tools; Azure AI Foundry is the default
+  backend, with HF/OpenAI helpers.
+  - `idun wizard` configures the **Azure Foundry client** (endpoint /
+    project / agent) in `~/.idun/config.toml`.
+- **`idun-multi`** — the multi-provider LLM console. Talks to any of the 17
+  registered providers (OpenAI, Anthropic, Groq, OpenRouter, HF, …) plus
+  `race`, `cost`, `models`, `doctor`, `support`, `verify`, and `review`.
+  Provider-agnostic.
+  - `idun-multi wizard` configures the **default LLM provider** (picks one of
+    the 17 registered providers and prints the provider table so you can
+    choose) in `~/.idun/config.toml`.
+
+**Both wizards write only to `~/.idun/config.toml`** (never `~/.idunrc`,
+which is no longer used). Credentials live in per-provider
+`~/.idun/<id>.token` files (`0600`).
+
+```text
+idun-multi providers        # list providers + credential status
+idun-multi -p openrouter ask "hello"   # -p goes BEFORE the subcommand
+idun-multi race "explain quantum"      # compare providers on one prompt
+idun-multi doctor            # environment + credential audit (also checks scripts)
+idun-multi wizard            # pick the default LLM provider
+idun wizard                  # configure the Azure Foundry client
+```
+
+### `idun` — Azure AI Foundry client
 
 ```text
 idun chat "your prompt"        # one-shot completion
@@ -102,7 +134,9 @@ idun welcome                   # ASCII banner
 idun wizard                    # configure the Azure Foundry client
 ```
 
-**`idun-multi`** — multi-provider LLM console (`-p <provider>` goes BEFORE the subcommand):
+### `idun-multi` — multi-provider LLM console
+
+`-p <provider>` goes **before** the subcommand:
 
 ```text
 idun-multi providers          # list providers + credential status
@@ -112,6 +146,7 @@ idun-multi models              # list models (or --discover)
 idun-multi cost                # token / cost estimate
 idun-multi doctor              # environment + credential audit
 idun-multi verify              # LIVE smoke-test configured providers
+idun-multi support             # capability matrix (Declared vs. Live)
 idun-multi wizard              # pick the default LLM provider
 idun-multi review <pr> [--post] [--inline] [--labels] [--no-cache]
                              # self-built PR reviewer (diff -> race -> artifacts)
@@ -129,7 +164,7 @@ redacted error on failure). Unconfigured providers are reported as `skip`,
 rather than a wall of false failures.
 
 The recorded state feeds the **Live** column of `idun-multi support` and is
-refreshed automatically every time you run `race` or `verify`. A provider with
+refreshed automatically whenever you run `race` or `verify`. A provider with
 `Declared = —` and `Live = ?` is simply **unproven on this install** — not
 claimed broken, not claimed working.
 
@@ -138,12 +173,12 @@ idun-multi verify                       # all providers with a credential
 idun-multi verify --providers openai,groq,anthropic
 ```
 
-
 ### Self-built PR reviewer (`idun-multi review`)
 
 A self-hosted alternative to CodeRabbit (ROADMAP Open #4). It fetches the PR
-diff via `gh`, splits it into chunks, races them across up to 3 providers that
-have credentials, and turns the results into actionable artifacts:
+diff via `gh` (authenticated), splits it into chunks, races them across up to
+3 providers that have credentials, and turns the results into actionable
+artifacts:
 
 ```text
 idun-multi review 123                      # dry-run, prints findings
@@ -156,33 +191,30 @@ idun-multi review 123 --no-cache          # re-run all providers
 Findings are parsed into severity/file/line and deduplicated across providers.
 Chunk results are cached under `~/.idun/.review_cache.json` (no secrets) so
 repeat runs are cheap.
-## Supported providers
 
-The `idun` CLI / `IdunClient` speak to any OpenAI-compatible endpoint plus the
-native Azure AI Foundry transport. Registered providers (4 groups):
+### `idun-mcp` — MCP server
 
-- **OpenAI-compatible:** `openai`, `groq`, `together`, `perplexity`, `fireworks`,
-  `novita`, `xai`, `deepseek`, `mistral`, `openrouter`, `gemini`, `hf`, `nous`
-- **Anthropic:** `anthropic` (Claude)
-- **Azure:** `azure` (Azure AI Foundry / Idun agent)
-- **Local:** `ollama`, `local` (bring your own endpoint)
+A stdlib-only MCP server (JSON-RPC over stdio) exposing the Idun agent to MCP
+clients. No FastMCP/httpx/pydantic; it implements the minimal MCP wire
+contract with the standard library.
 
-Each provider's capabilities (streaming, tools, vision, JSON mode) are derived
-from the transports actually implemented in `idun/providers.py` — see
-**[SUPPORT_MATRIX.md](./SUPPORT_MATRIX.md)** for the full, code-generated
-matrix and per-transport capability details.
+```bash
+idun-mcp                 # installed console script
+# or: python3 -m idun_mcp
+```
 
-**Hugging Face (`hf`):** uses the OpenAI-compatible router
-`https://router.huggingface.co/v1` (the legacy `api-inference.huggingface.co`
-host was retired). Requires an HF token (`HF_TOKEN`).
+Tools: `idun_chat`, `idun_trace`, `idun_export`, `idun_diff`, `idun_packs`,
+`idun_run`, `idun_token`, `idun_providers`, `idun_ask`, `idun_race`.
 
-Any OpenAI-compatible base URL works with zero code changes — set it in the
-config and the provider switches automatically.
+Auth reads `FOUNDRY_TOKEN` / `FOUNDRY_RESOURCE` / `FOUNDRY_AGENT` from the
+environment (same as the CLI). Entra device-code login is the caller's job
+(`idun login`); the MCP server only relays.
 
 ## Configuration (tenant-agnostic)
 
-`~/.idun/config.toml` (neutral defaults — supply your own resource). Secrets go
-to per-provider `~/.idun/<id>.token` files (mode 0600), **not** in this file:
+`~/.idun/config.toml` (neutral defaults — supply your own resource). Secrets
+go to per-provider `~/.idun/<id>.token` files (mode `0600`), **not** in this
+file:
 
 ```toml
 # Written by `idun-multi wizard` (LLM provider default):
@@ -199,13 +231,36 @@ agent  = "your-agent-name"
 project = "your-project"
 ```
 
-No tenant coordinates are baked into the shipped code. The CLI reads the config
-via `idun.config`; environment variables (`IDUN_PROVIDER`, `OPENAI_API_KEY`, …)
-always win over the file.
+No tenant coordinates are baked into the shipped code. The CLI reads the
+config via `idun.config`; environment variables (`IDUN_PROVIDER`,
+`OPENAI_API_KEY`, …) always win over the file.
 
-## Additional features
+## Providers
 
-> These build on the core SDK and live in `idun.matrix` / the playground repo.
+The `idun` CLI / `IdunClient` speak to any OpenAI-compatible endpoint plus the
+native Azure AI Foundry transport. Registered providers (4 groups, 17 total):
+
+- **OpenAI-compatible:** `openai`, `groq`, `together`, `perplexity`,
+  `fireworks`, `novita`, `xai`, `deepseek`, `mistral`, `openrouter`,
+  `gemini`, `hf`, `nous`
+- **Anthropic:** `anthropic` (Claude)
+- **Azure:** `azure` (Azure AI Foundry / Idun agent)
+- **Local:** `ollama`, `local` (bring your own endpoint)
+
+Each provider's capabilities (streaming, tools, vision, JSON mode) are derived
+from the transports actually implemented in `idun/providers.py` — see
+**[SUPPORT_MATRIX.md](./SUPPORT_MATRIX.md)** for the full, code-generated
+matrix and per-transport capability details.
+
+**Hugging Face (`hf`):** uses the OpenAI-compatible router
+`https://router.huggingface.co/v1` (the legacy
+`api-inference.huggingface.co` host was retired). Requires an HF token
+(`HF_TOKEN`).
+
+Any OpenAI-compatible base URL works with zero code changes — set it in the
+config and the provider switches automatically.
+
+## Document tooling (`idun matrix` / `idun diff-docs`)
 
 ### Idun Matrix — Doc × Question pivot (IDEA α)
 
@@ -225,10 +280,61 @@ Compare two documents across topics and flag deviations:
 idun diff-docs --doc-a contract_a.txt --doc-b contract_b.txt --topics topics.txt
 ```
 
-### PocketPal-style Bridge (IDEA β)
+Both accept `.txt`/`.md` natively; PDF ingestion needs the `pdf` extra
+(`pip install "idun-sdk[pdf]"`).
+
+### PocketPal-style bridge (IDEA β)
 
 A tenant-agnostic mobile web UI that runs `idun matrix` against *your* Foundry
 resource: <https://qapdex-maker.github.io/idun-playground/matrix_app.html>
+
+## IDUN ONE (unreleased in 1.0.34)
+
+The repo now carries the host-side code and prep docs for the IDUN ONE
+agent-device concept. These are **not** part of the 1.0.34 wheel; use
+`pip install -e .` from a clone.
+
+### L0 — RP2350 watcher (`idun.watcher`)
+
+Host-side low-power MCU link with a JSONL wire format and a PTY-backed
+`FakeMCU`, so the wake → agent → sleep loop is testable without hardware:
+
+- MCU → host: `wake`, `sleep`, `power` (mw, batt_pct), `ping`; host → MCU:
+  automatic `pong`/`sleep_ack`.
+- `AgentSupervisor`: a wake starts a session (any object with `terminate()`,
+  e.g. `subprocess.Popen`); a bouncing second wake is logged and ignored;
+  sleep terminates cleanly and ACKs the MCU; power telemetry is sampled and
+  audited.
+- 11 offline tests (`tests/test_watcher.py`); CLI:
+  `python -m idun.watcher --device … --log … --max-events N --idle-timeout S`.
+- Note: the JSONL watcher is a host-side abstraction; the real MCU contract is
+  I²C/protobuf (see `docs/idun-one/L0_L1_CHECKLISTE.md`).
+
+### L3 — Action guardrails (`idun.guardrails`)
+
+An agent can *act* on a device without mutating anything unconfirmed:
+
+- `run_action(name, fn, kind=...)`: read-only actions always execute;
+  mutations default to **dry-run** — `fn` is not called without confirmation
+  (explicit flag, `confirm_callback` for a future physical button, or
+  `IDUN_ALLOW_MUTATIONS=1` headless policy).
+- Append-only JSONL audit trail (`~/.idun/.actions.jsonl`, `0600`): every
+  attempt recorded — executed, dry-run, or error — with the error *type* only,
+  never the message (provider bodies can echo secrets).
+- 12 offline tests (`tests/test_guardrails.py`).
+
+### L1 — RKLLM prep (`scripts/rkllm_convert.py`)
+
+Host-side conversion workflow for 1–4B models: dry-run/validation,
+load/build/export, and a JSON manifest with SHA-256 and tool/runtime metadata.
+There are 6 offline tests with a fake RKLLM toolkit, plus an x86 llama.cpp CPU
+reference (23–25 tok/s for Qwen2.5-1.5B Q4_K_M, 4 threads). A real
+`.rkllm`/NPU run requires the Rockchip toolkit, model, and Sige5 hardware;
+none is claimed here.
+
+Docs: `docs/idun-one/README.md`,
+`docs/idun-one/L1_RKLLM_PREPARATION.md`,
+`docs/idun-one/L0_L1_CHECKLISTE.md`.
 
 ## Links
 
@@ -236,14 +342,23 @@ resource: <https://qapdex-maker.github.io/idun-playground/matrix_app.html>
 - Matrix concept note: <https://github.com/qapdex-maker/idun-playground/blob/main/DOC_MATRIX_CONCEPT.md>
 - Source: <https://github.com/qapdex-maker/idun-sdk>
 - Changelog: <https://github.com/qapdex-maker/idun-sdk/blob/main/CHANGELOG.md>
+- Support matrix: [SUPPORT_MATRIX.md](./SUPPORT_MATRIX.md)
+- IDUN ONE L1 prep: [docs/idun-one/README.md](./docs/idun-one/README.md)
+- IDUN ONE L0/L1 checklist: [docs/idun-one/L0_L1_CHECKLISTE.md](./docs/idun-one/L0_L1_CHECKLISTE.md)
 
 ## Development
 
 ```bash
-pip install -e ".[dev]"
-pytest        # offline; no network/API keys required
-ruff check .  # lint (pinned ruff==0.15.10 in CI)
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -e . pytest
+pytest                    # offline; no network/API keys required
+ruff check idun/ idun_cli.py idun_mcp.py idun_multi.py tests/
 ```
+
+Optional PDF ingest: `pip install -e ".[pdf]"`. CI runs the offline suite on
+Python 3.8–3.14 (3.8/3.9 on Ubuntu 22.04) plus ruff 0.15.10. The stdlib-only
+runtime is also the Termux/Android path; local device tests cover that target.
 
 ## License
 
