@@ -342,6 +342,7 @@ Docs: `docs/idun-one/README.md`,
 - Support matrix: [SUPPORT_MATRIX.md](./SUPPORT_MATRIX.md)
 - IDUN ONE L1 prep: [docs/idun-one/README.md](./docs/idun-one/README.md)
 - IDUN ONE L0/L1 checklist: [docs/idun-one/L0_L1_CHECKLISTE.md](./docs/idun-one/L0_L1_CHECKLISTE.md)
+- GitHub operation manual (releases/PyPI/workflow): [docs/github-ops.md](./docs/github-ops.md)
 
 ## Development
 
