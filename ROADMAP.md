@@ -32,7 +32,7 @@ Status: **active.** Last updated 2026-08-28 (SDK 1.0.34).
 - Streaming (`--stream`), interactive REPL, fallback chains, response caching,
   retry with backoff, stdlib-only config (`~/.idun/config.toml`), structured
   output (`--json`), async client, model discovery, theme system.
-- CI matrix Python 3.8–3.14 + ruff lint; `py.typed` (PEP 561); post-install
+- CI matrix Python 3.9–3.14 + ruff lint; `py.typed` (PEP 561); post-install
   verification (`test.sh` / `install.sh`); security pass (0600 tokens, argv-free
   secrets, SSRF guard, redacted error bodies).
 - Post-v1.0: OS keyring backend (opt-in), support matrix docs

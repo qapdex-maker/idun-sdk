@@ -17,7 +17,7 @@
 set -eu
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
-MIN_PY=3.8
+MIN_PY=3.9
 
 echo "== idun-sdk installer =="
 echo "repo: $REPO"
@@ -28,14 +28,14 @@ need python3
 need pip
 
 py=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
-ok=$(python3 -c "import sys; print(1 if sys.version_info >= (3, 8) else 0)")
+ok=$(python3 -c "import sys; print(1 if sys.version_info >= (3, 9) else 0)")
 if [ "$ok" -ne 1 ]; then
     echo "Python >= $MIN_PY required (found $py)"
     exit 1
 fi
 echo "python: $py  (>= $MIN_PY OK)"
 
-# setuptools is the build backend (pyproject.toml: setuptools>=61.0) and is NOT
+# setuptools is the build backend (pyproject.toml: setuptools>=77.0.1) and is NOT
 # bundled with Python 3.12+. Without this check the install dies on a raw
 # ModuleNotFoundError from the backend, which is what happened on a fresh
 # Termux/Android device running Python 3.14.

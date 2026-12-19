@@ -29,7 +29,7 @@ host → MCU::
     {"type": "sleep_ack"}                   # supervisor confirms sleep
 
 Design rules:
-  * stdlib only, Python 3.8+, no threads in the host API (select-based)
+  * stdlib only, Python 3.9+, no threads in the host API (select-based)
   * the session object only needs a ``terminate()`` method, so
     ``subprocess.Popen`` qualifies — the wake handler can literally be
     "start the agent process", which is the HER-6 acceptance criterion

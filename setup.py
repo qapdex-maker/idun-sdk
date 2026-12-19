@@ -61,9 +61,6 @@ setup(
     description="Stdlib-only client + CLI for the Azure AI Foundry agent NatureLM-Idun-5-MoE, with a 17-provider registry (openai/anthropic/groq/openrouter/together/deepseek/mistral/gemini/xai/nous/hf/ollama/perplexity/fireworks/novita/...) and a 16-bit retro console",
     long_description=LONG_DESCRIPTION,
     long_description_content_type="text/markdown",
-    author="Idun",
-    author_email="qapdex@gmail.com",
-    license="MIT",
     url="https://github.com/qapdex-maker/idun-sdk",
     project_urls={
         "Source": "https://github.com/qapdex-maker/idun-sdk",
@@ -74,36 +71,13 @@ setup(
     packages=find_packages(),
     py_modules=["idun_cli", "idun_mcp", "idun_multi"],
     package_data={"idun": ["data/*.svg", "data/prompt_packs/*.json", "openapi.json", "py.typed"]},
-    python_requires=">=3.8",
+    python_requires=">=3.9",
     # stdlib-only: no runtime dependencies. Works headless on Termux.
     install_requires=[],
-    # Optional extra: PDF ingestion for `idun matrix` / `idun diff-docs` (.pdf docs).
-    # Must mirror pyproject.toml [project.optional-dependencies] (PEP 621 source).
-    extras_require={"pdf": ["PyPDF2"]},
     cmdclass=_cmdclass,
     entry_points={"console_scripts": [
         "idun=idun_cli:main",
         "idun-mcp=idun_mcp:main",
         "idun-multi=idun_multi:main",
     ]},
-    keywords=[
-        "azure", "ai-foundry", "azure-ai-foundry", "agent", "tool-agent",
-        "mcp", "model-context-protocol", "naturelm", "idun", "llm",
-        "cli", "stdlib", "termux", "web_search", "trace",
-    ],
-    classifiers=[
-        "Development Status :: 4 - Beta",
-        "Environment :: Console",
-        "Intended Audience :: Developers",
-        "License :: OSI Approved :: MIT License",
-        "Operating System :: OS Independent",
-        "Programming Language :: Python :: 3",
-        "Programming Language :: Python :: 3.8",
-        "Programming Language :: Python :: 3.9",
-        "Programming Language :: Python :: 3.10",
-        "Programming Language :: Python :: 3.11",
-        "Programming Language :: Python :: 3.12",
-        "Topic :: Scientific/Engineering :: Artificial Intelligence",
-        "Topic :: Software Development :: Libraries :: Python Modules",
-    ],
 )

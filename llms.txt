@@ -53,7 +53,7 @@
 
 ## Install
 
-- `pip install idun-sdk` (Python >= 3.8, no third-party deps)
+- `pip install idun-sdk` (Python >= 3.9, no third-party deps)
 - verify: `idun --help`, `idun welcome`
 
 ## Setup (per backend)

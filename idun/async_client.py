@@ -34,7 +34,7 @@ from .providers import (
 
 
 def _run_sync(fn, *args, **kwargs):
-    """Run a blocking stdlib call in a worker thread (3.8-compatible
+    """Run a blocking stdlib call in a worker thread (3.9-compatible
     equivalent of ``asyncio.to_thread``, which is 3.9+ only)."""
     loop = asyncio.get_event_loop()
     return loop.run_in_executor(None, lambda: fn(*args, **kwargs))

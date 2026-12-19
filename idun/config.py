@@ -7,7 +7,7 @@ working), and the provider registry defaults are the final fallback.
 The parser is deliberately minimal and stdlib-only: it understands the small
 subset of TOML the SDK needs (``[section]`` headers, ``key = "value"`` /
 ``key = 123`` / ``key = true`` scalars) so the package keeps working on
-Python 3.8+ with no ``tomllib`` dependency. On Python 3.11+ the real
+Python 3.9+ with no ``tomllib`` dependency. On Python 3.11+ the real
 ``tomllib`` is used when available.
 
 Example ``~/.idun/config.toml``::

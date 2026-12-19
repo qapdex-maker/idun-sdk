@@ -6,6 +6,14 @@ to semantic versioning (`MAJOR.MINOR.PATCH`).
 
 ## [Unreleased]
 
+### Fixed: PEP 639 license metadata and Python 3.9+ minimum
+
+- `license = "MIT"` SPDX string; build backend `setuptools>=77.0.1`.
+- Removed duplicated `setup.py` metadata (extras, classifiers, license,
+  authors, keywords); project metadata now lives in `pyproject.toml`.
+- `python -m build` is warning-free. Python 3.8 is dropped (EOL); minimum is
+  3.9.
+
 ### Added: L3 guardrails for IDUN ONE (`idun.guardrails`)
 
 First code contribution of the IDUN ONE agent-device concept: action

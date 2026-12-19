@@ -33,7 +33,7 @@ keys.
 - **Tenant-agnostic:** `~/.idun/config.toml` plus per-provider token files
   (`0600`); environment variables override the file.
 - **Offline first:** 384 tests, no network/API keys required; CI covers
-  Python 3.8–3.14 and ruff 0.15.10.
+  Python 3.9–3.14 and ruff 0.15.10.
 - **Portable:** stdlib-only at runtime, including Termux/Android; CI runs on
   Ubuntu, and local device tests cover the Android/Termux path.
 
@@ -357,7 +357,7 @@ ruff check idun/ idun_cli.py idun_mcp.py idun_multi.py tests/
 ```
 
 Optional PDF ingest: `pip install -e ".[pdf]"`. CI runs the offline suite on
-Python 3.8–3.14 (3.8/3.9 on Ubuntu 22.04) plus ruff 0.15.10. The stdlib-only
+Python 3.9–3.14 (3.9 on Ubuntu 22.04) plus ruff 0.15.10. The stdlib-only
 runtime is also the Termux/Android path; local device tests cover that target.
 
 ## License

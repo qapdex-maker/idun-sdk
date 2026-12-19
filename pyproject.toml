@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0.1", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -10,9 +10,44 @@ name = "idun-sdk"
 dynamic = ["version"]
 description = "Stdlib-only client + CLI for the Azure AI Foundry agent NatureLM-Idun-5-MoE"
 readme = "README.md"
-requires-python = ">=3.8"
-license = { text = "MIT" }
+requires-python = ">=3.9"
+license = "MIT"
 dependencies = []
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+authors = [{ name = "Idun", email = "qapdex@gmail.com" }]
+keywords = [
+    "azure",
+    "ai-foundry",
+    "azure-ai-foundry",
+    "agent",
+    "tool-agent",
+    "mcp",
+    "model-context-protocol",
+    "naturelm",
+    "idun",
+    "llm",
+    "cli",
+    "stdlib",
+    "termux",
+    "web_search",
+    "trace",
+]
 
 [tool.setuptools.dynamic]
 version = { attr = "idun.__version__" }
@@ -24,8 +59,8 @@ Docs = "https://gitmcp.io/qapdex-maker/idun-sdk/sse"
 Bug-Tracker = "https://github.com/qapdex-maker/idun-sdk/issues"
 
 # Optional extra: PDF ingestion for `idun matrix` / `idun diff-docs` (.pdf docs).
-# .txt/.md need no extra. Declared here (PEP 621) AND in setup.py.extras_require
-# so both metadata sources agree (same drift class as B5).
+# .txt/.md need no extra. Declared here (PEP 621); setup.py no longer carries a
+# duplicate extras_require. pyproject owns the project metadata.
 [project.optional-dependencies]
 pdf = ["PyPDF2"]
 

@@ -6,7 +6,7 @@ to mutate anything unless the owner said yes. This module is that rule
 expressed in code, before the hardware button exists.
 
 Design rules:
-  * stdlib only, Python 3.8+ (headless Termux/Flipper-OS target)
+  * stdlib only, Python 3.9+ (headless Termux/Flipper-OS target)
   * **dry-run is the default**: a mutating action without confirmation
     is *not executed* — it returns a ``dry_run`` result instead
   * read-only actions always execute (no reason to block observation)
