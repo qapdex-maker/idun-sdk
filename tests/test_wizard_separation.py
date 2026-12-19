@@ -19,8 +19,8 @@ assert the real, usable behaviour.
 """
 from __future__ import annotations
 
-import io
 import contextlib
+import io
 from unittest import mock
 
 import pytest
@@ -116,8 +116,8 @@ def test_idun_multi_wizard_can_correct_stored_token(isolated, monkeypatch):
     stored, so a mistyped/rotated key could never be corrected there; the
     stale token silently survived every later wizard run.
     """
-    from idun_multi import cmd_wizard as mw
     from idun.providers import REGISTRY
+    from idun_multi import cmd_wizard as mw
 
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_TOKEN", raising=False)

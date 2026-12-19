@@ -13,6 +13,7 @@ Usage:
 """
 
 import re
+
 from .retrieve import retrieve
 
 PROMPT = (

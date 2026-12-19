@@ -37,7 +37,7 @@ class _Stub(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
-    def log_message(self, format, *args):  # noqa: A002 - BaseHTTPRequestHandler signature
+    def log_message(self, format, *args):
         pass
 
 

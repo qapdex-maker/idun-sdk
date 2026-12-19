@@ -352,7 +352,7 @@ class Spinner:
         if msg:
             print(msg)
 
-    def __enter__(self) -> "Spinner":
+    def __enter__(self) -> Spinner:
         self.tick()
         return self
 
@@ -408,5 +408,18 @@ def typewriter(text: str, delay: float = 0.004, stream=None) -> None:
     stream.write("\n")
 
 
-__all__ = ["paint", "box", "rule", "header", "logo", "bar", "Spinner",
-           "status", "table", "typewriter", "width", "color_enabled", "ROLE"]
+__all__ = [
+    "ROLE",
+    "Spinner",
+    "bar",
+    "box",
+    "color_enabled",
+    "header",
+    "logo",
+    "paint",
+    "rule",
+    "status",
+    "table",
+    "typewriter",
+    "width",
+]

@@ -11,8 +11,8 @@ file, not a mocked save call. Token value is synthetic.
 import getpass
 import stat
 
-import idun_cli as cli
 import idun.providers as P
+import idun_cli as cli
 
 
 class _Args:

@@ -1,5 +1,5 @@
 """Offline tests for cost accounting (idun.providers cost helpers)."""
-from idun.providers import estimate_cost, cost_table
+from idun.providers import cost_table, estimate_cost
 
 
 def test_cost_table_has_known_providers():

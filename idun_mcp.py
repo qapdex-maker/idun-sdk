@@ -16,15 +16,14 @@ environment (same as the CLI). Entra device-code login is the caller's job
 Run:
   python3 idun_mcp.py            # stdio MCP server
 """
-import sys
-import os
 import json
+import os
+import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from idun.client import IdunClient
-from idun import providers as P
 from idun import __version__ as IDUN_VERSION
-
+from idun import providers as P
+from idun.client import IdunClient
 
 TOOLS = [
     {

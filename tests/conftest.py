@@ -14,8 +14,9 @@ Since v0.2.1 no Azure tenant is bundled with the package, so `IdunClient()`
 raises unless IDUN_BASE/IDUN_PROJECT are configured. Tests get a synthetic,
 obviously-fake resource injected here — never a real tenant.
 """
-import idun.auth
 import pytest
+
+import idun.auth
 
 # Deliberately non-existent resource: any accidental live call must fail fast.
 FAKE_BASE = "https://test-resource.services.ai.azure.com"

@@ -17,13 +17,13 @@ import asyncio
 import json
 import os
 import time
-
-from . import providers as _pr
-from .providers import get_provider, resolve_credential
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 from typing import List, Optional
+
+from . import providers as _pr
+from .providers import get_provider, resolve_credential
 
 # --- Azure Foundry configuration ---------------------------------------
 # NO tenant-specific values are baked into this package. Every field is read
@@ -498,7 +498,7 @@ class Conversation:
         conv.history  # list of (role, text)
     """
 
-    def __init__(self, client: "IdunClient", max_output_tokens: int = 4096) -> None:
+    def __init__(self, client: IdunClient, max_output_tokens: int = 4096) -> None:
         self.client = client
         self.max_output_tokens = max_output_tokens
         self.history: List[tuple] = []  # (role, text)

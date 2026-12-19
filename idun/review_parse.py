@@ -12,8 +12,8 @@ This module is pure / offline — no network, no LLM. It is unit-tested in
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Iterable
 
 # Severity levels, ordered worst -> best.
 SEVERITY_ORDER = ("HIGH", "MEDIUM", "LOW", "INFO")
@@ -60,7 +60,7 @@ class Finding:
     message: str = ""
     source: str = ""  # which provider produced it (filled by caller)
 
-    def with_source(self, source: str) -> "Finding":
+    def with_source(self, source: str) -> Finding:
         if self.source:
             return self
         self.source = source

@@ -74,7 +74,7 @@ class Completion:
         return d
 
     @classmethod
-    def from_dict(cls, d: dict) -> "Completion":
+    def from_dict(cls, d: dict) -> Completion:
         """Reconstruct from ``to_dict`` output (raw is dropped)."""
         return cls(
             text=d.get("text", ""),
@@ -694,7 +694,7 @@ def _post_json(url: str, body: dict, headers: dict, timeout: int,
         url, data=json.dumps(body).encode("utf-8"), headers=headers,
         method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read())
     except urllib.error.HTTPError as e:
         raw = e.read().decode("utf-8", "replace")[:400]
@@ -923,9 +923,7 @@ def _image_block(img: str) -> dict:
     passed through. Returns the OpenAI ``image_url`` block; callers that need
     the Anthropic shape convert it via ``_image_block_anthropic``.
     """
-    if img.startswith("data:"):
-        url = img
-    elif img.startswith("http://") or img.startswith("https://"):
+    if img.startswith("data:") or img.startswith("http://") or img.startswith("https://"):
         url = img
     else:
         # local file -> base64 data URI
@@ -1329,7 +1327,7 @@ def _get_json(url: str, headers: dict, timeout: int) -> dict:
     _require_http_url(url)
     req = urllib.request.Request(url, headers=headers, method="GET")
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read())
     except urllib.error.HTTPError as e:
         detail = _sanitize_error_body(
@@ -1340,10 +1338,21 @@ def _get_json(url: str, headers: dict, timeout: int) -> dict:
 
 
 __all__ = [
-    "Provider", "Completion", "REGISTRY", "list_providers", "get_provider",
-    "resolve_credential", "save_credential", "credential_status", "complete",
-    "complete_chain", "discover_models", "default_provider", "CONFIG_DIR",
-    "support_matrix", "replace",
+    "CONFIG_DIR",
+    "REGISTRY",
+    "Completion",
+    "Provider",
+    "complete",
+    "complete_chain",
+    "credential_status",
+    "default_provider",
+    "discover_models",
+    "get_provider",
+    "list_providers",
+    "replace",
+    "resolve_credential",
+    "save_credential",
+    "support_matrix",
 ]
 
 

@@ -11,7 +11,6 @@ import pytest
 from idun import providers as P
 from idun import retro as R
 
-
 # --------------------------------------------------------------------------
 # registry
 # --------------------------------------------------------------------------
@@ -266,6 +265,7 @@ def test_ascii_mode_avoids_unicode(monkeypatch):
 
 def test_shim_check_detects_hijack(tmp_path, monkeypatch):
     import shutil
+
     import idun_multi as M
 
     fake = tmp_path / "idun"
@@ -281,6 +281,7 @@ def test_shim_check_detects_hijack(tmp_path, monkeypatch):
 
 def test_shim_check_accepts_correct_shim(tmp_path, monkeypatch):
     import shutil
+
     import idun_multi as M
 
     good = tmp_path / "idun"

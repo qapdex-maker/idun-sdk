@@ -3,8 +3,8 @@ import json
 
 import pytest
 
-import idun_multi as M
 import idun.providers as P
+import idun_multi as M
 from idun.providers import Completion
 
 

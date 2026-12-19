@@ -183,9 +183,10 @@ def hf_upload(model: str, files: dict, token: str,
     api = HfApi(token=token)
     repo_url = api.create_repo(model, private=private, exist_ok=True)
     ops = []
-    from huggingface_hub import CommitOperationAdd
-    import tempfile
     import os as _os
+    import tempfile
+
+    from huggingface_hub import CommitOperationAdd
     for path, content in files.items():
         tmp = tempfile.NamedTemporaryFile(
             mode="w", suffix=f"_{_os.path.basename(path)}", delete=False,
@@ -199,6 +200,10 @@ def hf_upload(model: str, files: dict, token: str,
 
 
 __all__ = [
-    "load_hf_token", "hf_infer", "hf_whoami", "hf_model_status", "hf_upload",
     "SUGGESTED_TEXT_MODELS",
+    "hf_infer",
+    "hf_model_status",
+    "hf_upload",
+    "hf_whoami",
+    "load_hf_token",
 ]

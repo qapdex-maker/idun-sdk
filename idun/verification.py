@@ -63,7 +63,7 @@ class VerifyRecord:
         }
 
     @classmethod
-    def from_dict(cls, d: dict) -> "VerifyRecord":
+    def from_dict(cls, d: dict) -> VerifyRecord:
         return cls(
             state=d.get("state", UNKNOWN),
             model=d.get("model", ""),

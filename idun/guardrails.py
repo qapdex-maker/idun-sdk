@@ -198,11 +198,11 @@ def run_action(
 
 
 __all__ = [
-    "READ_ONLY",
     "MUTATION",
-    "STATUS_EXECUTED",
+    "READ_ONLY",
     "STATUS_DRY_RUN",
     "STATUS_ERROR",
+    "STATUS_EXECUTED",
     "ActionResult",
     "append_audit_log",
     "audit_path",

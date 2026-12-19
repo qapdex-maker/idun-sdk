@@ -20,12 +20,13 @@ import os
 import sys
 import time
 
-from idun import IdunClient, __version__, login as do_login, load_token, logo_path
-from idun.client import IdunResult
-from idun.auth import maybe_refresh, _load_meta, REFRESH_SLACK
-from idun.welcome import maybe_welcome
-from idun.providers import get_provider, save_credential
+from idun import IdunClient, __version__, load_token, logo_path
 from idun import _cli_retro as UI
+from idun import login as do_login
+from idun.auth import REFRESH_SLACK, _load_meta, maybe_refresh
+from idun.client import IdunResult
+from idun.providers import get_provider, save_credential
+from idun.welcome import maybe_welcome
 
 
 def _save_backend_token(backend: str, token: str) -> str:
@@ -73,6 +74,7 @@ def _run(args, prompt) -> IdunResult:
     backend = getattr(args, "backend", None)
     if getattr(args, "async_", False):
         import asyncio
+
         from idun.async_client import AsyncIdunClient
         from idun.providers import default_provider
         pid = backend or default_provider()
@@ -315,8 +317,9 @@ def cmd_packs(_args):
 def cmd_matrix(args):
     """Build an N x M answer matrix from documents + questions (IDEA α)."""
     import json
-    from idun.matrix import build_matrix
+
     from idun.ingest import load_documents
+    from idun.matrix import build_matrix
     docs = load_documents(args.docs)
     if not docs:
         UI.info("No .txt/.md/.pdf documents found in " + args.docs)
@@ -334,8 +337,9 @@ def cmd_matrix(args):
 def cmd_diff_docs(args):
     """Compare two documents across topics (IDEA γ: clause drift)."""
     import json
-    from idun.matrix import build_drift
+
     from idun.ingest import extract_text
+    from idun.matrix import build_drift
     try:
         a = extract_text(args.doc_a)
         b = extract_text(args.doc_b)

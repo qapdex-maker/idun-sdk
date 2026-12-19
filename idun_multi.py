@@ -23,12 +23,12 @@ import os
 import sys
 
 from idun import __version__ as VERSION
+from idun import _cli_retro as UI
 from idun import providers as P
 from idun import retro as R
-from idun import _cli_retro as UI
-from idun import verification as V
-from idun import review_parse as RP
 from idun import review_cache as RC
+from idun import review_parse as RP
+from idun import verification as V
 
 # VERSION is imported, never copied: a hardcoded literal here read "0.2.6" while
 # the package was 1.0.22, so `idun-multi --version` and `idun-multi doctor` both
@@ -219,11 +219,7 @@ def cmd_ask(args) -> int:
         try:
             for chunk in chunks:
                 full.append(chunk)
-                if args.raw:
-                    sys.stdout.write(chunk)
-                    sys.stdout.flush()
-                # JSON mode: collect only; emit a single object at the end
-                elif not getattr(args, "json", False):
+                if args.raw or not getattr(args, "json", False):
                     sys.stdout.write(chunk)
                     sys.stdout.flush()
         except (RuntimeError, ValueError) as e:
@@ -324,7 +320,7 @@ def cmd_race(args) -> int:
     return 0
 
 
-def _verify_state_mark(rec: "V.VerifyRecord") -> str:
+def _verify_state_mark(rec: V.VerifyRecord) -> str:
     return {
         V.OK: R.paint("ok", "ok"),
         V.FAIL: R.paint("FAIL", "err"),
@@ -871,7 +867,7 @@ def cmd_wizard(args) -> int:
         return 1
 
     from idun import config as C
-    from idun.providers import REGISTRY, save_credential, credential_status
+    from idun.providers import REGISTRY, credential_status, save_credential
 
     provs = list(REGISTRY)
     # Build and PRINT the provider table so the user can actually choose.

@@ -191,7 +191,7 @@ class WatcherLink:
         self._r: Any = None
         self._w: Any = None
 
-    def open(self) -> "WatcherLink":
+    def open(self) -> WatcherLink:
         # Two handles on one tty: "r+" on a non-seekable device raises
         # io.UnsupportedOperation (TextIOWrapper needs seek for mixed
         # read/write). Real serial ports behave the same, so this is
@@ -210,7 +210,7 @@ class WatcherLink:
         self._r = None
         self._w = None
 
-    def __enter__(self) -> "WatcherLink":
+    def __enter__(self) -> WatcherLink:
         return self.open()
 
     def __exit__(self, *exc) -> None:
@@ -219,7 +219,7 @@ class WatcherLink:
     def send(self, obj: dict) -> None:
         """Write one message to the MCU (pong, sleep_ack)."""
         if self._w is None:
-            raise IOError("watcher link not open")
+            raise OSError("watcher link not open")
         self._w.write(_encode(obj))
         self._w.flush()
 
@@ -230,7 +230,7 @@ class WatcherLink:
         echoed lines are skipped. Returns ``None`` on timeout.
         """
         if self._r is None:
-            raise IOError("watcher link not open")
+            raise OSError("watcher link not open")
         deadline = None if timeout is None else time.time() + timeout
         while True:
             if deadline is None:

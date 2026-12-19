@@ -26,9 +26,9 @@ _ORG = "qm" + "fi"
 _TENANT_HEAD = "885f01ab" + "-7364"
 _UPN_DOMAIN = "onmicrosoft" + r"\."  + "com"
 FORBIDDEN = (
-    re.compile(_ORG + r"[-a-z0-9]*", re.I),
-    re.compile(_TENANT_HEAD + r"-[0-9a-f-]+", re.I),
-    re.compile(_UPN_DOMAIN, re.I),
+    re.compile(_ORG + r"[-a-z0-9]*", re.IGNORECASE),
+    re.compile(_TENANT_HEAD + r"-[0-9a-f-]+", re.IGNORECASE),
+    re.compile(_UPN_DOMAIN, re.IGNORECASE),
 )
 
 

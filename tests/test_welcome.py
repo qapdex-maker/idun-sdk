@@ -12,7 +12,7 @@ Covers:
 import io
 import sys
 
-import idun.welcome as welcome
+from idun import welcome
 
 
 def _run_show(monkeypatch):
