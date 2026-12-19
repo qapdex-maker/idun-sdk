@@ -14,6 +14,11 @@ to semantic versioning (`MAJOR.MINOR.PATCH`).
 - `python -m build` is warning-free. Python 3.8 is dropped (EOL); minimum is
   3.9.
 
+### Added: LICENSE file and license-files metadata
+
+- Standard MIT `LICENSE` with `Copyright (c) 2026 Alexander Kleine`.
+- `license-files = ["LICENSE"]` ships the license text in wheel and sdist.
+
 ### Added: L3 guardrails for IDUN ONE (`idun.guardrails`)
 
 First code contribution of the IDUN ONE agent-device concept: action

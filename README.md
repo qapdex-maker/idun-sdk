@@ -362,4 +362,4 @@ runtime is also the Termux/Android path; local device tests cover that target.
 
 ## License
 
-MIT.
+MIT. See [LICENSE](LICENSE).
