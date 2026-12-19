@@ -18,6 +18,8 @@ Vorbereitung für lokale 1–4B-Inferenz auf RK3576/Sige5: HF-Modell →
 - `L1_RKLLM_PREPARATION.md` — vollständiger Plan: Ziele, Quellen/Messwerte,
   Toolchain, Skript, Deployment, Benchmark-Matrix, CPU-Fallback, Risiken,
   Checkliste.
+- `L0_L1_CHECKLISTE.md` — L0/L1-Analyse, Mainline-vs-BSP-Evidenz und
+  Hardware-/Test-Checkliste.
 - `scripts/rkllm_convert.py` — Konverter: Dry-Run, Validierung,
   load/build/export, Manifest mit SHA-256.
 - `tests/test_rkllm_convert.py` — Tests mit fake RKLLM-Toolkit.
@@ -72,3 +74,4 @@ Das Skript nimmt `llama-cli` aus PATH oder `LLAMA_CLI=/pfad/zu/llama-cli`.
    idun-sdk-Runtime verdrahten.
 
 Details, Quellen und Grenzen: `docs/idun-one/L1_RKLLM_PREPARATION.md`.
+L0/L1-Analyse und Test-/Hardware-Checkliste: `docs/idun-one/L0_L1_CHECKLISTE.md`.
