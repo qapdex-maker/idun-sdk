@@ -4,6 +4,24 @@ All notable changes to the Idun SDK are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project adheres
 to semantic versioning (`MAJOR.MINOR.PATCH`).
 
+## [Unreleased]
+
+### Added: L3 guardrails for IDUN ONE (`idun.guardrails`)
+
+First code contribution of the IDUN ONE agent-device concept: action
+guardrails so an agent can *act* on a device without ever mutating
+anything unconfirmed.
+
+- `run_action(name, fn, kind=...)`: read-only actions always execute;
+  mutations default to **dry-run** — `fn` is not even called without
+  confirmation (explicit flag, `confirm_callback` for the future
+  physical button, or `IDUN_ALLOW_MUTATIONS=1` headless policy).
+- Append-only JSONL audit trail (`~/.idun/.actions.jsonl`, 0600):
+  every attempt recorded — executed, dry-run, or error — with the error
+  *type* only, never the message (provider bodies can echo secrets).
+- 12 offline tests (`tests/test_guardrails.py`); verified native and
+  under emulated Debian/ARM64 (the Flipper-OS userspace stand-in).
+
 ## [1.0.34] — 2026-08-27
 
 ### Added: Solide-Stufe for the self-built PR reviewer (`idun-multi review`)
