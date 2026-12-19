@@ -188,12 +188,12 @@ def hf_upload(model: str, files: dict, token: str,
 
     from huggingface_hub import CommitOperationAdd
     for path, content in files.items():
-        tmp = tempfile.NamedTemporaryFile(
+        with tempfile.NamedTemporaryFile(
             mode="w", suffix=f"_{_os.path.basename(path)}", delete=False,
-            encoding="utf-8")
-        tmp.write(content)
-        tmp.close()
-        ops.append(CommitOperationAdd(path_in_repo=path, path_or_fileobj=tmp.name))
+            encoding="utf-8") as tmp:
+            tmp.write(content)
+            tmp.flush()
+            ops.append(CommitOperationAdd(path_in_repo=path, path_or_fileobj=tmp.name))
     commit = api.create_commit(model, operations=ops,
                                commit_message="idun-sdk hf push")
     return {"repo_url": str(repo_url), "commit": str(commit)}

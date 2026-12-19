@@ -123,8 +123,8 @@ def test_wake_starts_session_sleep_stops_it_cleanly(mcu, link, tmp_path):
         {"type": "sleep_ack"}, sort_keys=True)
 
     # 4) the whole story is in the audit log
-    lines = [json.loads(row) for row in
-             open(log, encoding="utf-8").read().splitlines()]
+    with open(log, encoding="utf-8") as fh:
+        lines = [json.loads(row) for row in fh.read().splitlines()]
     statuses = [row["status"] for row in lines]
     assert statuses == ["session_started", "wake_ignored_session_running",
                         "session_stopped"]
@@ -139,7 +139,8 @@ def test_power_telemetry_logged_and_sampled(mcu, link, tmp_path):
 
     assert sup.power_samples[-1]["mw"] == 740.0
     assert sup.power_samples[-1]["batt_pct"] == 82
-    line = json.loads(open(log, encoding="utf-8").read().splitlines()[-1])
+    with open(log, encoding="utf-8") as fh:
+        line = json.loads(fh.read().splitlines()[-1])
     assert line["event"] == W.EVT_POWER
     assert line["status"] == "telemetry"
     assert line["mw"] == 740.0

@@ -124,13 +124,11 @@ def test_save_credential_is_not_monkeypatched_anywhere():
         # Matches: monkeypatch.setattr(providers, "save_credential", ...)
         #          monkeypatch.setattr("idun.providers.save_credential", ...)
         #          patch("idun.providers.save_credential", ...) etc.
-        if 'save_credential' in src and (
-            "setattr" in src or "mock.patch" in src or "patch(" in src
-        ):
-            # Only flag if the patch TARGETS save_credential specifically.
-            if '"save_credential"' in src or "'save_credential'" in src or \
-               "save_credential," in src or "save_credential)" in src:
-                patched.append(name)
+        if ('save_credential' in src and (
+            "setattr" in src or "mock.patch" in src or "patch(" in src)
+            and ('"save_credential"' in src or "'save_credential'" in src
+                 or "save_credential," in src or "save_credential)" in src)):
+            patched.append(name)
     assert patched == [], (
         "save_credential is mocked away in these test files (A1 anti-pattern "
         "would return): " + ", ".join(patched)

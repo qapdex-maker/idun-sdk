@@ -35,7 +35,7 @@ import json
 import os
 import time
 from dataclasses import dataclass
-from typing import Any, Callable, Optional
+from typing import Any, Callable
 
 READ_ONLY = "read_only"
 MUTATION = "mutation"
@@ -115,14 +115,14 @@ def append_audit_log(path: str, record: dict) -> None:
 
 def run_action(
     name: str,
-    fn: Optional[Callable[..., Any]] = None,
+    fn: Callable[..., Any] | None = None,
     *,
     kind: str = MUTATION,
     confirmed: bool = False,
     args: tuple = (),
-    kwargs: Optional[dict] = None,
-    confirm_callback: Optional[Callable[[str], Any]] = None,
-    log_path: Optional[str] = None,
+    kwargs: dict | None = None,
+    confirm_callback: Callable[[str], Any] | None = None,
+    log_path: str | None = None,
 ) -> ActionResult:
     """Run ``fn`` under the guardrail policy and audit the attempt.
 
@@ -177,7 +177,7 @@ def run_action(
     if not allowed and confirm_callback is not None:
         try:
             allowed = bool(confirm_callback(name))
-        except Exception:
+        except Exception:  # noqa: BLE001  # a broken confirmation button means NO
             allowed = False  # a broken button means NO, never maybe
 
     if not allowed:

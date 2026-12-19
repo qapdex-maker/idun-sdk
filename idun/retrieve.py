@@ -28,7 +28,7 @@ def chunk_text(text, size=1500, overlap=150):
     return chunks
 
 
-_STOP = set(["the", "a", "an", "and", "or", "of", "to", "in", "on", "for", "with", "is", "are", "was", "were", "be", "been", "being", "this", "that", "these", "those", "it", "its", "as", "at", "by", "from", "we", "you", "they", "he", "she", "them", "will", "would", "can", "could", "should", "may", "might", "must", "do", "does", "did", "has", "have", "had", "not", "no", "nor", "so", "if", "then", "than", "too", "very", "just", "also", "more", "most", "other", "some", "any", "all", "each", "both", "few", "many", "such", "only", "own", "same", "s", "t", "can", "t"])
+_STOP = {"the", "a", "an", "and", "or", "of", "to", "in", "on", "for", "with", "is", "are", "was", "were", "be", "been", "being", "this", "that", "these", "those", "it", "its", "as", "at", "by", "from", "we", "you", "they", "he", "she", "them", "will", "would", "can", "could", "should", "may", "might", "must", "do", "does", "did", "has", "have", "had", "not", "no", "nor", "so", "if", "then", "than", "too", "very", "just", "also", "more", "most", "other", "some", "any", "all", "each", "both", "few", "many", "such", "only", "own", "same", "s", "t"}
 
 
 def _tokens(s):

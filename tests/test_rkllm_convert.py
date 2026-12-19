@@ -73,6 +73,7 @@ def _run(workspace, *args, env=None):
         env=run_env,
         text=True,
         capture_output=True,
+        check=False,
     )
 
 

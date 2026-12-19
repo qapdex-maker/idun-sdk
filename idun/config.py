@@ -111,8 +111,7 @@ def _load() -> dict:
         _cache = tomllib.loads(text)
     except ModuleNotFoundError:
         _cache = _parse_toml(text)
-    except Exception:
-        # corrupt config must never crash the SDK — fall back to no config
+    except Exception:  # noqa: BLE001  # corrupt config must never crash the SDK
         _cache = {}
     return _cache
 

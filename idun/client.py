@@ -20,7 +20,6 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
-from typing import List, Optional
 
 from . import providers as _pr
 from .providers import get_provider, resolve_credential
@@ -50,7 +49,7 @@ def _config_defaults() -> dict:
 
         cfg = _cfg.load_config()
         return cfg.get("defaults", {}) or {}
-    except Exception:
+    except Exception:  # noqa: BLE001  # unreadable/corrupt config must not crash the SDK
         return {}
 
 
@@ -102,7 +101,7 @@ class Step:
 @dataclass
 class IdunResult:
     text: str
-    steps: List[Step] = field(default_factory=list)
+    steps: list[Step] = field(default_factory=list)
     model: str = ""
     raw: dict = field(default_factory=dict)
 
@@ -194,7 +193,7 @@ def format_diff(d: dict, fmt: str = "md") -> str:
 def _normalize_output(data: dict) -> IdunResult:
     """Convert Foundry Responses output[] into (final_text, steps[])."""
     text = ""
-    steps: List[Step] = []
+    steps: list[Step] = []
     for o in data.get("output", []):
         otype = o.get("type")
         if otype == "message" and o.get("role") == "assistant":
@@ -221,18 +220,18 @@ def _normalize_output(data: dict) -> IdunResult:
 class IdunClient:
     def __init__(
         self,
-        token: Optional[str] = None,
-        base: Optional[str] = None,
-        project: Optional[str] = None,
-        agent: Optional[str] = None,
-        api_version: Optional[str] = None,
+        token: str | None = None,
+        base: str | None = None,
+        project: str | None = None,
+        agent: str | None = None,
+        api_version: str | None = None,
         timeout: int = 600,
-        backend: Optional[str] = None,
-        hf_token: Optional[str] = None,
-        hf_model: Optional[str] = None,
-        openai_token: Optional[str] = None,
-        openai_model: Optional[str] = None,
-        openai_base: Optional[str] = None,
+        backend: str | None = None,
+        hf_token: str | None = None,
+        hf_model: str | None = None,
+        openai_token: str | None = None,
+        openai_model: str | None = None,
+        openai_base: str | None = None,
     ) -> None:
         # --- backend selection (multi-backend support) ---
         # The provider registry in providers.py is the single source of truth.
@@ -311,7 +310,7 @@ class IdunClient:
     # Transient server errors that are worth retrying (Foundry returns these
     # intermittently — observed live as bare HTTP 500 with no body). 401 is NOT
     # here: that is a token problem, handled separately by maybe_refresh().
-    _RETRYABLE = {500, 502, 503, 429}
+    _RETRYABLE = frozenset({500, 502, 503, 429})
 
     def _post_with_retry(self, prompt: str, max_output_tokens: int,
                          max_attempts: int = 3) -> dict:
@@ -321,7 +320,7 @@ class IdunClient:
         max_attempts it re-raises with the last body. Non-retryable errors
         (e.g. 400 invalid_payload, 401) propagate immediately.
         """
-        last_err: Optional[urllib.error.HTTPError] = None
+        last_err: urllib.error.HTTPError | None = None
         for attempt in range(max_attempts):
             try:
                 return self._post_once(prompt, max_output_tokens)
@@ -402,10 +401,7 @@ class IdunClient:
                 rotated = maybe_refresh(force=True)
                 if rotated:
                     self.token = rotated
-                    try:
-                        data = self._post_with_retry_messages(messages, max_output_tokens)
-                    except RuntimeError:
-                        raise
+                    data = self._post_with_retry_messages(messages, max_output_tokens)
                 else:
                     raise
             else:
@@ -472,10 +468,7 @@ class IdunClient:
                 rotated = maybe_refresh(force=True)
                 if rotated:
                     self.token = rotated
-                    try:
-                        data = await loop.run_in_executor(None, self._post_with_retry, prompt, max_output_tokens)
-                    except RuntimeError:
-                        raise
+                    data = await loop.run_in_executor(None, self._post_with_retry, prompt, max_output_tokens)
                 else:
                     raise
             else:
@@ -501,7 +494,7 @@ class Conversation:
     def __init__(self, client: IdunClient, max_output_tokens: int = 4096) -> None:
         self.client = client
         self.max_output_tokens = max_output_tokens
-        self.history: List[tuple] = []  # (role, text)
+        self.history: list[tuple] = []  # (role, text)
 
     @staticmethod
     def _to_messages(history: list, prompt: str) -> list:
@@ -519,7 +512,7 @@ class Conversation:
         })
         return msgs
 
-    def ask(self, prompt: str, max_output_tokens: Optional[int] = None) -> IdunResult:
+    def ask(self, prompt: str, max_output_tokens: int | None = None) -> IdunResult:
         """Ask a follow-up; records both sides in history. Returns IdunResult."""
         messages = self._to_messages(self.history, prompt)
         res = self.client.complete_messages(messages, max_output_tokens or self.max_output_tokens)
@@ -527,7 +520,7 @@ class Conversation:
         self.history.append(("assistant", res.text))
         return res
 
-    async def ask_async(self, prompt: str, max_output_tokens: Optional[int] = None) -> IdunResult:
+    async def ask_async(self, prompt: str, max_output_tokens: int | None = None) -> IdunResult:
         # sync call in executor keeps stdlib-only; message-list path is sync
         loop = asyncio.get_running_loop()
         messages = self._to_messages(self.history, prompt)

@@ -11,12 +11,13 @@ import json
 import stat
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import ClassVar
 
 from idun import providers as P
 
 
 class _Stub(BaseHTTPRequestHandler):
-    seen = []
+    seen: ClassVar[list] = []
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
@@ -54,7 +55,7 @@ def _complete_against_stub(monkeypatch, tmp_path, env):
         monkeypatch.setattr(P, "CONFIG_DIR", str(tmp_path))
         monkeypatch.setenv(
             "IDUN_GEMINI_BASE",
-            "http://127.0.0.1:%d/v1beta/openai" % server.server_address[1])
+            f"http://127.0.0.1:{server.server_address[1]}/v1beta/openai")
         for key in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_TOKEN"):
             monkeypatch.delenv(key, raising=False)
         for key, value in env.items():

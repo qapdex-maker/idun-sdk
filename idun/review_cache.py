@@ -14,7 +14,6 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-from typing import Optional
 
 CACHE_FILE = os.path.join(os.path.expanduser("~"), ".idun", ".review_cache.json")
 
@@ -50,7 +49,7 @@ def _save(data: dict) -> None:
         pass
 
 
-def get(repo: str, pr: str, index: int, chunk: str) -> Optional[str]:
+def get(repo: str, pr: str, index: int, chunk: str) -> str | None:
     """Return the cached raw provider review text for a chunk, or None."""
     data = _load()
     key = _chunk_key(repo, pr, index, chunk)

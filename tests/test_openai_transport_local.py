@@ -7,12 +7,13 @@ inspect the request that was really sent. No live call, no real secret.
 import json
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import ClassVar
 
 from idun import providers as P
 
 
 class _Stub(BaseHTTPRequestHandler):
-    seen = []
+    seen: ClassVar[list] = []
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
@@ -54,7 +55,7 @@ def test_openai_complete_sends_bearer_key_to_configured_base(monkeypatch, tmp_pa
     try:
         monkeypatch.setattr(P, "CONFIG_DIR", str(tmp_path))
         monkeypatch.setenv("IDUN_OPENAI_BASE",
-                           "http://127.0.0.1:%d/v1" % server.server_address[1])
+                           f"http://127.0.0.1:{server.server_address[1]}/v1")
         monkeypatch.setenv("OPENAI_API_KEY", "sk_synthetic_transport_key")
         result = P.complete("openai", "ping", model="gpt-4o-mini",
                             max_tokens=16, no_cache=True)

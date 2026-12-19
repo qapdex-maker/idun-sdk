@@ -112,6 +112,7 @@ def test_console_script_runs_help(name):
         text=True,
         timeout=120,
         stdin=subprocess.DEVNULL,
+        check=False,
     )
     assert proc.returncode == 0, (
         f"{name} --help exited {proc.returncode}\n"
@@ -143,6 +144,7 @@ def test_console_script_wrapper_exists_and_exits_cleanly(name):
         text=True,
         timeout=120,
         stdin=subprocess.DEVNULL,
+        check=False,
     )
     assert proc.returncode == 0, (
         f"{name} exited {proc.returncode} on startup\n"

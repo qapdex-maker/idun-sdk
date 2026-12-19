@@ -420,7 +420,7 @@ def resolve_credential(p: Provider) -> str:
         kr = load_keyring(p)
         if kr:
             return kr
-    except Exception:
+    except Exception:  # noqa: BLE001,S110  # optional keyring mirror; never fatal
         pass
     return ""
 
@@ -492,7 +492,7 @@ def save_credential(p: Provider, token: str) -> str:
     try:
         from .keyring_store import store_keyring
         store_keyring(p, token)
-    except Exception:
+    except Exception:  # noqa: BLE001,S110  # optional keyring mirror; never fatal
         pass
     return p.token_file
 
@@ -511,7 +511,7 @@ def credential_status(p: Provider) -> str:
         from .keyring_store import keyring_status
         if keyring_status(p):
             return "keyring"
-    except Exception:
+    except Exception:  # noqa: BLE001,S110  # optional keyring status; never fatal
         pass
     return "none" if p.needs_key else "not-required"
 
@@ -923,7 +923,7 @@ def _image_block(img: str) -> dict:
     passed through. Returns the OpenAI ``image_url`` block; callers that need
     the Anthropic shape convert it via ``_image_block_anthropic``.
     """
-    if img.startswith("data:") or img.startswith("http://") or img.startswith("https://"):
+    if img.startswith(("data:", "http://", "https://")):
         url = img
     else:
         # local file -> base64 data URI
@@ -948,7 +948,7 @@ def _image_block_anthropic(img: str) -> dict:
         mime = head.split(";")[0].replace("data:", "") or "image/png"
         return {"type": "image", "source": {"type": "base64",
                                              "media_type": mime, "data": payload}}
-    if img.startswith("http://") or img.startswith("https://"):
+    if img.startswith(("http://", "https://")):
         return {"type": "image", "source": {"type": "url", "url": img}}
     import base64
     with open(img, "rb") as fh:

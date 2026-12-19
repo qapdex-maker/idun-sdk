@@ -163,7 +163,8 @@ def test_save_credential_is_created_owner_only(monkeypatch, tmp_path):
     st = os.stat(path)
     # owner read/write only -- no group/other bits
     assert oct(st.st_mode & 0o077) == "0o0"
-    assert open(path).read() == "sk-secret-value"
+    with open(path, encoding="utf-8") as fh:
+        assert fh.read() == "sk-secret-value"
 
 
 def test_save_credential_failure_leaves_no_partial_file(monkeypatch, tmp_path):

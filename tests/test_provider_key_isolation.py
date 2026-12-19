@@ -4,6 +4,8 @@ Every provider resolves its own key. Azure keeps a legacy generic env name but
 must advertise a provider-specific name first, and the Foundry Agent Service
 path must use Entra -- not a silently ignored API key.
 """
+from typing import ClassVar
+
 import idun.client as client_mod
 from idun import providers as P
 
@@ -64,7 +66,7 @@ def test_azure_complete_uses_entra_and_does_not_read_an_api_key(monkeypatch, tmp
 
     class _Result:
         text = "entra-ok"
-        steps = []
+        steps: ClassVar[list] = []
 
     class _FakeClient:
         def complete(self, prompt, max_output_tokens=None):

@@ -165,7 +165,7 @@ def _load_history(path: str) -> list[dict]:
     if isinstance(data, dict):
         data = data.get("messages", [])
     if not isinstance(data, list):
-        raise ValueError(f"{path}: expected a JSON list or {{'messages': [...]}}")
+        raise TypeError(f"{path}: expected a JSON list or {{'messages': [...]}}")
     return [m for m in data if isinstance(m, dict) and "role" in m and "content" in m]
 
 
@@ -642,7 +642,7 @@ def cmd_review(args) -> int:
     try:
         diff = subprocess.run(
             ["gh", "pr", "diff", gh_pr, "--repo", gh_repo],
-            capture_output=True, text=True, timeout=120
+            capture_output=True, text=True, timeout=120, check=False,
         ).stdout
     except FileNotFoundError:
         print(R.status("err", "gh CLI nicht gefunden."))
@@ -814,7 +814,7 @@ def cmd_doctor(_args) -> int:
     try:
         from idun.keyring_store import keyring_enabled
         kr = "keyring (opt-in)" if keyring_enabled() else "file only"
-    except Exception:
+    except Exception:  # noqa: BLE001  # optional provider fallback; best-effort
         kr = "file only"
     lines.append(f"secrets     : {kr}")
     print(R.box(lines, title="ENVIRONMENT"))
@@ -878,7 +878,7 @@ def cmd_wizard(args) -> int:
     ])
     try:
         print(R.table(rows, headers=("n", "provider-id", "name", "tier")))
-    except Exception:
+    except Exception:  # noqa: BLE001  # fallback: plain listing
         # fallback: plain listing
         for n, pid, label, tier in rows:
             print(f"  {n}) {pid:12} {label} ({tier})")

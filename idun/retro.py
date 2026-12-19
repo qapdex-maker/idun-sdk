@@ -313,7 +313,7 @@ BLOCKS = "░▒▓█"
 def bar(fraction: float, w: int = 24, role: str = "ok") -> str:
     """A blocky 16-bit style progress bar."""
     fraction = max(0.0, min(1.0, fraction))
-    filled = int(round(fraction * w))
+    filled = round(fraction * w)
     if os.environ.get("IDUN_ASCII"):
         body = "#" * filled + "." * (w - filled)
     else:
@@ -352,7 +352,7 @@ class Spinner:
         if msg:
             print(msg)
 
-    def __enter__(self) -> Spinner:
+    def __enter__(self) -> Spinner:  # noqa: PYI034  # runtime returns self; Self needs typing_extensions on 3.9
         self.tick()
         return self
 

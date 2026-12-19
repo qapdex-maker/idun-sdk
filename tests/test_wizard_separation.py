@@ -43,11 +43,11 @@ def _run(args, inp: str, fn, token: str = ""):
     """Run wizard fn with faked TTY stdin, return (rc, stdout)."""
     buf = io.StringIO(inp)
     out = io.StringIO()
-    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-        with mock.patch("sys.stdin", buf), \
-             mock.patch("sys.stdin.isatty", return_value=True), \
-             mock.patch("getpass.getpass", return_value=token):
-            rc = fn(args)
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out), \
+        mock.patch("sys.stdin", buf), \
+        mock.patch("sys.stdin.isatty", return_value=True), \
+        mock.patch("getpass.getpass", return_value=token):
+        rc = fn(args)
     return rc, out.getvalue()
 
 
@@ -78,7 +78,7 @@ def test_idun_multi_wizard_lists_providers_and_selects(isolated):
 
 
 def test_idun_multi_wizard_skip_keeps_provider_unset(isolated):
-    rc, out = _run([], "s\nq\n", __import__("idun_multi").cmd_wizard)
+    rc, _out = _run([], "s\nq\n", __import__("idun_multi").cmd_wizard)
     assert rc == 0
     # skip must NOT write a provider default
     if (isolated / "config.toml").exists():
@@ -89,7 +89,7 @@ def test_idun_multi_wizard_skip_keeps_provider_unset(isolated):
 def test_idun_wizard_skip_is_safe(isolated):
     """Aborting the Azure wizard leaves config untouched / no crash."""
     from idun_cli import cmd_wizard
-    rc, out = _run([], "q\n", cmd_wizard)
+    rc, _out = _run([], "q\n", cmd_wizard)
     assert rc == 0
     # config may or may not exist, but must not contain a provider default
     if (isolated / "config.toml").exists():

@@ -324,7 +324,8 @@ def cmd_matrix(args):
     if not docs:
         UI.info("No .txt/.md/.pdf documents found in " + args.docs)
         return 1
-    questions = [q.strip() for q in open(args.questions, encoding="utf-8") if q.strip()]
+    with open(args.questions, encoding="utf-8") as fh:
+        questions = [q.strip() for q in fh if q.strip()]
     if not questions:
         UI.info("No questions found in " + args.questions)
         return 1
@@ -346,7 +347,8 @@ def cmd_diff_docs(args):
     except (ValueError, RuntimeError) as e:
         UI.info(str(e))
         return 1
-    topics = [t.strip() for t in open(args.topics, encoding="utf-8") if t.strip()]
+    with open(args.topics, encoding="utf-8") as fh:
+        topics = [t.strip() for t in fh if t.strip()]
     if not topics:
         UI.info("No topics found in " + args.topics)
         return 1
