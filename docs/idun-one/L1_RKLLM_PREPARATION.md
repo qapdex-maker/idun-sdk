@@ -346,10 +346,23 @@ Linear HER-7 bzw. einen Nachweis im Workspace, nicht nur in diese Notiz.
 
 - [ ] Sige5/BPI-M5 Pro beschaffen (HER-4) — Voraussetzung für die NPU-
       Messung; bis dahin bleibt es bei Vorbereitung/CPU-Referenz.
-- [ ] x86-Conversion-Host mit Toolchain v1.3.1 (Python 3.10–3.12) einrichten.
-- [ ] `rkllm_convert.py --dry-run` gegen ein echtes Modell/Dataset laufen lassen.
+- [x] x86-Conversion-Host mit Toolchain v1.3.1 (Python 3.10–3.12) einrichten.
+      *Erledigt 2026-12-20 im Hermes-Container (Python 3.12.16 via uv,*
+      *torch 2.6.0+cpu, transformers 5.8.0); siehe*
+      *`bench/rkllm_conversion_2026-12-20.md`.*
+- [x] `rkllm_convert.py --dry-run` gegen ein echtes Modell/Dataset laufen lassen.
+      *Erledigt 2026-12-20 gegen Qwen2.5-0.5B-Instruct + echte Kalibrierdaten*
+      *(8 Beispiele, Chat-Template), Exit 0.*
+- [x] Erste echte Konvertierung E2E: **SmolLM2-135M-Instruct →
+      `.rkllm` (RK3576, W4A16/grq)** mit echtem Toolkit v1.3.1, Exit 0,
+      SHA-256 manifest-verifiziert (2026-12-20). *Pipeline-Beweis, kein
+      Triage-Modell.* Qwen2.5-0,5B+ braucht einen größeren Host: das Toolkit
+      erzwingt float32 beim CPU-Load (fp16/bf16 abgelehnt), 0,5B OOM-te bei
+      3 GB RAM; `grq` wird offiziell „with CUDA“ empfohlen. Details:
+      `bench/rkllm_conversion_2026-12-20.md`.
 - [ ] Qwen2.5-1.5B (bzw. 1,8B) W4A16/RK3576 konvertieren; Manifest/Hash
-      prüfen.
+      prüfen. *(Braucht x86-Host mit ≥8 GB RAM bzw. CUDA — im 3-GB-Container
+      nachweislich nicht machbar, s. o.)*
 - [ ] Auf Sige5 deployen, Smoke-Test, NPU-Lade-/Inferenztest; bei Bedarf
       CPU-Fallback.
 - [ ] Benchmark-Matrix (0,5B/1,5B/1,8B/4B, W4A16/W8A8, NPU vs. CPU) mit
