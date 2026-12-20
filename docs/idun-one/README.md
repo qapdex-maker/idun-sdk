@@ -1,7 +1,7 @@
 # IDUN ONE L1 — RKLLM-Workflow (HER-7)
 
 Vorbereitung für lokale 1–4B-Inferenz auf RK3576/Sige5: HF-Modell →
-`.rkllm` auf x86, Deployment und Messplan auf dem Gerät. Stand 2026-12-19.
+`.rkllm` auf x86, Deployment und Messplan für das Gerät. Stand 2026-12-20.
 
 ## Status
 
