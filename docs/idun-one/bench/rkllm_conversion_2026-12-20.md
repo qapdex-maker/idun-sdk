@@ -80,8 +80,8 @@ vom Modell:
 - **LFM2.5-230M, W4A16/grq:** erster Optimierungs-Pass (14 Iterationen) lief in
   ca. 5 min, der zweite Pass brauchte ~17 min pro Iteration; der Log stand bei
   5/14 nach 1:28 ohne Fortschritt und ohne `CONVERT-EXIT` (Prozess war beendet).
-- **LFM2.5-350M, W4A16/grq:** Exit 137 (OOM-Kill, typisch bei >3 GB) während
-  des zweiten Optimierungs-Passes (0/16).
+- **LFM2.5-350M, W4A16/grq:** Exit 137 (SIGKILL; bei 3 GB RAM sehr
+  wahrscheinlich OOM) während des zweiten Optimierungs-Passes (0/16).
 - Das Toolkit warnt selbst: „The grq quantization algorithm finetunes the model
   parameters and is recommended to be used with CUDA.“
 - **W8A8/`normal`** (LFM2.5-230M) umgeht den Finetune-Pass und
