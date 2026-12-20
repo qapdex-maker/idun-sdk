@@ -1,8 +1,8 @@
 # L0/L1-Analyse und Hardware-Checkliste
 
-**Stand:** 2026-12-19  
+**Stand:** 2026-12-20  
 **Scope:** IDUN ONE — L0 (RP2350/MCU) und L1 (RK3576/Linux/NPU)  
-**Status:** Analyse und Checkliste. Source-Level-Verifikation der Kernel-/Config-/DTS-Struktur; keine Hardware-Runs, keine echte RKLLM-Konvertierung, keine NPU-Messung. x86-CPU-Werke sind Referenz, kein NPU-Nachweis.
+**Status:** Analyse und Checkliste, Stand 2026-12-20. Source-Level-Verifikation der Kernel-/Config-/DTS-Struktur; keine Hardware-Runs auf dem Sige5, keine NPU-Messung. Echte x86-Conversion-Läufe sind Pipeline-/Architektur-Beweise (SmolLM2-135M W4A16/grq, LFM2.5-230M W8A8/normal), kein Sige5-/NPU-Nachweis. x86-CPU-Werke sind Referenz.
 
 ## 1. Einordnung und Quellen
 
@@ -103,4 +103,4 @@ BSP-Image mit aktivem RKNPU; NPU-Runtime-Smoke grün; Benchmarks 2–3 Läufe mi
 - `https://github.com/flipperdevices/flipperone-testing`: README/docs.
 - `https://github.com/flipperdevices/rkbin`: Boot-Blobs.
 
-**Hinweis:** Diese Dokumentation ist eine Analyse/Checkliste, kein Hardware-Nachweis. Konkrete Werte (NPU-Tok/s, Latenzen, Konvertierungs-Ergebnisse) erst nach echten Runs mit dokumentierter Firmware-/Modell-/Toolchain-Version.
+**Hinweis:** Diese Dokumentation ist eine Analyse/Checkliste, kein Hardware-Nachweis. Konkrete Werte (NPU-Tok/s, Latenzen, Konvertierungs-Ergebnisse auf dem Sige5) erst nach echten Runs mit dokumentierter Firmware-/Modell-/Toolchain-Version. Die x86-Läufe vom 20.12. dokumentieren Toolchain und Architekturabdeckung, nicht Sige5-Inferenz.

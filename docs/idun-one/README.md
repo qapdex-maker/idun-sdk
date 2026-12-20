@@ -5,13 +5,18 @@ Vorbereitung für lokale 1–4B-Inferenz auf RK3576/Sige5: HF-Modell →
 
 ## Status
 
-- **Umgesetzt:** Konvertierungsskript, Doku, Benchmark-Plan, CPU-Referenz.
+- **Umgesetzt:** Konvertierungsskript, Doku, Benchmark-Plan, CPU-Referenz und
+  **erste echte Konvertierungsläufe** (2026-12-20): SmolLM2-135M W4A16/grq
+  (Pipeline-Beweis) und LFM2.5-230M W8A8/normal (zweite Architektur).
 - **Getestet:** Skript mit fake RKLLM-Toolkit (Orchestrierung, Manifest,
-  SHA-256, Validierungen) und x86-llama.cpp-CPU-Benchmark (23–25 tok/s für
+  SHA-256, Validierungen), beide echten Läufe (Exit 0, SHA-256
+  manifest-verifiziert) und der x86-llama.cpp-CPU-Benchmark (23–25 tok/s für
   Qwen2.5-1.5B Q4_K_M, 4 Kerne).
-- **Offen:** echter Konvertierungslauf mit echtem Toolkit/Modell, NPU-
-  Inferenz und Sige5-Messung (Hardware/Toolkit nicht in dieser Umgebung).
-  Kein `.rkllm` und keine NPU-Zahl wird hier behauptet.
+- **Offen:** NPU-Inferenz und Sige5-Messung (Hardware, HER-4),
+  Produktionskonvertierung 1,5B/1,8B auf größeren/CUDA-Host. grq/W4A16 ist
+  auf dem 3-GB-CPU-Container nicht praktikabel (zweiter Optimierungs-Pass);
+  W8A8/normal ist die CPU-Variante. Die `.rkllm`-Artefakte liegen im Workspace
+  `idun-one-l1/out/` (nicht im Repo); Hashes stehen in den Docs.
 
 ## Dateien
 
@@ -25,6 +30,8 @@ Vorbereitung für lokale 1–4B-Inferenz auf RK3576/Sige5: HF-Modell →
 - `tests/test_rkllm_convert.py` — Tests mit fake RKLLM-Toolkit.
 - `docs/idun-one/bench/run_cpu_bench.sh` — drei llama.cpp-Läufe und Tokens/s-Ausgabe.
 - `docs/idun-one/bench/cpu_fallback.md` — x86-Messung, Reproduktion, Sige5-Plan.
+- `docs/idun-one/bench/rkllm_conversion_2026-12-20.md` — erste echte Läufe:
+  SmolLM2-135M W4A16/grq und LFM2.5-230M W8A8/normal, inkl. grq/CPU-Befund.
 
 ## Quick Start
 

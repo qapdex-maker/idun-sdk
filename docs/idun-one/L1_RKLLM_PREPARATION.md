@@ -1,12 +1,13 @@
 # IDUN ONE — L1: RKLLM-Workflow vorbereiten (HER-7)
 
-**Status:** Vorbereitung umgesetzt bis „Konvertierungsskript + Messplan“.
-Die eigentliche NPU-Messung auf dem Sige5 ist hardwaregebunden und noch
-nicht ausgeführt. Alle Zahlen unten sind mit Quelle und Plattform markiert;
-nichts davon ist ein Messergebnis auf dem IDUN-ONE-Gerät.
+**Status:** Vorbereitung und erste echte Konvertierungsläufe umgesetzt
+(2026-12-20): SmolLM2-135M W4A16/grq (Pipeline-Beweis) und LFM2.5-230M
+W8A8/normal (zweite Architektur). Die NPU-Inferenz/Messung auf dem Sige5 ist
+hardwaregebunden und noch nicht ausgeführt. Alle Zahlen unten sind mit Quelle
+und Plattform markiert; nichts davon ist ein Messergebnis auf dem IDUN-ONE-Gerät.
 
 - **Ticket:** HER-7 — L1: RKLLM-Workflow vorbereiten (Zielklasse 1–4B)
-- **Datum:** 2026-12-19
+- **Datum:** 2026-12-19, Stand 2026-12-20
 - **Artefakte (Repo):** `scripts/rkllm_convert.py`,
   `tests/test_rkllm_convert.py`, `docs/idun-one/bench/run_cpu_bench.sh`,
   `docs/idun-one/bench/cpu_fallback.md`, dieser Bericht.
@@ -218,9 +219,21 @@ Geprüft (ohne echtes Toolkit/Modell/Gerät):
   `--force`, Dataset ohne `target`, fehlendes Toolkit → Exit 2 mit klarem
   Hinweis.
 
-**Nicht geprüft:** echter Konvertierungslauf mit dem echten Toolkit und einem
-echten Modell (Toolkit/Modell/ausreichend RAM nicht in dieser Umgebung),
-NPU-Inferenz und Sige5-Messung. Das ist der nächste Hardware-Schritt.
+**Echte Läufe 2026-12-20** (Toolkit 1.3.1, Python 3.12.16, torch 2.6.0+cpu):
+
+- SmolLM2-135M-Instruct → W4A16/grq: Exit 0, 160.544.852 Bytes,
+  SHA-256 `c1974d0f…33418ad8` manifest-verifiziert; Pipeline-Beweis, kein
+  Triage-Modell.
+- LFM2.5-230M → W8A8/normal: Exit 0, 380.250.652 Bytes,
+  SHA-256 `bb227709…5a103fd0c` manifest-verifiziert; zweite Architektur
+  (`Lfm2ForCausalLM`), kein Triage-Modell, ~34 s gesamt.
+- `rkllm_convert.py --dry-run` gegen echtes Qwen2.5-0.5B + echte Kalibrierdaten
+  (8 Beispiele, Chat-Template), Exit 0.
+
+**Nicht geprüft:** NPU-Inferenz und Sige5-Messung (Hardware, HER-4),
+Produktionskonvertierung 1,5B/1,8B (braucht ≥8 GB RAM bzw. CUDA) sowie
+grq/W4A16 auf reinem CPU-Host (nicht praktikabel; W8A8/normal ist die
+CPU-Variante). Details: `bench/rkllm_conversion_2026-12-20.md`.
 
 ---
 
@@ -360,6 +373,12 @@ Linear HER-7 bzw. einen Nachweis im Workspace, nicht nur in diese Notiz.
       erzwingt float32 beim CPU-Load (fp16/bf16 abgelehnt), 0,5B OOM-te bei
       3 GB RAM; `grq` wird offiziell „with CUDA“ empfohlen. Details:
       `bench/rkllm_conversion_2026-12-20.md`.
+- [x] Zweite Architektur E2E: **LFM2.5-230M → `.rkllm` (RK3576,
+      W8A8/normal)** mit echtem Toolkit, Exit 0, 380.250.652 Bytes,
+      SHA-256 manifest-verifiziert (2026-12-20). *Architektur-/Pipeline-Beweis,
+      kein Triage-Modell.* grq/W4A16 ist auf CPU nicht praktikabel (zweiter
+      Optimierungs-Pass ~17 min/Iteration; 350M Exit 137/OOM); W8A8/normal
+      konvertiert in ~34 s.
 - [ ] Qwen2.5-1.5B (bzw. 1,8B) W4A16/RK3576 konvertieren; Manifest/Hash
       prüfen. *(Braucht x86-Host mit ≥8 GB RAM bzw. CUDA — im 3-GB-Container
       nachweislich nicht machbar, s. o.)*

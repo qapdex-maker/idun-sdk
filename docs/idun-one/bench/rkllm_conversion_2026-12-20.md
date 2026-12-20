@@ -3,8 +3,9 @@
 **Ticket:** HER-7 (L1: RKLLM-Workflow vorbereiten)
 **Aussage:** Der komplette Konvertierungspfad `HF-Modell → .rkllm` läuft
 erstmals **mit dem echten RKLLM-Toolkit** end-to-end auf einem x86-Host.
-Kein NPU-Inferenztest (kein Sige5), keine Triage-Aussage über das
-verwendete Modell — dieser Lauf beweist die **Toolchain**, nicht das Modell.
+Zweiter Lauf mit einer anderen Architektur (LFM2.5-230M, W8A8/normal) erfolgreich.
+Kein NPU-Inferenztest (kein Sige5), keine Triage-Aussage über die verwendeten
+Modelle — die Läufe beweisen die **Toolchain/Architekturabdeckung**, nicht das Modell.
 
 ## Ergebnis
 
@@ -50,11 +51,58 @@ verwendete Modell — dieser Lauf beweist die **Toolchain**, nicht das Modell.
    nicht eifrig. Für eine CUDA-Host-Toolchain sollte das Wheel-Set nochmal
    geprüft werden.
 
-## Offen (unverändert)
+## Zweite Architektur: LFM2.5-230M (W8A8/normal, 2026-12-20)
+
+Um zu prüfen, ob der Pfad auch für andere Architekturen funktioniert, wurde
+**LiquidAI/LFM2.5-230M** (`Lfm2ForCausalLM`, 14 Layer, 1024 hidden,
+65536 Vocab) mit denselben Skript-/Toolkit-Versionen konvertiert. Ergebnis:
+
+| Feld | Wert |
+|---|---|
+| Modell | `LiquidAI/LFM2.5-230M` (LFM2-Architektur) |
+| Ausgabe | `LFM2.5-230M_W8A8_RK3576.rkllm`, **380.250.652 Bytes** |
+| SHA-256 | `bb227709fa81d4b18b32d1d5916ae3cfa8c66cf00af257f879fae575a103fd0c` (manifest-verifiziert) |
+| Plattform/Dtype | RK3576, W8A8, Algorithmus `normal`, 2 NPU-Kerne, optimization_level 0, max_context 2048 |
+| Kalibrierdaten | 4 Beispiele (3 Triage-Fälle + 1 Faktenantwort), Chat-Template |
+| Laufzeit | ~34 s (20:47:18 → 20:47:52 inkl. Load/Build/Optimizer/Export), Exit 0 |
+| Toolkit | RKLLM-Toolkit 1.3.1, Python 3.12.16, torch 2.6.0+cpu |
+
+Der Lauf ist deutlich kürzer als der SmolLM2-Lauf: 14 Optimizer-Iterationen in
+ca. 10 s, Export kurz danach. Das Modell ist klein (230M) und bewusst **nicht**
+als Triage-/Produktionsmodell gemeint — der Lauf belegt die Architektur-
+Abdeckung und die CPU-Praxistestbarkeit, nicht Modellqualität.
+
+### Befund: `grq` ist auf CPU der Engpass, nicht die Architektur
+
+Der W4A16/`grq`-Lauf ist auf dem 3-GB-Container nicht praktikabel, unabhängig
+vom Modell:
+
+- **LFM2.5-230M, W4A16/grq:** erster Optimierungs-Pass (14 Iterationen) lief in
+  ca. 5 min, der zweite Pass brauchte ~17 min pro Iteration; der Log stand bei
+  5/14 nach 1:28 ohne Fortschritt und ohne `CONVERT-EXIT` (Prozess war beendet).
+- **LFM2.5-350M, W4A16/grq:** Exit 137 (OOM-Kill, typisch bei >3 GB) während
+  des zweiten Optimierungs-Passes (0/16).
+- Das Toolkit warnt selbst: „The grq quantization algorithm finetunes the model
+  parameters and is recommended to be used with CUDA.“
+- **W8A8/`normal`** (LFM2.5-230M) umgeht den Finetune-Pass und
+  konvertiert in ~34 s. Das ist die praktikable CPU-Variante für Pipeline- und
+  Architektur-Tests.
+
+**Konsequenz:** Für Produktion auf RK3576 bleibt W4A16/`grq` die
+qualitätsorientierte Wahl — dann aber auf einem CUDA-Host oder einem deutlich
+stärkeren x86-Host. Auf reinem CPU-Host ist W8A8/`normal` der realistische
+Test-/Demo-Pfad; die Qualitätsdifferenz ist nicht gemessen und darf nicht
+vernachlässigt werden. Die 230M/350M-Modelle bleiben klein und für die nuancierte
+Triage ungeeignet (siehe L1-Doku, 0,5B-Klasse qualitativ unbrauchbar).
+
+## Offen / Grenzen
 
 - NPU-Inferenz + Sige5-Messung (Hardware, HER-4).
+- LFM2.5-230M W8A8/normal: erledigt (s. o.). **grq/W4A16 auf reinem CPU-Host
+  nicht praktikabel** (siehe Befund oben) — für W4A16 CUDA-Host oder deutlich
+  größeren x86-Host einplanen.
 - Produktionskonvertierung Qwen2.5-1.5B/1,8B auf größerem Host (RAM ≥ 8 GB
   empfohlen, besser CUDA) — Skript ist bereit, `--dry-run` gegen echtes
-  Modell wurde hier gezeigt.
+  Modell wurde hier gezeigt; W4A16/grq braucht die CUDA-/Größen-Einschränkung.
 - Kalibrierdaten für Produktion: 10–20 domänenspezifische Prompts
-  (Benchmark-Plan §5.2), nicht die 3 Pipeline-Beispiele.
+  (Benchmark-Plan §5.2), nicht die 3/4 Pipeline-Beispiele.

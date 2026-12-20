@@ -1,8 +1,32 @@
 # PROJECT_NOTES — idun-sdk (qapdex-maker/idun-sdk)
 
-Geklont: 2026-08-27, aktualisiert bis 2026-12-19. Quelle der Wahrheit = GitHub, nicht PyPI. Lokaler Klon = Remote (0 ahead, 0 behind) — dieser Satz ist seit dem 19.12. veraltet: die lokalen Commits liegen noch nicht auf dem Remote; siehe Session-Block unten.
+Geklont: 2026-08-27, aktualisiert bis 2026-12-20. Quelle der Wahrheit = GitHub, nicht PyPI. Lokaler Klon = Remote (0 ahead, 0 behind); Push ist fertig (`51e240f`).
 
-## Session 2026-12-19 (aktueller Stand; ältere Abschnitte sind Historie)
+## Session 2026-12-20 (aktueller Stand; 19.12. ist Historie)
+
+- **idun-sdk**: `main` = `51e240f` gepusht (Merge `b96a88c`, CI-Pin `7be6e4c`,
+  RKLLM-Doku `51e240f`); GitHub CI für `51e240f` grün (Run
+  50662107591, 18:17 UTC). Lokaler Klon = Remote (0 ahead/0 behind).
+  `pytest` 387/387 Exit 0; `ruff 0.17.8` 0 (nach allen Änderungen geprüft).
+- **Releases/PyPI**: 1.0.35 live (Upload 18:29 UTC, Wheel+Sdist, `pip download`
+  verifiziert); Tags/Releases v1.0.34/v1.0.35 vorhanden. HER-11/12/13 **Done**.
+- **L1/RKLLM**: SmolLM2-135M → W4A16/grq E2E (160.544.852 B, SHA
+  `c1974d0f…33418ad8`, ~6 min) und LFM2.5-230M → W8A8/normal E2E
+  (380.250.652 B, SHA `bb227709…5a103fd0c`, ~34 s) mit Toolkit 1.3.1.
+  LFM2.5-350M grq: Exit 137/OOM im zweiten Optimierungs-Pass; LFM2.5-230M
+  grq: zweiter Pass ~17 min/Iteration (5/14 nach 1:28, dann kein Fortschritt)
+  → grq auf CPU nicht praktikabel; W8A8/normal ist die CPU-Variante. Details
+  `docs/idun-one/bench/rkllm_conversion_2026-12-20.md`.
+- **Docs sync**: `docs/idun-one/README.md`, `L1_RKLLM_PREPARATION.md`
+  (3.5/Checkliste), `L0_L1_CHECKLISTE.md`, Bench-Report um LFM2.5 erweitert;
+  lokal committet, **noch nicht gepusht** (Push nur auf Bescheid). Linear
+  HER-7: bisher Kommentar 18:10 (SmolLM2); LFM2.5-Experiment/Grq-Befund
+  noch zu ergänzen.
+- **Nächste Schritte**: Sige5/BPI-M5 Pro beschaften (HER-4); 1,5B/1,8B
+  W4A16/grq auf CUDA-/größeren Host; optional weitere Architekturtests mit
+  W8A8/normal; Docs-Commit pushen und Linear HER-7 aktualisieren.
+
+## Session 2026-12-19 (Historie)
 
 - **idun-sdk**: `main` enthält `990f2d0` (Publish-Workflow) und `4e352c4` (README 387); `chore/ruff-0.17.8` enthält zusätzlich `75f5392` (safe fixes), `817c56c` (0.17.8, 0 Befunde) und `5e9abe4` (Doku). Tag/Release `v1.0.34`/`v1.0.35` existieren.
 - **Tests/Lint**: `pytest` **387/387**, Exit 0; `ruff 0.17.8` **0**; `ruff 0.15.10` **0**.
