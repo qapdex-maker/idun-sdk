@@ -82,6 +82,10 @@ vom Modell:
   5/14 nach 1:28 ohne Fortschritt und ohne `CONVERT-EXIT` (Prozess war beendet).
 - **LFM2.5-350M, W4A16/grq:** Exit 137 (SIGKILL; bei 3 GB RAM sehr
   wahrscheinlich OOM) während des zweiten Optimierungs-Passes (0/16).
+- **LFM2.5-350M, W8A8/normal:** Build und Optimizer liefen schnell (16
+  Iterationen ~17 s), der Export wurde mit Exit 137 beendet (0-Byte-Ausgabe,
+  kein Manifest). Der 3,8-GB-Container reicht für den 350M-Export nicht —
+  mehr RAM ist unabhängig vom Algorithmus nötig.
 - Das Toolkit warnt selbst: „The grq quantization algorithm finetunes the model
   parameters and is recommended to be used with CUDA.“
 - **W8A8/`normal`** (LFM2.5-230M) umgeht den Finetune-Pass und
@@ -92,7 +96,9 @@ vom Modell:
 qualitätsorientierte Wahl — dann aber auf einem CUDA-Host oder einem deutlich
 stärkeren x86-Host. Auf reinem CPU-Host ist W8A8/`normal` der realistische
 Test-/Demo-Pfad; die Qualitätsdifferenz ist nicht gemessen und darf nicht
-vernachlässigt werden. Die 230M/350M-Modelle bleiben klein und für die nuancierte
+vernachlässigt werden. Der 230M-Lauf ist damit die größte erfolgreiche
+CPU-Konvertierung in diesem Setup; 350M braucht einen Host mit mehr RAM (auch
+für W8A8). Die 230M/350M-Modelle bleiben klein und für die nuancierte
 Triage ungeeignet (siehe L1-Doku, 0,5B-Klasse qualitativ unbrauchbar).
 
 ## Offen / Grenzen

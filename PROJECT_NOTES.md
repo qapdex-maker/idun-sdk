@@ -13,9 +13,11 @@ Geklont: 2026-08-27, aktualisiert bis 2026-12-20. Quelle der Wahrheit = GitHub, 
 - **L1/RKLLM**: SmolLM2-135M → W4A16/grq E2E (160.544.852 B, SHA
   `c1974d0f…33418ad8`, ~6 min) und LFM2.5-230M → W8A8/normal E2E
   (380.250.652 B, SHA `bb227709…5a103fd0c`, ~34 s) mit Toolkit 1.3.1.
-  LFM2.5-350M grq: Exit 137/OOM im zweiten Optimierungs-Pass; LFM2.5-230M
-  grq: zweiter Pass ~17 min/Iteration (5/14 nach 1:28, dann kein Fortschritt)
-  → grq auf CPU nicht praktikabel; W8A8/normal ist die CPU-Variante. Details
+  LFM2.5-350M grq: Exit 137/OOM im zweiten Optimierungs-Pass; LFM2.5-350M
+  W8A8/normal: Build/Optimizer ok (~17 s), Export Exit 137 (0 Byte) —
+  RAM-Limit des 3,8-GB-Containers. LFM2.5-230M grq: zweiter Pass
+  ~17 min/Iteration (5/14 nach 1:28, dann kein Fortschritt) → grq auf CPU
+  nicht praktikabel; W8A8/normal ist die CPU-Variante. Details
   `docs/idun-one/bench/rkllm_conversion_2026-12-20.md`.
 - **Docs sync**: `docs/idun-one/README.md`, `L1_RKLLM_PREPARATION.md`
   (3.5/Checkliste), `L0_L1_CHECKLISTE.md`, Bench-Report um LFM2.5 erweitert;
