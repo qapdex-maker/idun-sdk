@@ -42,7 +42,8 @@ def test_read_only_error_is_audited_and_reraised(tmp_path):
     with pytest.raises(RuntimeError):
         G.run_action("bad_scan", boom, kind=G.READ_ONLY, log_path=log)
 
-    line = json.loads(open(log, encoding="utf-8").read().splitlines()[-1])
+    with open(log, encoding="utf-8") as fh:
+        line = json.loads(fh.read().splitlines()[-1])
     assert line["status"] == G.STATUS_ERROR
     assert line["error_type"] == "RuntimeError"
     # No secret may leak into the audit log — only the error *type*.
@@ -66,7 +67,8 @@ def test_mutation_defaults_to_dry_run_and_does_not_call_fn(tmp_path):
     assert calls == []  # the whole point: fn was never invoked
     assert "not confirmed" in res.reason
 
-    line = json.loads(open(log, encoding="utf-8").read().splitlines()[-1])
+    with open(log, encoding="utf-8") as fh:
+        line = json.loads(fh.read().splitlines()[-1])
     assert line == {
         "ts": line["ts"],
         "action": "apply_firewall",
@@ -131,7 +133,8 @@ def test_audit_file_is_jsonl_with_0600(tmp_path):
     G.run_action("a", lambda: None, kind=G.READ_ONLY, log_path=log)
     G.run_action("b", lambda: None, kind=G.MUTATION, log_path=log)  # dry-run
 
-    lines = open(log, encoding="utf-8").read().splitlines()
+    with open(log, encoding="utf-8") as fh:
+        lines = fh.read().splitlines()
     assert len(lines) == 2
     for line in lines:
         json.loads(line)  # every line is valid JSON

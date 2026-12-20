@@ -4,7 +4,7 @@ The matrix must be derived from the registry, not hard-coded, and must agree
 with the JSON-mode rule already used by `cmd_schema` (openai + azure only).
 """
 import idun.providers as P
-from idun.providers import support_matrix, get_provider
+from idun.providers import get_provider, support_matrix
 
 
 def test_matrix_covers_every_provider():

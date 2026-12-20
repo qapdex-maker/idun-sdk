@@ -5,12 +5,14 @@ made. We assert that a successful race leg records an ``ok`` live check and a
 failed leg records a ``fail`` check in the verification log, and that the race
 table carries the live column.
 """
+from typing import ClassVar
+
 import idun.providers as P
 from idun import verification as V
 
 
 class _Args:
-    prompt = ["hello"]
+    prompt: ClassVar[list] = ["hello"]
     providers = "groq,openrouter"
     lines = 2
     max_tokens = 8

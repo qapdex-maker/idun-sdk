@@ -84,7 +84,7 @@ def test_vision_anthropic_image_block():
     msgs = rec["body"]["messages"]
     last = msgs[-1]
     assert isinstance(last["content"], list)
-    img_block = [b for b in last["content"] if b.get("type") == "image"][0]
+    img_block = next(b for b in last["content"] if b.get("type") == "image")
     assert img_block["source"]["type"] == "url"
     assert img_block["source"]["url"] == "https://example.com/cat.png"
 

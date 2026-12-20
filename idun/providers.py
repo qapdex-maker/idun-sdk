@@ -74,7 +74,7 @@ class Completion:
         return d
 
     @classmethod
-    def from_dict(cls, d: dict) -> "Completion":
+    def from_dict(cls, d: dict) -> Completion:
         """Reconstruct from ``to_dict`` output (raw is dropped)."""
         return cls(
             text=d.get("text", ""),
@@ -420,7 +420,7 @@ def resolve_credential(p: Provider) -> str:
         kr = load_keyring(p)
         if kr:
             return kr
-    except Exception:
+    except Exception:  # noqa: BLE001,S110  # optional keyring mirror; never fatal
         pass
     return ""
 
@@ -492,7 +492,7 @@ def save_credential(p: Provider, token: str) -> str:
     try:
         from .keyring_store import store_keyring
         store_keyring(p, token)
-    except Exception:
+    except Exception:  # noqa: BLE001,S110  # optional keyring mirror; never fatal
         pass
     return p.token_file
 
@@ -511,7 +511,7 @@ def credential_status(p: Provider) -> str:
         from .keyring_store import keyring_status
         if keyring_status(p):
             return "keyring"
-    except Exception:
+    except Exception:  # noqa: BLE001,S110  # optional keyring status; never fatal
         pass
     return "none" if p.needs_key else "not-required"
 
@@ -694,7 +694,7 @@ def _post_json(url: str, body: dict, headers: dict, timeout: int,
         url, data=json.dumps(body).encode("utf-8"), headers=headers,
         method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read())
     except urllib.error.HTTPError as e:
         raw = e.read().decode("utf-8", "replace")[:400]
@@ -923,9 +923,7 @@ def _image_block(img: str) -> dict:
     passed through. Returns the OpenAI ``image_url`` block; callers that need
     the Anthropic shape convert it via ``_image_block_anthropic``.
     """
-    if img.startswith("data:"):
-        url = img
-    elif img.startswith("http://") or img.startswith("https://"):
+    if img.startswith(("data:", "http://", "https://")):
         url = img
     else:
         # local file -> base64 data URI
@@ -950,7 +948,7 @@ def _image_block_anthropic(img: str) -> dict:
         mime = head.split(";")[0].replace("data:", "") or "image/png"
         return {"type": "image", "source": {"type": "base64",
                                              "media_type": mime, "data": payload}}
-    if img.startswith("http://") or img.startswith("https://"):
+    if img.startswith(("http://", "https://")):
         return {"type": "image", "source": {"type": "url", "url": img}}
     import base64
     with open(img, "rb") as fh:
@@ -1329,7 +1327,7 @@ def _get_json(url: str, headers: dict, timeout: int) -> dict:
     _require_http_url(url)
     req = urllib.request.Request(url, headers=headers, method="GET")
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read())
     except urllib.error.HTTPError as e:
         detail = _sanitize_error_body(
@@ -1340,10 +1338,21 @@ def _get_json(url: str, headers: dict, timeout: int) -> dict:
 
 
 __all__ = [
-    "Provider", "Completion", "REGISTRY", "list_providers", "get_provider",
-    "resolve_credential", "save_credential", "credential_status", "complete",
-    "complete_chain", "discover_models", "default_provider", "CONFIG_DIR",
-    "support_matrix", "replace",
+    "CONFIG_DIR",
+    "REGISTRY",
+    "Completion",
+    "Provider",
+    "complete",
+    "complete_chain",
+    "credential_status",
+    "default_provider",
+    "discover_models",
+    "get_provider",
+    "list_providers",
+    "replace",
+    "resolve_credential",
+    "save_credential",
+    "support_matrix",
 ]
 
 

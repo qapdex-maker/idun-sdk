@@ -183,22 +183,27 @@ def hf_upload(model: str, files: dict, token: str,
     api = HfApi(token=token)
     repo_url = api.create_repo(model, private=private, exist_ok=True)
     ops = []
-    from huggingface_hub import CommitOperationAdd
-    import tempfile
     import os as _os
+    import tempfile
+
+    from huggingface_hub import CommitOperationAdd
     for path, content in files.items():
-        tmp = tempfile.NamedTemporaryFile(
+        with tempfile.NamedTemporaryFile(
             mode="w", suffix=f"_{_os.path.basename(path)}", delete=False,
-            encoding="utf-8")
-        tmp.write(content)
-        tmp.close()
-        ops.append(CommitOperationAdd(path_in_repo=path, path_or_fileobj=tmp.name))
+            encoding="utf-8") as tmp:
+            tmp.write(content)
+            tmp.flush()
+            ops.append(CommitOperationAdd(path_in_repo=path, path_or_fileobj=tmp.name))
     commit = api.create_commit(model, operations=ops,
                                commit_message="idun-sdk hf push")
     return {"repo_url": str(repo_url), "commit": str(commit)}
 
 
 __all__ = [
-    "load_hf_token", "hf_infer", "hf_whoami", "hf_model_status", "hf_upload",
     "SUGGESTED_TEXT_MODELS",
+    "hf_infer",
+    "hf_model_status",
+    "hf_upload",
+    "hf_whoami",
+    "load_hf_token",
 ]

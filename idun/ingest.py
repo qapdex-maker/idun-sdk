@@ -9,8 +9,8 @@ Functions:
     load_documents(dir_or_files) -> {name: text}
 """
 
-import os
 import glob
+import os
 
 
 def _extract_txt(path):

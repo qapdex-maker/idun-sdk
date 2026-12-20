@@ -77,7 +77,7 @@ def run_pack(name: str, keys=None, client=None, max_output_tokens: int = 1024):
     for k, prompt in selected:
         try:
             out.append((k, client.complete(prompt, max_output_tokens)))
-        except Exception as e:  # one bad prompt must not kill the whole batch
+        except Exception as e:  # noqa: BLE001  # one bad prompt must not kill the batch
             out.append((k, e))
     return out
 

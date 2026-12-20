@@ -5,8 +5,7 @@ import time
 import pytest
 
 from idun import providers as P
-from idun.providers import complete, cache_get, cache_put, with_retry
-
+from idun.providers import cache_get, cache_put, complete, with_retry
 
 # --- cache ---------------------------------------------------------------
 
@@ -151,8 +150,8 @@ def test_with_retry_gives_up_on_non_retryable(monkeypatch):
 
 
 def test_with_retry_honors_retry_after(monkeypatch):
-    import urllib.error
     import io
+    import urllib.error
 
     def make_429(retry_after):
         headers = {"Retry-After": str(retry_after)}

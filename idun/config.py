@@ -111,8 +111,7 @@ def _load() -> dict:
         _cache = tomllib.loads(text)
     except ModuleNotFoundError:
         _cache = _parse_toml(text)
-    except Exception:
-        # corrupt config must never crash the SDK — fall back to no config
+    except Exception:  # noqa: BLE001  # corrupt config must never crash the SDK
         _cache = {}
     return _cache
 
@@ -246,9 +245,15 @@ def write_config(cfg: dict, path: str | None = None) -> str:
 
 
 __all__ = [
-    "CONFIG_PATH", "load_config", "reload", "write_config",
-    "config_provider_model", "config_provider_base",
-    "config_provider_key", "config_default_provider", "config_theme",
+    "CONFIG_PATH",
+    "config_default_provider",
+    "config_provider_base",
+    "config_provider_key",
+    "config_provider_model",
+    "config_theme",
+    "load_config",
+    "reload",
+    "write_config",
 ]
 
 

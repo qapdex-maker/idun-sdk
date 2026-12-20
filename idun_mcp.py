@@ -16,15 +16,14 @@ environment (same as the CLI). Entra device-code login is the caller's job
 Run:
   python3 idun_mcp.py            # stdio MCP server
 """
-import sys
-import os
 import json
+import os
+import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from idun.client import IdunClient
-from idun import providers as P
 from idun import __version__ as IDUN_VERSION
-
+from idun import providers as P
+from idun.client import IdunClient
 
 TOOLS = [
     {
@@ -281,7 +280,7 @@ def _tool_token():
         else:
             info["stored_token_present"] = False
             info["valid"] = False
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001  # token metadata read is best-effort
         info["error"] = str(e)[:200]
     return info
 
@@ -349,7 +348,7 @@ def _dispatch(req):
             else:
                 raise ValueError(f"unknown tool: {name}")
             return {"jsonrpc": "2.0", "id": rid, "result": {"content": content}}
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001  # MCP tool errors become JSON-RPC errors
             return {"jsonrpc": "2.0", "id": rid,
                     "error": {"code": -32603, "message": str(e)[:400]}}
     if rid is not None:
@@ -373,7 +372,7 @@ def main():
                 # only use it if it is not already within the refresh slack
                 if tok and (exp - __import__("time").time()) > 300:
                     os.environ["FOUNDRY_TOKEN"] = tok
-        except Exception:
+        except Exception:  # noqa: BLE001,S110  # token env load is best-effort
             pass
     for line in sys.stdin:
         line = line.strip()

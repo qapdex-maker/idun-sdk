@@ -38,7 +38,7 @@ class _Stub429(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def log_message(self, format, *args):  # noqa: A002 - stdlib signature
+    def log_message(self, format, *args):
         pass
 
 
@@ -49,7 +49,7 @@ def stub(monkeypatch, tmp_path):
     thread.start()
     monkeypatch.setattr(_Stub429, "calls", 0)
     monkeypatch.setenv("IDUN_OPENAI_BASE",
-                       "http://127.0.0.1:%d/v1" % server.server_address[1])
+                       f"http://127.0.0.1:{server.server_address[1]}/v1")
     monkeypatch.setenv("OPENAI_API_KEY", "sk_synthetic_quota_key")
     monkeypatch.setattr(P, "CONFIG_DIR", str(tmp_path))
     try:
@@ -87,7 +87,7 @@ def test_quota_message_is_provider_neutral_for_non_openai(stub, monkeypatch):
     # _post_json also serves the anthropic/hf transports; its quota text must
     # not claim an OpenAI account or link platform.openai.com there.
     monkeypatch.setattr(_Stub429, "mode", "quota")
-    url = "http://127.0.0.1:%d/messages" % stub.server_address[1]
+    url = f"http://127.0.0.1:{stub.server_address[1]}/messages"
     with pytest.raises(P.ProviderHTTPError) as exc:
         P._post_json(url, {}, {}, 5, provider_id="anthropic")
     text = str(exc.value)

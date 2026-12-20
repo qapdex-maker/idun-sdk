@@ -50,7 +50,7 @@ def _config_opt_in() -> bool:
         defaults = cfg.get("defaults")
         if isinstance(defaults, dict):
             return str(defaults.get(CONFIG_KEY, "")).lower() == "keyring"
-    except Exception:
+    except Exception:  # noqa: BLE001,S110  # best-effort config read; absence = no opt-in
         pass
     return False
 
@@ -61,13 +61,12 @@ def keyring_enabled() -> bool:
     Import is attempted lazily so the SDK has zero third-party dependencies
     unless the user explicitly opts in and installs ``keyring``.
     """
-    if os.environ.get(ENV_KEY, "").strip() not in ("1", "true", "yes", "on"):
-        if not _config_opt_in():
-            return False
+    if os.environ.get(ENV_KEY, "").strip() not in ("1", "true", "yes", "on") and not _config_opt_in():
+        return False
     try:
         import keyring  # noqa: F401  (imported to confirm availability)
         return True
-    except Exception:
+    except Exception:  # noqa: BLE001  # keyring unavailable => feature off
         return False
 
 
@@ -78,7 +77,7 @@ def _keyring():
     try:
         import keyring
         return keyring
-    except Exception:
+    except Exception:  # noqa: BLE001  # keyring unavailable => no keyring
         return None
 
 
@@ -90,7 +89,7 @@ def load_keyring(p) -> str:
     try:
         val = kr.get_password(SERVICE_NAME, p.id)
         return (val or "").strip()
-    except Exception:
+    except Exception:  # noqa: BLE001  # keyring unavailable => no credential
         return ""
 
 
@@ -102,7 +101,7 @@ def store_keyring(p, token: str) -> bool:
     try:
         kr.set_password(SERVICE_NAME, p.id, token.strip())
         return True
-    except Exception:
+    except Exception:  # noqa: BLE001  # keyring unavailable => not stored there
         return False
 
 
@@ -118,7 +117,7 @@ def delete_keyring(p) -> bool:
     try:
         kr.delete_password(SERVICE_NAME, p.id)
         return True
-    except Exception:
+    except Exception:  # noqa: BLE001  # missing entry is still "gone"
         # keyring raises if the entry does not exist; that is still "gone"
         return True
 

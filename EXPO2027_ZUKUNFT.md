@@ -3,6 +3,9 @@
 Status: RELEASE v1.0.35 (Tag v1.0.35).
 Datum: 2026-12-19. Basis: 1.0.35 (Tag v1.0.35), Suite grün
 (387 gesammelt, keine Fails), CI grün, PyPI 1.0.34 bis Publish.
+Lokaler Stand 19.12.: `ruff 0.17.8` auf `chore/ruff-0.17.8` **0 Befunde**;
+GitHub-Push-Versuche mit 401 abgelehnt, nichts gepusht. Der neue PyPI-Token
+ist noch nicht im Einsatz.
 
 ---
 
@@ -67,10 +70,11 @@ idun-playground mit Demo-Modus, deploy-hygiene-Gate in CI (`deploy-hygiene.js`
 - [x] `idun --version` ergänzen (idun-multi hat es, idun nicht).
 - [x] Statischen Kommentar „12 providers“ (providers.py:158) auf 17 korrigieren
       oder ganz streichen (Registry ist die Wahrheit).
-- [ ] Git-Tags + GitHub-Releases einführen (0 Tags heute); Trusted Publishing
-      für PyPI (OIDC statt manuellem Upload) — Deploy-Hygiene.
-- [ ] ruff-Pin 0.15.10 planbar anheben (0.17.8 meldet 150 Befunde, v. a.
-      I001/S110) — als eigener Chore-PR, nicht vermischt.
+- [x] Git-Tags + GitHub-Releases einführen (v1.0.34/v1.0.35; GitHub Releases);
+      Trusted-Publishing-Workflow lokal; PyPI-Publikation pending. Push der
+      lokalen Commits am 19.12. mit 401 abgelehnt; nichts gepusht.
+- [ ] ruff-Pin 0.15.10 planbar anheben: auf `chore/ruff-0.17.8` sind
+      **0 Befunde**; Pin/CI/Merge offen.
 
 ### Q2 2027 — Provider-Aktualität („alle APIs aktuell gebaut und bewiesen")
 - [ ] Live-Betrieb wiederherstellen: HF-Token erneuern (401 seit 08.12.),

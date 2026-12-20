@@ -1,7 +1,16 @@
 # PROJECT_NOTES — idun-sdk (qapdex-maker/idun-sdk)
 
-Geklont: 2026-08-27, aktualisiert bis 2026-08-28 (Stand main 37ebaa9, Version 1.0.34).
-Quelle der Wahrheit = GitHub, nicht PyPI. Lokaler Klon = Remote (0 ahead, 0 behind).
+Geklont: 2026-08-27, aktualisiert bis 2026-12-19. Quelle der Wahrheit = GitHub, nicht PyPI. Lokaler Klon = Remote (0 ahead, 0 behind) — dieser Satz ist seit dem 19.12. veraltet: die lokalen Commits liegen noch nicht auf dem Remote; siehe Session-Block unten.
+
+## Session 2026-12-19 (aktueller Stand; ältere Abschnitte sind Historie)
+
+- **idun-sdk**: `main` enthält `990f2d0` (Publish-Workflow) und `4e352c4` (README 387); `chore/ruff-0.17.8` enthält zusätzlich `75f5392` (safe fixes), `817c56c` (0.17.8, 0 Befunde) und `5e9abe4` (Doku). Tag/Release `v1.0.34`/`v1.0.35` existieren.
+- **Tests/Lint**: `pytest` **387/387**, Exit 0; `ruff 0.17.8` **0**; `ruff 0.15.10` **0**.
+- **GitHub-Push**: am 19.12. erneut versucht (`idun-sdk main`, `chore/ruff-0.17.8`, Site-`main`) — alle mit **401 „Invalid username or token“** abgelehnt. Es wurde **nichts gepusht**; die lokalen Commits bleiben intakt. Der in `/opt/data/.env` liegende `GITHUB_MCP_TOKEN` ist nicht Git-fähig/ungültig; ein neuer Git-fähiger PAT (classic/fine-grained, repo/Contents-Write) ist nötig.
+- **PyPI**: **1.0.34** published, **1.0.35** pending. Der neue PyPI-Token wird noch nicht verwendet; ein Upload erfolgt nur nach erfolgreichem GitHub-Push und nach Bescheid. Sicher setzen ohne `echo`/History: `read -rsp "PyPI API-Token: " PYPI_TOKEN; echo`, dann `TWINE_USERNAME=__token__` / `TWINE_PASSWORD`.
+- **Site**: `c1f43a1` (`/idun/` Landing, 4 Booth-Deep-Links, `llms.txt`, EXPO-Doc) lokal; nicht gepusht. `deploy-hygiene` grün, `node --test` 6/6; `check-docs.sh` hat einen unabhängigen macrohard-Testzahl-Fehler (Doku 347 vs. real 46/44307).
+- **Linear**: HER-13 Description/Kommentar auf den aktuellen Stand aktualisiert; Status **In Progress** (Merge/CI-Pin/Push offen). HER-11/12/15 **In Progress** (Push/PyPI offen).
+- **Nächste Schritte**: Git-fähigen GitHub-Token hinterlegen, `main` + `chore/ruff-0.17.8` + Site `main` pushen; dann PyPI 1.0.35 (Token sicher hinterlegen) und 0.17.8 in `main`/CI-Pin mergen.
 
 ## Architektur (zwei Tools, BEWUSST getrennt)
 - `idun` = Azure AI Foundry Client (Agent, Trajectory, Doc-Matrix, Packs, HF-Hub).

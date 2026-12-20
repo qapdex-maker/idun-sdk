@@ -13,6 +13,7 @@ Usage:
 """
 
 import re
+
 from .retrieve import retrieve
 
 PROMPT = (
@@ -60,7 +61,7 @@ def build_matrix(client, documents, questions, top_k=3):
             prompt = PROMPT.format(txt=ctx, q=q)
             try:
                 out = client.complete(prompt, max_output_tokens=400)
-            except Exception as e:  # surface as GRAY cell, never fake a pass
+            except Exception as e:  # noqa: BLE001  # surface as GRAY cell, never fake a pass
                 matrix[q][name] = {"answer": f"ERROR: {e}", "citation": "", "status": "GRAY"}
                 continue
             cell = _parse(out.get("text") if isinstance(out, dict) else str(out))
@@ -78,7 +79,7 @@ async def build_matrix_async(client, documents, questions, top_k=3):
             prompt = PROMPT.format(txt=ctx, q=q)
             try:
                 out = await client.acomplete(prompt, max_output_tokens=400)
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001  # surface as GRAY cell, never fake a pass
                 matrix[q][name] = {"answer": f"ERROR: {e}", "citation": "", "status": "GRAY"}
                 continue
             matrix[q][name] = _parse(out.get("text") if isinstance(out, dict) else str(out))
@@ -123,7 +124,7 @@ def build_drift(client, doc_a_text, doc_b_text, topics):
         prompt = DRIFT_PROMPT.format(topic=topic, a=ctx_a, b=ctx_b)
         try:
             resp = client.complete(prompt, max_output_tokens=400)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001  # one-sided comparison: GRAY with reason
             out[topic] = {"verdict": "GRAY", "detail": f"ERROR: {e}"}
             continue
         out[topic] = _parse_drift(resp.get("text") if isinstance(resp, dict) else str(resp))
@@ -139,7 +140,7 @@ async def build_drift_async(client, doc_a_text, doc_b_text, topics):
         prompt = DRIFT_PROMPT.format(topic=topic, a=ctx_a, b=ctx_b)
         try:
             resp = await client.acomplete(prompt, max_output_tokens=400)
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001  # one-sided comparison: GRAY with reason
             out[topic] = {"verdict": "GRAY", "detail": f"ERROR: {e}"}
             continue
         out[topic] = _parse_drift(resp.get("text") if isinstance(resp, dict) else str(resp))

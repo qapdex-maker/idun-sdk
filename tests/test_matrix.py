@@ -1,10 +1,11 @@
 """Offline tests for Idun Matrix retrieval + cell parsing (IDEA α). No network/API."""
-import sys
 import os
+import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from idun.matrix import _parse, build_drift, build_matrix
 from idun.retrieve import chunk_text, rank_chunks, retrieve
-from idun.matrix import _parse, build_matrix, build_drift
 
 
 def test_chunk_text_overlap():

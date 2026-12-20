@@ -26,9 +26,9 @@ _ORG = "qm" + "fi"
 _TENANT_HEAD = "885f01ab" + "-7364"
 _UPN_DOMAIN = "onmicrosoft" + r"\."  + "com"
 FORBIDDEN = (
-    re.compile(_ORG + r"[-a-z0-9]*", re.I),
-    re.compile(_TENANT_HEAD + r"-[0-9a-f-]+", re.I),
-    re.compile(_UPN_DOMAIN, re.I),
+    re.compile(_ORG + r"[-a-z0-9]*", re.IGNORECASE),
+    re.compile(_TENANT_HEAD + r"-[0-9a-f-]+", re.IGNORECASE),
+    re.compile(_UPN_DOMAIN, re.IGNORECASE),
 )
 
 
@@ -163,7 +163,8 @@ def test_save_credential_is_created_owner_only(monkeypatch, tmp_path):
     st = os.stat(path)
     # owner read/write only -- no group/other bits
     assert oct(st.st_mode & 0o077) == "0o0"
-    assert open(path).read() == "sk-secret-value"
+    with open(path, encoding="utf-8") as fh:
+        assert fh.read() == "sk-secret-value"
 
 
 def test_save_credential_failure_leaves_no_partial_file(monkeypatch, tmp_path):

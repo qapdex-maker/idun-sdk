@@ -16,7 +16,6 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from typing import Optional, Tuple
 
 # No tenant is bundled: "organizations" is the multi-tenant Entra endpoint and
 # works for any tenant. Override with IDUN_TENANT=<your-tenant-guid>.
@@ -54,7 +53,7 @@ def _post(url: str, form: dict, headers=None) -> dict:
         return json.loads(r.read())
 
 
-def _save(token: str, expires_in: float, refresh_token: Optional[str] = None) -> None:
+def _save(token: str, expires_in: float, refresh_token: str | None = None) -> None:
     """Persist token + metadata as JSON (expires_at epoch seconds)."""
     meta = {
         "access_token": token,
@@ -67,7 +66,7 @@ def _save(token: str, expires_in: float, refresh_token: Optional[str] = None) ->
     os.replace(tmp, TOKEN_FILE)  # atomic
 
 
-def _load_meta() -> Optional[dict]:
+def _load_meta() -> dict | None:
     if not os.path.exists(TOKEN_FILE):
         return None
     try:
@@ -122,7 +121,7 @@ def login() -> str:
     raise RuntimeError("Login timed out. Re-run `idun login`.")
 
 
-def _refresh_with(refresh_token: str) -> Optional[Tuple[str, Optional[str]]]:
+def _refresh_with(refresh_token: str) -> tuple[str, str | None] | None:
     """Try the refresh_token grant. Returns (new_token, new_refresh) or None."""
     form = {
         "grant_type": "refresh_token",
@@ -140,7 +139,7 @@ def _refresh_with(refresh_token: str) -> Optional[Tuple[str, Optional[str]]]:
     return tok["access_token"], new_refresh
 
 
-def maybe_refresh(force: bool = False) -> Optional[str]:
+def maybe_refresh(force: bool = False) -> str | None:
     """Rotate the stored token if it is within REFRESH_SLACK of expiry.
 
     - returns the (possibly new) access token, or None if no token stored
@@ -171,7 +170,7 @@ def maybe_refresh(force: bool = False) -> Optional[str]:
     return login()
 
 
-def load_token() -> Optional[str]:
+def load_token() -> str | None:
     """Return the access token, rotating it first if it is near expiry.
 
     Keeps the old `load_token()` contract (returns a str or None) while

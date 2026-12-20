@@ -13,7 +13,6 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from idun.client import IdunClient, _normalize_output
 
-
 SAMPLE = {
     "model": "gpt-5.4-2026-03-05",
     "output": [
@@ -109,8 +108,9 @@ def test_cli_export_subcommand():
 
 
 def test_logo_path_resolves_bundled_svg():
-    from idun import logo_path
     import os
+
+    from idun import logo_path
     p = logo_path("white")
     assert p.endswith(".svg")
     assert os.path.exists(p), f"bundled logo missing: {p}"
@@ -118,6 +118,7 @@ def test_logo_path_resolves_bundled_svg():
 
 def test_async_complete_offline(monkeypatch):
     import asyncio
+
     from idun import IdunClient
     c = IdunClient(token="fake")
     def fake_post(self, prompt, max_tokens):
@@ -141,9 +142,10 @@ def test_cli_async_flag_parses():
     assert args2.async_ is True
     args3 = build_parser().parse_args(["export", "Hi", "--async", "--format", "md"])
     assert args3.async_ is True
-    from idun.auth import maybe_refresh
     # no token file -> returns None, no crash
     import os
+
+    from idun.auth import maybe_refresh
     # ensure no leftover token file in HOME for this check
     bak = None
     tf = os.path.join(os.path.expanduser("~"), "foundry_token.txt")
@@ -158,7 +160,7 @@ def test_cli_async_flag_parses():
 
 
 def test_contoso_pack_loading():
-    from idun import list_packs, load_pack, get_prompt
+    from idun import get_prompt, list_packs, load_pack
     packs = list_packs()
     names = [p["name"] for p in packs]
     assert "contoso" in names
@@ -220,9 +222,10 @@ def test_cli_diff_subcommand():
 
 def test_retry_backoff_on_transient_500(monkeypatch):
     """_post_with_retry retries 500/502/503/429 with backoff, succeeds on 2nd try."""
-    from idun import IdunClient
-    import urllib.error
     import io
+    import urllib.error
+
+    from idun import IdunClient
     def mk_http(code, msg):
         # portable HTTPError: fp must be a file-like, not None (3.8/3.9 strict)
         return urllib.error.HTTPError("http://x", code, msg, {}, io.BytesIO(b""))
@@ -245,9 +248,10 @@ def test_retry_backoff_on_transient_500(monkeypatch):
 
 def test_retry_gives_up_after_max_attempts(monkeypatch):
     """After max_attempts transient 5xx, raises RuntimeError with the code."""
-    from idun import IdunClient
-    import urllib.error
     import io
+    import urllib.error
+
+    from idun import IdunClient
     def mk_http(code, msg):
         return urllib.error.HTTPError("http://x", code, msg, {}, io.BytesIO(b""))
     c = IdunClient(token="fake")
@@ -268,9 +272,10 @@ def test_retry_gives_up_after_max_attempts(monkeypatch):
 
 def test_non_retryable_400_propagates_immediately(monkeypatch):
     """400 invalid_payload is NOT retried — fails on first attempt."""
-    from idun import IdunClient
-    import urllib.error
     import io
+    import urllib.error
+
+    from idun import IdunClient
     def mk_http(code, msg):
         return urllib.error.HTTPError("http://x", code, msg, {}, io.BytesIO(b""))
     c = IdunClient(token="fake")
@@ -291,7 +296,7 @@ def test_non_retryable_400_propagates_immediately(monkeypatch):
 
 def test_conversation_threads_history(monkeypatch):
     """Conversation.ask() prepends prior turns and records both sides."""
-    from idun import IdunClient, Conversation, IdunResult
+    from idun import Conversation, IdunClient, IdunResult
     c = IdunClient(token="fake")
 
     def fake_complete_messages(self, messages, max_output_tokens=4096):
@@ -317,7 +322,7 @@ def test_conversation_threads_history(monkeypatch):
 
 def test_conversation_message_list_shape(monkeypatch):
     """Conversation._to_messages builds a Foundry message-list (not a text prefix)."""
-    from idun import IdunClient, Conversation
+    from idun import Conversation, IdunClient
     c = IdunClient(token="fake")
     conv = Conversation(c)
     msgs = conv._to_messages([("user", "Q1"), ("assistant", "A1")], "Q2")
@@ -330,7 +335,7 @@ def test_conversation_message_list_shape(monkeypatch):
 
 def test_conversation_ask_uses_message_list(monkeypatch):
     """Conversation.ask() passes a message-list to complete_messages (not a string)."""
-    from idun import IdunClient, Conversation, IdunResult
+    from idun import Conversation, IdunClient, IdunResult
     c = IdunClient(token="fake")
     captured = {}
 
@@ -372,8 +377,9 @@ def test_run_pack_batch_offline(monkeypatch):
 
 def test_run_pack_isolates_failures(monkeypatch):
     """A failing prompt returns an Exception in the pair; the batch continues."""
-    from idun import IdunClient, run_pack
     import urllib.error
+
+    from idun import IdunClient, run_pack
     c = IdunClient(token="fake")
 
     def fake_post(self, prompt, max_tokens):

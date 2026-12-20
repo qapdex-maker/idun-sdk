@@ -45,7 +45,7 @@ import select
 import sys
 import time
 from dataclasses import dataclass
-from typing import Any, Callable, Optional
+from typing import Any, Callable
 
 from .guardrails import append_audit_log
 
@@ -70,12 +70,12 @@ class WatcherEvent:
 
     type: str
     source: str = ""
-    mw: Optional[float] = None
-    batt_pct: Optional[float] = None
+    mw: float | None = None
+    batt_pct: float | None = None
     ts: str = ""
 
 
-def decode_line(line: str) -> Optional[WatcherEvent]:
+def decode_line(line: str) -> WatcherEvent | None:
     """Decode one wire line; ``None`` for non-events (pong, junk, echo)."""
     try:
         obj = json.loads(line)
@@ -92,7 +92,7 @@ def decode_line(line: str) -> Optional[WatcherEvent]:
     )
 
 
-def _num(value: Any) -> Optional[float]:
+def _num(value: Any) -> float | None:
     try:
         return float(value)
     except (TypeError, ValueError):
@@ -131,7 +131,7 @@ class FakeMCU:
             attrs = termios.tcgetattr(slave)
             attrs[3] &= ~termios.ECHO  # lflag: no echo of host writes
             termios.tcsetattr(slave, termios.TCSANOW, attrs)
-        except Exception:
+        except Exception:  # noqa: BLE001,S110  # raw fallback tolerated
             pass  # raw fallback: link tolerates echoed lines anyway
         self.device = os.ttyname(slave)
         os.close(slave)  # only the host under test holds the slave end
@@ -147,7 +147,7 @@ class FakeMCU:
     def emit_sleep(self) -> None:
         self._emit({"type": EVT_SLEEP, "ts": _now()})
 
-    def emit_power(self, mw: float, batt_pct: Optional[float] = None) -> None:
+    def emit_power(self, mw: float, batt_pct: float | None = None) -> None:
         obj: dict = {"type": EVT_POWER, "mw": mw, "ts": _now()}
         if batt_pct is not None:
             obj["batt_pct"] = batt_pct
@@ -156,7 +156,7 @@ class FakeMCU:
     def emit_ping(self) -> None:
         self._emit({"type": EVT_PING, "ts": _now()})
 
-    def recv_line(self, timeout: float = 1.0) -> Optional[str]:
+    def recv_line(self, timeout: float = 1.0) -> str | None:
         """Read one line the host sent (its pong/sleep_ack)."""
         deadline = time.time() + timeout
         buf = getattr(self, "_recv_buf", b"")
@@ -185,19 +185,23 @@ class FakeMCU:
 class WatcherLink:
     """Host side of the MCU serial line (device, PTY path, or FakeMCU)."""
 
-    def __init__(self, device: Optional[str] = None) -> None:
+    def __init__(self, device: str | None = None) -> None:
         self.device = device or os.environ.get("IDUN_WATCHER_DEVICE", "") \
             or "/dev/ttyACM0"
         self._r: Any = None
         self._w: Any = None
 
-    def open(self) -> "WatcherLink":
+    def open(self) -> WatcherLink:
         # Two handles on one tty: "r+" on a non-seekable device raises
         # io.UnsupportedOperation (TextIOWrapper needs seek for mixed
         # read/write). Real serial ports behave the same, so this is
         # not a PTY workaround — it is the correct shape.
-        self._r = open(self.device, "r", encoding="utf-8", newline="\n")
-        self._w = open(self.device, "w", encoding="utf-8", newline="\n")
+        self._r = open(self.device, "r", encoding="utf-8", newline="\n")  # noqa: SIM115  # paired open with cleanup
+        try:
+            self._w = open(self.device, "w", encoding="utf-8", newline="\n")  # noqa: SIM115  # paired open with cleanup
+        except OSError:
+            self._r.close()
+            raise
         return self
 
     def close(self) -> None:
@@ -210,7 +214,7 @@ class WatcherLink:
         self._r = None
         self._w = None
 
-    def __enter__(self) -> "WatcherLink":
+    def __enter__(self) -> WatcherLink:  # noqa: PYI034  # runtime returns self; Self needs typing_extensions on 3.9
         return self.open()
 
     def __exit__(self, *exc) -> None:
@@ -219,18 +223,18 @@ class WatcherLink:
     def send(self, obj: dict) -> None:
         """Write one message to the MCU (pong, sleep_ack)."""
         if self._w is None:
-            raise IOError("watcher link not open")
+            raise OSError("watcher link not open")
         self._w.write(_encode(obj))
         self._w.flush()
 
-    def next_event(self, timeout: Optional[float] = None) -> Optional[WatcherEvent]:
+    def next_event(self, timeout: float | None = None) -> WatcherEvent | None:
         """Block (up to ``timeout`` s) for the next MCU event.
 
         Pings are answered automatically and never surface; unknown or
         echoed lines are skipped. Returns ``None`` on timeout.
         """
         if self._r is None:
-            raise IOError("watcher link not open")
+            raise OSError("watcher link not open")
         deadline = None if timeout is None else time.time() + timeout
         while True:
             if deadline is None:
@@ -274,7 +278,7 @@ class AgentSupervisor:
         self,
         link: WatcherLink,
         on_wake: Callable[[WatcherEvent], Any],
-        log_path: Optional[str] = None,
+        log_path: str | None = None,
     ) -> None:
         self.link = link
         self.on_wake = on_wake
@@ -313,8 +317,8 @@ class AgentSupervisor:
 
     def run(
         self,
-        max_events: Optional[int] = None,
-        idle_timeout: Optional[float] = None,
+        max_events: int | None = None,
+        idle_timeout: float | None = None,
     ) -> int:
         """Event loop; returns the number of handled events (for tests/CLI)."""
         handled = 0
@@ -329,7 +333,7 @@ class AgentSupervisor:
 
 # --------------------------------------------------------------------- CLI
 
-def main(argv: Optional[list] = None) -> int:
+def main(argv: list | None = None) -> int:
     """``python -m idun.watcher`` — watch the MCU line and print events.
 
     On wake this prints the event and returns a no-op session; wire a

@@ -5,8 +5,8 @@ write to stderr (so stdout stays clean for piping), and that status/chat/trace
 pick up the env backend instead of always azure.
 """
 
-import idun_cli as cli
 import idun._cli_retro as UI
+import idun_cli as cli
 
 
 def test_banner_renders_logo(capsys):

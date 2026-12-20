@@ -119,7 +119,7 @@ def _hard_reset() -> None:
     try:
         sys.stdout.write("\033[?25h\033[?1049l\033[2J\033[H\033[0m\033c")
         sys.stdout.flush()
-    except Exception:
+    except Exception:  # noqa: BLE001,S110  # stdout may be closed/non-TTY
         pass
 
 

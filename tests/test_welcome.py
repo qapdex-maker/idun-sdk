@@ -12,7 +12,7 @@ Covers:
 import io
 import sys
 
-import idun.welcome as welcome
+from idun import welcome
 
 
 def _run_show(monkeypatch):
@@ -48,7 +48,7 @@ def test_hard_reset_emits_cursor_show_and_ris(monkeypatch, capsys):
 
 
 def test_show_welcome_renders_art(monkeypatch):
-    out, calls = _run_show(monkeypatch)
+    out, _calls = _run_show(monkeypatch)
     # banner + tree scene present
     assert "NatureLM-Idun-5-MoE" in out
     assert "idun-sdk" in out
