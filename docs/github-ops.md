@@ -17,6 +17,13 @@ GitHub als Wahrheit: erst GitHub-Tag/-Release, dann (auf Bescheid) PyPI.
   Der GitHub-Actions-Lauf ist noch nicht ausgelöst; PyPI ist nicht
   veröffentlicht.
 - Push nach GitHub und PyPI erfolgt nur auf ausdrücklichen Bescheid.
+- **Stand 19.12.2026:** Push-Versuche für `idun-sdk main`, `chore/ruff-0.17.8`
+  und Site-`main` scheiterten mit **401 „Invalid username or token“**; nichts
+  ist gepusht. Der `GITHUB_MCP_TOKEN` in `/opt/data/.env` ist nicht Git-fähig/
+  ungültig. Ein neuer Git-fähiger PAT ist nötig. Lokal liegen die Commits
+  `5e9abe4`, `817c56c`, `75f5392`, `990f2d0`, `4e352c4` (idun-sdk) und
+  `c1f43a1` (Site). PyPI 1.0.35 ist weiterhin pending; der neue Token wird
+  erst nach erfolgreichem GitHub-Push und Bescheid verwendet.
 
 ## 2. Lokal prüfen
 
@@ -90,8 +97,9 @@ Wrapper müssen auf `PATH` liegen (das ist der Test `test_console_script_wrapper
 - Linear: HER-11 (Releases/PyPI) und HER-12 (README-Testzahl) sind lokal auf
   In Progress, weil Push/PyPI noch auf Bescheid wartet; HER-13 (ruff 0.17.8)
   ist nach `817c56c` erledigt; HER-15 (Website/EXPO) ist lokal committet.
-- Offen: PyPI 1.0.35, Trusted-Publisher-Konfiguration, Merge des 0.17.8-Branches
-  in `main`/CI-Pin, Push der lokalen Commits (GitHub/Site) und PyPI nur nach
-  Bescheid. Der `check-docs.sh` im Site-Repo hat einen unabhängigen
-  macrohard-Testzahl-Fehler (Doku 347 vs. real 46/44307), der nicht durch diese
-  Änderungen entstanden ist.
+- Offen: neuer **Git-fähiger GitHub-Token** (der aktuelle `GITHUB_MCP_TOKEN`
+  ist 401/ungültig), Push der lokalen Commits, PyPI 1.0.35,
+  Trusted-Publisher-Konfiguration, Merge des 0.17.8-Branches in `main`/CI-Pin
+  und PyPI nur nach Bescheid. Der `check-docs.sh` im Site-Repo hat einen
+  unabhängigen macrohard-Testzahl-Fehler (Doku 347 vs. real 46/44307), der nicht
+  durch diese Änderungen entstanden ist.
