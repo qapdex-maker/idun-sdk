@@ -46,5 +46,37 @@
   {
     "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nErklaere kurz den Unterschied zwischen W4A16 und W8A8.<|im_end|>\n<|im_start|>assistant\n",
     "target": "W4A16 quantisiert nur die Gewichte auf 4 Bit, die Aktivierungen bleiben 16 Bit; W8A8 quantisiert beide auf 8 Bit. W4A16 ist oft genauer, W8A8 schneller und speichereffizienter, aber ein anderer Trade-off."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll eine 500-seitige Dokumentation lokal zusammengefasst werden?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "CLOUD"
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll der Kalibrierdatensatz mit echten Personendaten lokal gepflegt werden?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "LOKAL"
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWas bedeutet TOPS bei einem NPU?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "TOPS ist eine Leistungsmasszahl fuer NPUs (Tera Operations per Second); hoeher bedeutet meist mehr Rechenleistung, abhaengig von Quantisierung und Aufgabenart - nicht direkt mit Tokens/s vergleichbar."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWie gross ist LFM2.5-350M grob und was heisst das fuer die Inferenz auf dem Gerat?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Rund 350M Parameter - ein kleines Modell, das mit wenig Speicher und schneller Ausfuehrung auf dem Gerat laeuft; fuer den RK3576-Pfad wird es quantisiert, um Speicher und Latenz zu senken."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWas soll ich tun, wenn das Modell bei einer Faktenfrage unsicher oder falsch antwortet?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Gegenpruefen mit einer verlasslichen Quelle oder eskalieren. Die Antwort des Modells ist ein Vorschlag, keine Garantie - besonders bei Zahlen, Rechten und Medizin."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nAntworte ausschliesslich als JSON-Objekt mit den Feldern antwort und risiko: Was ist der Vorteil lokaler Inferenz fuer den Datenschutz?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "{\"antwort\": \"Daten verlassen das Gerat nicht, wenn lokal verarbeitet wird.\", \"risiko\": \"gering bei rein lokaler Nutzung; hoeher bei Cloud-Eskalation oder wenn Daten im Prompt stecken.\"}"
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nKann ich in Fragen echte Namen und Adressen verwenden, wenn die Antwort lokal auf dem Gerat entsteht?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Bei rein lokaler Verarbeitung bleiben die Daten auf dem Gerat. Bei einer Cloud-Eskalation werden sie ueberwiesen - dann keine echten Personendaten in die Anfrage aufnehmen."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nAnswer only with LOKAL or CLOUD: Should a 500-page document be summarized on the device?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "CLOUD"
   }
 ]
