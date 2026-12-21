@@ -22,6 +22,11 @@ ausgeführt; dieser Plan ist die Vorbereitung.
 
 - **Trefferquote** pro Kategorie und gesamt (Triage: exakt `LOKAL`/`CLOUD`,
   nach Normalize; Edge: Pass/Fail nach definierter Regel, sonst Review).
+  Scoring im Harness: `exact` (Default), `contains`, `regex`, `manual`
+  (ok=None → Review-Liste, nicht in der Quote mitgezählt).
+- **Eval-Set** (`docs/idun-one/bench/eval_set.json`): 32 Fälle — 23 Triage
+  (gehalten, keine Duplikate mit dem Kalibrierdatensatz geprüft), 5 Format
+  (exact/regex), 4 Edge (manual/Review).
 - **Latenz** p50/p95 pro Lauf (erster Call warm genommen).
 - **Tokens/s** (Server-`usage` oder gemessen: Completion-Tokens/Latenz).
 - **Fehler-/Review-Liste:** jeden Fehler mit Prompt, Antwort, Erwartung,
