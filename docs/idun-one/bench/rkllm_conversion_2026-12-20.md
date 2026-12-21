@@ -139,6 +139,26 @@ Details:
    voraussichtlich mit deutlich mehr Zeitbedarf (größere Optimizer-Pässe),
    W4A16/`grq` bleibt CUDA-empfohlen.
 
+## Vierter Lauf: Qwen2.5-1.5B-Instruct (W8A8/normal) auf dem Actions-Build-Host (2026-12-21)
+
+Run 50714977962 (success), gleicher Workflow wie der 350M-Lauf, andere
+`model_id`:
+
+| Feld | Wert |
+|---|---|
+| Modell | `Qwen/Qwen2.5-1.5B-Instruct` (Qwen2-Architektur, von HF geladen) |
+| Ausgabe | `Qwen2.5-1.5B-Instruct_W8A8_RK3576.rkllm`, **2.051.409.748 Bytes** |
+| SHA-256 | `b2f7ab8223d099e5e0db97eaaf865d954ad6472c3263538e198d5e05f56e9686` (manifest-verifiziert) |
+| Konfiguration | wie 350M-Lauf: RK3576, W8A8/`normal`, 2 Kerne, optimization_level 0, max_context 2048, load float32, 4-Sample-Dataset (LFM-Template-Text) |
+| Laufzeit | ~6 min Konvertierung (02:34:40 → Export 02:38:21), Gesamtlauf inkl. Install/Download ~10 min |
+| Host | GitHub Actions `ubuntu-latest`, 16 GB RAM — genügt mit deutlichem Puffer (Artefakt 1,9 GB, Konvertierung sauber beendet) |
+
+Ehrliche Einordnung: Größen-/Toolchain-Beweis für die 1,5B-Produktionsklasse.
+**Die Quantqualität ist nicht bewertbar** — die Kalibrierdaten sind weiterhin
+die 4 Pipeline-Beispiele, keine domänenspezifischen 10–20 Prompts (s.
+`CALIBRATION_DATASET.md`, ROADMAP Item 5). Re-Quantisierung mit dem
+Produktionsdatensatz ist der nächste Schritt.
+
 ## Offen / Grenzen
 
 - NPU-Inferenz + Sige5-Messung (Hardware, HER-4).

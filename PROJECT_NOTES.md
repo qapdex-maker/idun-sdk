@@ -13,9 +13,15 @@ Geklont: 2026-08-27, aktualisiert bis 2026-12-21. Quelle der Wahrheit = GitHub, 
 - **Build-Host**: `.github/workflows/rkllm-convert.yml` (ubuntu-latest,
   16 GB RAM/x86_64). Erster Lauf 50713689955 scheiterte an vorinstalliertem
   `kernels` (transformers-5.8.0-Import-Crash); Fix `pip uninstall -y kernels`
-  (Commit `a076718`), zweiter Lauf grün. 1,5B-Lauf 50714977962 (Qwen2.5-1.5B,
-  W8A8, Kontext 2048) am Stand dieser Notiz **in Progress**; Artefakt/Verifikation
-  folgt nach Ausführung.
+  (Commit `a076718`), zweiter Lauf grün.
+- **1,5B-Lauf 50714977962**: `Qwen/Qwen2.5-1.5B-Instruct`, W8A8/normal,
+  Kontext 2048, Konvertierung ~6 min (02:34:40 → 02:38:21), Gesamtlauf
+  ~10 min, success. Artefakt `Qwen2.5-1.5B-Instruct_W8A8_RK3576.rkllm`,
+  2.051.409.748 Bytes, SHA-256 `b2f7ab82…f56e9686` manifest-verifiziert
+  (nach Paarung aller vier Artefakte geprüft — der ursprüngliche „MISMATCH"
+  war ein Skriptfehler bei der Dateiauswahl, kein Konvertierungsfehler).
+  Qualitätseinstufung bleibt offen (Pipeline-Beispiel-Kalibrierdaten;
+  Re-Quantisierung nach Produktionsdatensatz = nächster Schritt).
 - **Kalibrierdatensatz**: Anforderungen/Stand dokumentiert in
   `docs/idun-one/CALIBRATION_DATASET.md`; ROADMAP Item 5 + L1-Checkliste
   ergänzt. Die 4 Repo-Beispiele (`data/quant/data_quant_lfm25.json`) sind
