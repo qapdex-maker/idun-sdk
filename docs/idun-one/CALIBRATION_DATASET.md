@@ -10,6 +10,7 @@ Funktionstüchtigkeit der Pipeline — die ist E2E bewiesen
 | Datei | Samples | Template | Genutzt für |
 |---|---|---|---|
 | `data/quant/data_quant_lfm25.json` (im Repo) | 4 | LFM/ChatML-Format | LFM2.5-230M W8A8, LFM2.5-350M W8A8 (Actions), Qwen2.5-1.5B W8A8 (Actions) |
+| `data/quant/data_quant_qwen25_1.5b.json` (im Repo, neu 2026-12-21) | 12 | Qwen-ChatML, deutsch | Produktionsdatensatz für Qwen2.5-1,5B (Re-Quantisierung in Arbeit) |
 | `idun-one-l1/data/data_quant_smollm.json` (Workspace) | 3 | SmolLM2-Chat-Template | SmolLM2-135M W4A16/grq |
 | `idun-one-l1/data/data_quant.json` (Workspace) | 8 | Qwen-Chat-Template | Dry-Run gegen Qwen2.5-0.5B-Instruct |
 
@@ -46,6 +47,26 @@ mit Produktionskalibrierung **neu zu erzeugen** sein.
    Datensatz-Erweiterung **Re-Quantisierung** der Produktionsmodelle,
    (d) Qualität selbst ist erst auf dem Gerät messbar → HER-4-Benchmark
    mit denselben Prompts (Benchmark-Matrix).
+
+## Produktionsdatensatz Qwen2.5-1,5B (2026-12-21)
+
+`data/quant/data_quant_qwen25_1.5b.json` — 12 Samples, Qwen-ChatML-System-
+Prompt (Qwens Standard), deutsch. Abdeckung nach den dokumentierten Klassen:
+4 Triage (2× LOKAL/2× CLOUD, gleiche Frageformate wie vorher), 2 Fakten/
+Technik (W8A8, RAM), 2 Datenschutz/Grenze (Datenverhalten, 0,5B-Grenze),
+1 Formatfrage (3 Bulletpoints), 1 Fehler/Guardrail (nicht unterstütztes
+Modell), 1 Quant-Vergleich (W4A16 vs. W8A8). Targets sind plausibel
+kurze Antworten; die Triage-Samples bleiben Ein-Token-Antworten.
+
+Der Datensatz ist die Grundlage für die Re-Quantisierung der 1,5B über den
+Build-Host-Workflow (Dataset-Input `data/quant/data_quant_qwen25_1.5b.json`);
+Verifikation (Größe/SHA) und Dokumentation folgen nach dem Lauf.
+
+**Grenzen:** Die Samples sind handgestrichen, nicht maschinell generiert —
+Fehlklassifikationen (z. B. CLOUD/LOKAL) waren beim Review nicht beabsichtigt
+und sollten gegen die echte Produktions-Verteilung geprüft werden, bevor
+der Datensatz als verbindlich gilt. Umfang 12 ist der untere Rand der
+10–20-Anforderung; für finale Re-Quantisierung 15–20 empfohlen.
 
 ## Einordnung / Grenzen
 

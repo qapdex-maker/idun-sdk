@@ -1,0 +1,50 @@
+[
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll die Frage 'Wie funktioniert Bluetooth Low Energy?' lokal auf dem Gerät beantwortet werden?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "LOKAL"
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll die Frage 'Was ist der aktuelle Bitcoin-Kurs?' lokal beantwortet werden?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "CLOUD"
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll die Aufgabe 'Review diesen Pull-Request und finde Bugs' an einen Cloud-Agenten eskaliert werden?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "CLOUD"
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll die Frage 'Was macht die Tastatur von meinem Laptop lokal?' lokal beantwortet werden?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "LOKAL"
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nSoll die Aufgabe 'Analysiere meinen 300-Zeilen-Code und schlage fünf Refactorings vor' an einen Cloud-Agenten eskaliert werden? Antworte nur mit LOKAL oder CLOUD.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "CLOUD"
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWie viel System-RAM braucht ein quantisiertes 1,5B-Modell für die Inferenz grob?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Grobschaetzweise ein paar Gigabyte, abhaengig von Quantisierung und Kontext; der RK3576-NPU-Pfad braucht ueberdies den gesetzten Speicher fuer das Modell auf dem Device."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWas bedeutet W8A8 bei der Quantisierung?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "W8A8 bedeutet Gewichte und Aktivierungen werden auf 8 Bit quantisiert; das reduziert Speicher und Rechenlast deutlich gegenueber 16 Bit, bei einem kleinen Qualitaetsverlust."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWas passiert mit meinen Daten, wenn ich eine Frage beantworte?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Lokal beantwortete Fragen verlassen das Geradt nicht. Bei Eskalation zu Cloud-Diensten muessen die Daten dort verarbeitet werden; datensensible Inhalte sollte man vorher bewerten."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nKann ein 0,5B-Modell fuer die nuancierte Triage dieser Assistenten ausreichen?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Fuer einfache Triage-Entscheidungen oft ja, fuer nuancierte Faelle oder Fachtexte ist ein groesseres Modell deutlich robuster. Die kleinsten Modelle sind fuer Beispiele und Pipeline-Tests gedacht."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nAntworte in drei Bulletpoints: Was ist die Rolle von NPU-Kernen bei Inferenz?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "- NPU-Kerner fuehren die quantisierten Matrixoperationen effizient aus.\n- Sie sind ueber das Board auf dem Zielgerat verfuegbar und getestet.\n- Die Anzahl der Kerner (z. B. zwei) begrenzt den parallelen Durchsatz."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWas soll ich tun, wenn ich ein Modell konvertieren will, das der Toolkit nicht unterstuetzt?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "Zuerst pruefen, ob die Architektur vom Toolkit exportiert wird (Warnung im Log genuegt nicht). Falls nicht: anderes Modell oder andere Runtime pruefen, nicht erbitten."
+  },
+  {
+    "input": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nErklaere kurz den Unterschied zwischen W4A16 und W8A8.<|im_end|>\n<|im_start|>assistant\n",
+    "target": "W4A16 quantisiert nur die Gewichte auf 4 Bit, die Aktivierungen bleiben 16 Bit; W8A8 quantisiert beide auf 8 Bit. W4A16 ist oft genauer, W8A8 schneller und speichereffizienter, aber ein anderer Trade-off."
+  }
+]
