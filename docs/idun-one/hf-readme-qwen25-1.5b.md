@@ -30,9 +30,9 @@ it is an NPU artifact produced by the RKLLM-Toolkit pipeline.
 | max_context | 2048 (load cpu/float32) |
 | Toolkit | RKLLM-Toolkit 1.3.1 (airockchip/rknn-llm, cp312) |
 | Size | 2,051,409,748 bytes |
-| SHA-256 | `683cc3006158e3d6a6a9e325f696dc99dd2e8d0c34c87cdfec946abfe4f719d2` |
-| Calibration data | 12 hand-curated German ChatML samples at publication time; the dataset in the idun-sdk repo was extended to 20 samples on 2026-12-21, and a re-quantization with the full set (run 50721019180) will supersede this artifact when it completes |
-| Generated | 2026-12-21, GitHub Actions run 50717208188 (ubuntu-latest, 16 GB RAM, x86_64, Python 3.12.16) |
+| SHA-256 | `0e35434393222e6608b7adbfbd04f1caad49930188f630c88c5bf0a7a59a5a5c` |
+| Calibration data | 20 hand-curated German ChatML samples (`data/quant/data_quant_qwen25_1.5b.json`); supersedes the previously published 12-sample artifact |
+| Generated | 2026-12-21, GitHub Actions run 50721019180 (ubuntu-latest, 16 GB RAM, x86_64, Python 3.12.16) |
 
 ## Usage
 

@@ -70,6 +70,22 @@ Quantisierungsschema, andere Kalibrierskalen). Sie ersetzt in
 `idun-one-l1/out/` das Artefakt von Run 50714977962 (`b2f7ab82…`) für
 Produktionszwecke. Die Pipeline-Beispiel-Ausfuhrung bleibt als Größen-/Toolchain-Beweis dokumentiert.
 
+## Finale Re-Quantisierung mit 20 Samples (2026-12-21)
+
+Run 50721019180 (success) mit dem vollstaendigen Datensatz (20 Samples),
+sonst wie der 12-Sample-Lauf: W8A8/normal, RK3576, 2 Kerne, optimization_level 0,
+max_context 2048, load float32.
+
+| Feld | Wert |
+|---|---|
+| Ausgabe | `Qwen2.5-1.5B-Instruct_W8A8_RK3576.rkllm`, 2.051.409.748 Bytes |
+| SHA-256 | `0e35434393222e6608b7adbfbd04f1caad49930188f630c88c5bf0a7a59a5a5c` (manifest-verifiziert) |
+| Veroeffentlicht | `Qapdex/idun-one-rkllm-models` (HF), LFS-OID == SHA-256 geprueft, README englisch mit YAML-Tags |
+
+Dieses Artefakt ist der finale Produktionsstand (ersetzt die 12-Sample-Version
+aus dem Abschnitt oben). Die Qualitaet ist weiterhin nicht auf dem Gerat
+gemessen (HER-4).
+
 **Grenzen:** Die Samples sind handgestrichen, nicht maschinell generiert —
 Fehlklassifikationen (z. B. CLOUD/LOKAL) waren beim Review nicht beabsichtigt
 und sollten gegen die echte Produktions-Verteilung geprüft werden, bevor

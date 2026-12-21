@@ -180,6 +180,21 @@ Artefakt ist der Produktionsstand (ersetzt das Vorlauf-Artefakt in
 erhalten. **Qualität weiterhin nicht gemessen** (Gerät/HER-4) — der Datensatz
 ist jetzt produktionsnah, die Evaluation folgt im Benchmark.
 
+## Finale Re-Quantisierung mit 20 Samples (2026-12-21)
+
+Run 50721019180 (success) mit dem vollstaendigen Datensatz (20 Samples),
+sonst wie der 12-Sample-Lauf: W8A8/normal, RK3576, 2 Kerne, optimization_level 0,
+max_context 2048, load float32.
+
+| Feld | Wert |
+|---|---|
+| Ausgabe | `Qwen2.5-1.5B-Instruct_W8A8_RK3576.rkllm`, 2.051.409.748 Bytes |
+| SHA-256 | `0e35434393222e6608b7adbfbd04f1caad49930188f630c88c5bf0a7a59a5a5c` (manifest-verifiziert) |
+| Veroeffentlicht | `Qapdex/idun-one-rkllm-models` (HF); LFS-OID == SHA-256 geprueft, README englisch mit YAML-Tags |
+
+Finaler Produktionsstand (ersetzt die 12-Sample-Version aus dem Abschnitt
+oben). Qualitaet weiterhin nicht auf dem Gerat gemessen (HER-4).
+
 ## Offen / Grenzen
 
 - NPU-Inferenz + Sige5-Messung (Hardware, HER-4).
