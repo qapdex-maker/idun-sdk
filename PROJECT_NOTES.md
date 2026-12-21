@@ -27,6 +27,13 @@ Geklont: 2026-08-27, aktualisiert bis 2026-12-21. Quelle der Wahrheit = GitHub, 
   50714977962 in `idun-one-l1/out/`: SHA-256 `683cc300…f719d2`,
   2.051.409.748 Bytes, manifest-verifiziert. Produktionsstand; Qualitäts-
   evaluation weiter offen (Gerät/HER-4).
+- **HF-Upload** (21.12.): `Qapdex/idun-one-rkllm-models` (public) —
+  `.rkllm` (2.051.409.748 B), Manifest, README (Lizenzen, „kein HF-modell
+  ladebar"). Verifiziert: LFS-OID == SHA-256, Größe identisch (Tree-API).
+  Token-Hinweis: /opt/data/.env enthaelt mehrere aktive HF_TOKEN-Zeilen;
+  das Skript nimmt den letzten (gueltig, Qapdex); ein weiterer ist ungueltig
+  (401). Der 403 bei `create_repo` kam vom Hub-Client (falscher Body/
+  Param), nicht vom Token — Repo existiert.
 - **Kalibrierdatensatz**: Anforderungen/Stand dokumentiert in
   `docs/idun-one/CALIBRATION_DATASET.md`; ROADMAP Item 5 + L1-Checkliste
   ergänzt. Die 4 Repo-Beispiele (`data/quant/data_quant_lfm25.json`) sind
