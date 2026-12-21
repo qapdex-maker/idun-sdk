@@ -100,6 +100,10 @@ Draft-Modell, rendert die Prompts mit dem Chat-Template des Zielmodells
 (verifiziert: Rendering für Qwen2.5-1.5B ist byte-identisch mit dem
 bestehenden Dataset) und schreibt Drafts bzw. merged mit `--merge`.
 
+Manuell (ohne Credits): `scripts/import_calibration_drafts.py` nimmt rohe
+`user`/`target`-Paare, rendert sie mit dem Chat-Template und validiert
+(Format/Länge/Duplikate; Parity-Test gegen das bestehende Dataset bestanden).
+
 Ablauf: Drafts generieren -> Review (Summary/JSON) -> Merge ->
 Commit/Push -> Re-Quant-Lauf (Workflow). Das Skript committet und pusht
 nicht selbst.

@@ -11,6 +11,10 @@ Vorbereitung für lokale 1–4B-Inferenz auf RK3576/Sige5: HF-Modell →
   **LFM2.5-350M W8A8/normal (2026-12-21) auf dem GitHub-Actions-Build-Host**
   (16 GB RAM): Exit 0, SHA-256 manifest-verifiziert — der 3,9-GB-Container
   scheitert ab 350M am Export-RAM (Peak ~3,9–4,2 GB).
+- **1,5B final (2026-12-21):** Re-Quant mit 20 Samples (Run 50721019180),
+  Artefakt SHA `0e354343…a5a5c`, manifest-verifiziert, auf HF
+  (`Qapdex/idun-one-rkllm-models`) veroeffentlicht (LFS-OID == SHA). B)
+  Workflow/Doku und Eval-Plan/Harness vorbereitet (siehe unten).
 - **Getestet:** Skript mit fake RKLLM-Toolkit (Orchestrierung, Manifest,
   SHA-256, Validierungen), beide echten Läufe (Exit 0, SHA-256
   manifest-verifiziert) und der x86-llama.cpp-CPU-Benchmark (23–25 tok/s für
@@ -42,6 +46,12 @@ Vorbereitung für lokale 1–4B-Inferenz auf RK3576/Sige5: HF-Modell →
   Hardware-/Test-Checkliste.
 - `scripts/rkllm_convert.py` — Konverter: Dry-Run, Validierung,
   load/build/export, Manifest mit SHA-256.
+- `scripts/import_calibration_drafts.py` — manueller Import (ohne Credits):
+  rohe `user`/`target`-Paare → Chat-Template-Rendering + Validierung.
+- `scripts/idun_eval_harness.py` — Eval-Harness gegen OpenAI-kompatiblen
+  Server: Trefferquote, Latenz, tokens/s, JSON/MD-Ergebnis.
+- `docs/idun-one/EVAL_PLAN.md` — Eval-Plan (Sige5/NPU vs CPU): Testfälle,
+  Metriken, Verfahren, Akzeptanz.
 - `tests/test_rkllm_convert.py` — Tests mit fake RKLLM-Toolkit.
 - `docs/idun-one/bench/run_cpu_bench.sh` — drei llama.cpp-Läufe und Tokens/s-Ausgabe.
 - `docs/idun-one/bench/cpu_fallback.md` — x86-Messung, Reproduktion, Sige5-Plan.
