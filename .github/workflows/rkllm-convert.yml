@@ -1,0 +1,174 @@
+# RKLLM-Konvertierung auf einem GitHub-Actions-Runner (Build-Host, HER-7).
+#
+# Hintergrund: der 3,9-GB-Dev-Container schafft LFM2.5-230M W8A8, stirbt aber
+# beim 350M-Export am RAM (Peak ~3,9-4,2 GB; SIGKILL in export_rkllm).
+# Ein ubuntu-latest-Runner in einem oeffentlichen Repo hat 16 GB RAM / 4 vCPU
+# (x86_64) und deckt damit auch die 1,5B/1,8B-Produktionskonvertierungen ab.
+# Das .rkllm-Artefakt wird NICHT ins Repo committet, sondern nur als
+# Actions-Artifact bereitgestellt (Konvention: Artefakte leben ausserhalb des
+# Repos, Hashes in den Docs).
+#
+# Manueller Start: Actions-Tab -> "rkllm-convert" -> "Run workflow".
+
+name: rkllm-convert
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_id:
+        description: "Oeffentliche Hugging-Face-Model-ID (vom Toolkit unterstuetzte Architektur)"
+        required: true
+        default: "LiquidAI/LFM2.5-350M"
+      platform:
+        description: "Ziel-NPU-Plattform"
+        type: choice
+        options: ["RK3576", "RK3588"]
+        default: "RK3576"
+      dtype:
+        description: "Quantisierungs-dtype"
+        type: choice
+        options: ["W8A8", "W4A16"]
+        default: "W8A8"
+      algorithm:
+        description: "quantized_algorithm (normal fuer W8A8, grq fuer W4A16)"
+        type: choice
+        options: ["normal", "grq"]
+        default: "normal"
+      max_context:
+        description: "Max. Kontextlaenge in Tokens (kleiner = weniger Host-RAM)"
+        default: "2048"
+      dataset:
+        description: "Kalibrierungs-Datensatz (Pfad im Repo)"
+        default: "data/quant/data_quant_lfm25.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rkllm-convert
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    # Oeffentliches Repo: ubuntu-latest = 4 vCPU / 16 GB RAM / x86_64.
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      # Bewaehrt auf dem Dev-Host gegen glibc-Arena-Fragmentierung.
+      MALLOC_ARENA_MAX: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: RKLLM-Toolkit 1.3.1 installieren (CPU-Wheels)
+        run: |
+          python -m pip install --upgrade pip
+          # CPU-Torch zuerst, damit das Toolkit-Wheel keine CUDA-Builds zieht.
+          pip install torch==2.6.0 torchvision==0.21.0 \
+            --index-url https://download.pytorch.org/whl/cpu
+          # auto_gptq darf auf dem GPU-losen Runner keine CUDA-Extension bauen.
+          BUILD_CUDA_EXT=0 pip install auto_gptq==0.7.1
+          pip install "https://github.com/airockchip/rknn-llm/raw/main/rkllm-toolkit/packages/rkllm_toolkit-1.3.1-cp312-cp312-linux_x86_64.whl"
+          pip install "huggingface_hub[cli]"
+          python -c "from rkllm.api import RKLLM; print('rkllm-toolkit import ok')"
+
+      - name: Modell von Hugging Face laden
+        env:
+          MODEL_ID: ${{ inputs.model_id }}
+        run: |
+          python - "$MODEL_ID" <<'PY'
+          import sys
+          from huggingface_hub import snapshot_download
+          path = snapshot_download(sys.argv[1], local_dir="model")
+          print("Modell liegt in:", path)
+          PY
+          du -sh model
+          free -m
+
+      - name: Dry-Run (Plan + Abhaengigkeitscheck, keine Konvertierung)
+        env:
+          MODEL_ID: ${{ inputs.model_id }}
+          PLATFORM: ${{ inputs.platform }}
+          DTYPE: ${{ inputs.dtype }}
+          DATASET: ${{ inputs.dataset }}
+        run: |
+          MODEL_NAME="$(basename "$MODEL_ID")"
+          python scripts/rkllm_convert.py \
+            --model model \
+            --dataset "$DATASET" \
+            --output "out/${MODEL_NAME}_${DTYPE}_${PLATFORM}.rkllm" \
+            --platform "$PLATFORM" \
+            --dtype "$DTYPE" \
+            --dry-run
+
+      - name: Nach .rkllm konvertieren
+        id: convert
+        env:
+          MODEL_ID: ${{ inputs.model_id }}
+          PLATFORM: ${{ inputs.platform }}
+          DTYPE: ${{ inputs.dtype }}
+          ALGORITHM: ${{ inputs.algorithm }}
+          MAX_CONTEXT: ${{ inputs.max_context }}
+          DATASET: ${{ inputs.dataset }}
+        run: |
+          set -euo pipefail
+          MODEL_NAME="$(basename "$MODEL_ID")"
+          OUT="out/${MODEL_NAME}_${DTYPE}_${PLATFORM}.rkllm"
+          mkdir -p out
+          # Toolkit erzwingt float32 beim CPU-Load (bewaehrte 230M/350M-Konfig).
+          python scripts/rkllm_convert.py \
+            --model model \
+            --dataset "$DATASET" \
+            --output "$OUT" \
+            --platform "$PLATFORM" \
+            --dtype "$DTYPE" \
+            --algorithm "$ALGORITHM" \
+            --max-context "$MAX_CONTEXT" \
+            --load-dtype float32 \
+            --force 2>&1 | tee convert.log
+          {
+            echo "model_name=$MODEL_NAME"
+            echo "rkllm=$OUT"
+          } >> "$GITHUB_OUTPUT"
+          free -m
+
+      - name: Job-Summary (Manifest)
+        if: success()
+        env:
+          MANIFEST: ${{ steps.convert.outputs.rkllm }}.manifest.json
+        run: |
+          {
+            echo "## RKLLM-Konvertierung"
+            echo
+            echo "Modell: \`${{ steps.convert.outputs.model_name }}\` -> \`${{ steps.convert.outputs.rkllm }}\`"
+            echo
+            echo '```json'
+            cat "$MANIFEST"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: .rkllm-Artefakt hochladen
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rkllm-${{ steps.convert.outputs.model_name }}-${{ inputs.dtype }}-${{ inputs.platform }}
+          path: |
+            out/*.rkllm
+            out/*.manifest.json
+            convert.log
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Log bei Fehlschlag hochladen
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rkllm-convert-failure-log
+          path: convert.log
+          retention-days: 7
+          if-no-files-found: ignore

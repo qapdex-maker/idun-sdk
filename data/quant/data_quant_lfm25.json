@@ -1,0 +1,18 @@
+[
+ {
+  "input": "<|startoftext|><|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll die Frage 'Wie funktioniert Bluetooth Low Energy?' lokal auf dem Gerät beantwortet werden?<|im_end|>\n<|im_start|>assistant\n",
+  "target": "LOKAL"
+ },
+ {
+  "input": "<|startoftext|><|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll die Aufgabe 'Review diesen Pull-Request und finde Bugs' an einen Cloud-Agenten eskaliert werden?<|im_end|>\n<|im_start|>assistant\n",
+  "target": "CLOUD"
+ },
+ {
+  "input": "<|startoftext|><|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: 'Was ist die Hauptstadt von Norwegen?'<|im_end|>\n<|im_start|>assistant\n",
+  "target": "LOKAL"
+ },
+ {
+  "input": "<|startoftext|><|im_start|>user\nWie viele Provider unterstützt der idun-multi Router?<|im_end|>\n<|im_start|>assistant\n",
+  "target": "17 Provider."
+ }
+]

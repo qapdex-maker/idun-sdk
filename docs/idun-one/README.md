@@ -17,6 +17,15 @@ Vorbereitung für lokale 1–4B-Inferenz auf RK3576/Sige5: HF-Modell →
   auf dem 3-GB-CPU-Container nicht praktikabel (zweiter Optimierungs-Pass);
   W8A8/normal ist die CPU-Variante. Die `.rkllm`-Artefakte liegen im Workspace
   `idun-one-l1/out/` (nicht im Repo); Hashes stehen in den Docs.
+- **Build-Host (GitHub Actions):** Der Dev-Container (3,9 GB) scheitert ab
+  350M am Export-RAM (Peak ~3,9–4,2 GB, SIGKILL in `export_rkllm`, mit lean
+  Settings Kontext 2048/4 Samples/`MALLOC_ARENA_MAX=1` reproduziert).
+  Workflow `.github/workflows/rkllm-convert.yml` (manueller Start) läuft auf
+  `ubuntu-latest` (öffentliches Repo: 16 GB RAM/x86_64), lädt das HF-Modell,
+  konvertiert mit `scripts/rkllm_convert.py` und stellt `.rkllm` + Manifest +
+  Log als Actions-Artifact bereit (Retention 14 Tage, nicht im Repo).
+  Termux/Android scheidet als Build-Host aus: das Toolkit gibt es nur als
+  `linux_x86_64`-Wheels (kein aarch64).
 
 ## Dateien
 
