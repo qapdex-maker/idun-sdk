@@ -149,4 +149,5 @@ Details:
   empfohlen, besser CUDA) — Skript ist bereit, `--dry-run` gegen echtes
   Modell wurde hier gezeigt; W4A16/grq braucht die CUDA-/Größen-Einschränkung.
 - Kalibrierdaten für Produktion: 10–20 domänenspezifische Prompts
-  (Benchmark-Plan §5.2), nicht die 3/4 Pipeline-Beispiele.
+  (Benchmark-Plan §5.2), nicht die 3/4 Pipeline-Beispiele
+  — Doku: `docs/idun-one/CALIBRATION_DATASET.md`.

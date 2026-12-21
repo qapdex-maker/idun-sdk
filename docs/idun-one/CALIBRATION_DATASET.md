@@ -1,0 +1,61 @@
+# IDUN ONE — Kalibrierdatensatz für die RKLLM-Quantisierung (L1 / HER-7)
+
+**Stand:** 2026-12-21. Der Datensatz steuert die **Quantisierungsqualität**
+(Aktivierungs-Kalibrierung in `build(do_quantization=True)`), nicht die
+Funktionstüchtigkeit der Pipeline — die ist E2E bewiesen
+(`bench/rkllm_conversion_2026-12-20.md`).
+
+## Was existiert heute
+
+| Datei | Samples | Template | Genutzt für |
+|---|---|---|---|
+| `data/quant/data_quant_lfm25.json` (im Repo) | 4 | LFM/ChatML-Format | LFM2.5-230M W8A8, LFM2.5-350M W8A8 (Actions), Qwen2.5-1.5B W8A8 (Actions) |
+| `idun-one-l1/data/data_quant_smollm.json` (Workspace) | 3 | SmolLM2-Chat-Template | SmolLM2-135M W4A16/grq |
+| `idun-one-l1/data/data_quant.json` (Workspace) | 8 | Qwen-Chat-Template | Dry-Run gegen Qwen2.5-0.5B-Instruct |
+
+Die 4 Repo-Beispiele sind **Pipeline-Beispiele**: 3 Triage-Fälle
+(LOKAL/CLOUD-Entscheidung) + 1 Faktenantwort. Sie beweisen das Format und
+laufen durch jede Konvertierung — sie sind **keine Produktionskalibrierung**.
+Die bisherigen `.rkllm`-Artefakte (inkl. der 1,5B-Läufe) sind damit
+Größen-/Toolchain-Beweise; ihre Quantqualität ist nicht bewertbar und wird
+mit Produktionskalibrierung **neu zu erzeugen** sein.
+
+## Warum das für Produktion nicht reicht
+
+- **Umfang:** Plan-Anforderung (Benchmark-Plan §5.2, Risiken §7.3) sind
+  **10–20 domänenspezifische Prompts**; 4 generische Beispiele decken die
+  Aktivierungsverteilung der Ziel-Domain nicht ab.
+- **Template:** Samples müssen mit dem **Chat-Template des Zielmodells**
+  erzeugt werden (wie airockchips `generate_data_quant.py` es macht).
+  LFM-formatierte Strings in einer Qwen-Kalibrierung sind ein Kompromiss.
+- **Diversität:** Triage-Entscheidungen (LOKAL/CLOUD), Provider-/Fakten-,
+  Zahlen-, Fehler- und Tool-/Guardrail-Fragen — die realen Eingabeklassen
+  des IDUN-ONE-Assistenten, nicht nur ein Musterfall.
+
+## Anforderungen an den Produktionsdatensatz
+
+1. **Format:** JSON-Liste `[{"input": str, "target": str}, …]` — validiert
+   `scripts/rkllm_convert.py` (nicht-leere Liste, String-Felder).
+2. **Umfang:** 10–20 Beispiele, alle Ziel-Domänen-Klassen, erzeugt mit dem
+   Tokenizer/Chat-Template des jeweiligen Zielmodells.
+3. **Ablage:** produktive Sätze im Repo unter `data/quant/` (Versionierung,
+   Manifest zeigt Pfad + Samplezahl), pro Zielmodell ein Satz
+   (`data_quant_qwen25_<size>.json`, …).
+4. **Annahmekriterien:** (a) Beispiele reviewt (nicht generisch), (b)
+   `rkllm_convert.py --dry-run` Exit 0 gegen Zielmodell, (c) nach
+   Datensatz-Erweiterung **Re-Quantisierung** der Produktionsmodelle,
+   (d) Qualität selbst ist erst auf dem Gerät messbar → HER-4-Benchmark
+   mit denselben Prompts (Benchmark-Matrix).
+
+## Einordnung / Grenzen
+
+- Kalibrierdaten ändern **nicht** die Toolchain-Aussagen (Architektur-
+  Unterstützung, RAM-Bedarf, grq/CUDA) — diese bleiben gültig.
+- Eine Differenzmessung W4A16 vs. W8A8 mit dem Produktionsdatensatz ist
+  Teil des HER-4-/Benchmark-Plans; bis dahin gilt: Qualitätsdifferenz ist
+  **nicht gemessen** und darf nicht vernachlässigt werden.
+
+**Referenz:** airockchip `rknn-llm` `generate_data_quant.py` (Kalibrierdaten-
+Erzeugung), `docs/idun-one/L1_RKLLM_PREPARATION.md` §5.2 (Benchmark-Plan),
+§7.3 (Risiko Quantisierungsqualität), `bench/rkllm_conversion_2026-12-20.md`
+(Offen-Liste).

@@ -70,6 +70,12 @@ Status: **active.** Last updated 2026-08-28 (SDK 1.0.34).
   `idun_multi.py:504–625`, `idun/review_parse.py`, `idun/review_cache.py`;
   abgesichert durch `tests/test_review.py` (im Gesamtlauf grün). Offen bleibt
   nur die Repo-Konventionen-Automatik (Fund vom 28.09.).
+5. **IDUN ONE L1 — Produktions-Kalibrierdatensatz.** Quantization needs
+   10–20 domain-specific prompts generated with the target model's chat
+   template; the 4 examples in `data/quant/data_quant_lfm25.json` are
+   pipeline examples only. Documented in
+   `docs/idun-one/CALIBRATION_DATASET.md`; existing artifacts remain
+   size/toolchain proofs, quality stays open until HER-4.
 
 ---
 
@@ -80,6 +86,8 @@ Status: **active.** Last updated 2026-08-28 (SDK 1.0.34).
 - Resolve the HF live-test item (item 1) once the second-device test reports back.
 - Make the provider support matrix honest (item 2): label tested vs untested.
 - Pick a codebase-review approach (item 4).
+- Generate the IDUN ONE production calibration dataset (item 5) and
+  re-run the production 1,5B conversion with it.
 
 ### Mid term
 

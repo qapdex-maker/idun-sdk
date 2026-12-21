@@ -382,6 +382,11 @@ Linear HER-7 bzw. einen Nachweis im Workspace, nicht nur in diese Notiz.
 - [ ] Qwen2.5-1.5B (bzw. 1,8B) W4A16/RK3576 konvertieren; Manifest/Hash
       prüfen. *(Braucht x86-Host mit ≥8 GB RAM bzw. CUDA — im 3-GB-Container
       nachweislich nicht machbar, s. o.)*
+- [ ] Produktions-Kalibrierdatensatz (10–20 domänenspezifische Prompts,
+      Zielmodell-Chat-Template) generieren und die Produktionskonvertierung
+      damit neu laufen lassen. *Dokumentation:*
+      `docs/idun-one/CALIBRATION_DATASET.md`; die 4 Repo-Beispiele sind nur
+      Pipeline-Beispiele.*
 - [ ] Auf Sige5 deployen, Smoke-Test, NPU-Lade-/Inferenztest; bei Bedarf
       CPU-Fallback.
 - [ ] Benchmark-Matrix (0,5B/1,5B/1,8B/4B, W4A16/W8A8, NPU vs. CPU) mit

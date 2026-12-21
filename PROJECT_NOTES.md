@@ -1,8 +1,29 @@
 # PROJECT_NOTES — idun-sdk (qapdex-maker/idun-sdk)
 
-Geklont: 2026-08-27, aktualisiert bis 2026-12-20. Quelle der Wahrheit = GitHub, nicht PyPI. Lokaler Klon = Remote (0 ahead, 0 behind); Push ist fertig (`7c1d388`).
+Geklont: 2026-08-27, aktualisiert bis 2026-12-21. Quelle der Wahrheit = GitHub, nicht PyPI. Lokaler Klon = Remote (0 ahead, 0 behind); Push ist fertig (`7c1d388`, `37e89c7`).
 
-## Session 2026-12-20 (aktueller Stand; 19.12. ist Historie)
+## Session 2026-12-21 (aktueller Stand; 20.12. ist Historie)
+
+- **idun-sdk**: `main` = `37e89c7` gepusht (Doku 350M-Lauf), origin/main
+  synchron. Lokaler Klon = Remote.
+- **L1/RKLLM**: LFM2.5-350M W8A8/normal über den GitHub-Actions-Build-Host
+  konvertiert — Run 50714215116 success, 508.278.644 Bytes, SHA-256
+  `2ef3cd82…db21287cc67` manifest-verifiziert; Artefakt + Manifest +
+  Log in `idun-one-l1/out/` (nicht im Repo).
+- **Build-Host**: `.github/workflows/rkllm-convert.yml` (ubuntu-latest,
+  16 GB RAM/x86_64). Erster Lauf 50713689955 scheiterte an vorinstalliertem
+  `kernels` (transformers-5.8.0-Import-Crash); Fix `pip uninstall -y kernels`
+  (Commit `a076718`), zweiter Lauf grün. 1,5B-Lauf 50714977962 (Qwen2.5-1.5B,
+  W8A8, Kontext 2048) am Stand dieser Notiz **in Progress**; Artefakt/Verifikation
+  folgt nach Ausführung.
+- **Kalibrierdatensatz**: Anforderungen/Stand dokumentiert in
+  `docs/idun-one/CALIBRATION_DATASET.md`; ROADMAP Item 5 + L1-Checkliste
+  ergänzt. Die 4 Repo-Beispiele (`data/quant/data_quant_lfm25.json`) sind
+  Pipeline-Beispiele, keine Produktionskalibrierung. Produktive Version
+  (10–20 domänenspezifische Prompts, Zielmodell-Chat-Template) offen.
+- **Nächste Schritte**: 1,5B-Artefakt verifizieren; Kalibrierdatensatz
+  generieren (pro Modell, eigener Satz) → Re-Quantisierung der Produktions-
+  modelle; Sige5/Hardware (HER-4).
 
 - **idun-sdk**: `main` = `7c1d388` gepusht (vier Docs-Commits `baa11e1`–`7c1d388`);
   GitHub CI für `7c1d388` grün (Run 50678866703). Lokaler Klon = Remote

@@ -35,6 +35,9 @@ Vorbereitung für lokale 1–4B-Inferenz auf RK3576/Sige5: HF-Modell →
 - `L1_RKLLM_PREPARATION.md` — vollständiger Plan: Ziele, Quellen/Messwerte,
   Toolchain, Skript, Deployment, Benchmark-Matrix, CPU-Fallback, Risiken,
   Checkliste.
+- `CALIBRATION_DATASET.md` — Anforderungen/Stand des Produktions-Kalibrier-
+  datensatzes (10–20 Prompts, Zielmodell-Chat-Template) und was die
+  bestehenden 4 Repo-Beispiele sind bzw. beweisen.
 - `L0_L1_CHECKLISTE.md` — L0/L1-Analyse, Mainline-vs-BSP-Evidenz und
   Hardware-/Test-Checkliste.
 - `scripts/rkllm_convert.py` — Konverter: Dry-Run, Validierung,
