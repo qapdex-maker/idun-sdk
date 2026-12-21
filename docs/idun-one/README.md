@@ -8,6 +8,9 @@ Vorbereitung für lokale 1–4B-Inferenz auf RK3576/Sige5: HF-Modell →
 - **Umgesetzt:** Konvertierungsskript, Doku, Benchmark-Plan, CPU-Referenz und
   **erste echte Konvertierungsläufe** (2026-12-20): SmolLM2-135M W4A16/grq
   (Pipeline-Beweis) und LFM2.5-230M W8A8/normal (zweite Architektur).
+  **LFM2.5-350M W8A8/normal (2026-12-21) auf dem GitHub-Actions-Build-Host**
+  (16 GB RAM): Exit 0, SHA-256 manifest-verifiziert — der 3,9-GB-Container
+  scheitert ab 350M am Export-RAM (Peak ~3,9–4,2 GB).
 - **Getestet:** Skript mit fake RKLLM-Toolkit (Orchestrierung, Manifest,
   SHA-256, Validierungen), beide echten Läufe (Exit 0, SHA-256
   manifest-verifiziert) und der x86-llama.cpp-CPU-Benchmark (23–25 tok/s für

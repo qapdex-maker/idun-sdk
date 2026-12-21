@@ -101,12 +101,50 @@ CPU-Konvertierung in diesem Setup; 350M braucht einen Host mit mehr RAM (auch
 für W8A8). Die 230M/350M-Modelle bleiben klein und für die nuancierte
 Triage ungeeignet (siehe L1-Doku, 0,5B-Klasse qualitativ unbrauchbar).
 
+## Dritter Lauf: LFM2.5-350M (W8A8/normal) auf GitHub-Actions-Build-Host (2026-12-21)
+
+Der 350M-Export (auf dem 3,9-GB-Container zweimal SIGKILL, s. Befund oben)
+wurde auf einem GitHub-Actions-Runner wiederholt
+(`.github/workflows/rkllm-convert.yml`, manueller Start, Commit `a076718`):
+
+| Feld | Wert |
+|---|---|
+| Modell | `LiquidAI/LFM2.5-350M` (LFM2-Architektur, von HF geladen) |
+| Ausgabe | `LFM2.5-350M_W8A8_RK3576.rkllm`, **508.278.644 Bytes** |
+| SHA-256 | `2ef3cd820069a72d6651ddbd08a238275b774d20871d07bda9937db21287cc67` (manifest-verifiziert) |
+| Plattform/Dtype | RK3576, W8A8, `normal`, 2 NPU-Kerne, optimization_level 0, max_context 2048, load float32 |
+| Kalibrierdaten | `data/quant/data_quant_lfm25.json` (4 Beispiele, im Repo) |
+| Host | GitHub Actions `ubuntu-latest`, öffentliches Repo: 16 GB RAM / 4 vCPU / x86_64 (Azure) |
+| Laufzeit | ~18 s (02:27:32 → 02:27:50, Load+Build+Optimizer+Export), Exit 0 |
+| Lauf | https://github.com/qapdex-maker/idun-sdk/actions/runs/50714215116 (success) |
+
+Details:
+
+1. **Lokaler lean Retry (gleicher Tag, Kontext 2048, 4 Samples,
+   `MALLOC_ARENA_MAX=1`)** scheiterte wie zuvor in `export_rkllm`: Peak
+   3.341 MB used / 578 MB frei, dann SIGKILL — der Export allokiert das
+   komplette Ausgabe-Blob (~500 MB) zusätzlich, Bedarf also ~3,9–4,2 GB.
+   Lean-Optimierung ist ausgereizt; die Grenze ist real.
+2. **Erster Actions-Lauf (50713689955)** scheiterte im Install-Schritt: Auf
+   den Runner-Images ist `kernels` vorinstalliert; transformers 5.8.0
+   importiert dann seine `hub_kernels`-Integration und crasht mit
+   `Either a revision or a version must be specified`. Fix:
+   `pip uninstall -y kernels` im Workflow (die lokal bewährte Umgebung hat
+   kein `kernels`). Zweiter Lauf (50714215116): success.
+3. Artefakt-Download + `sha256sum` gegen das Manifest: identisch. Artefakte
+   (`out/`-Zip + Log) liegen unter `idun-one-l1/out/`; die `.rkllm`-Datei
+   wird wie bisher nicht ins Repo committet.
+4. **Damit ist der Build-Host für die 1,5B/1,8B-Produktionsklasse etabliert**
+   (16 GB RAM): gleicher Workflow, andere `model_id` — W8A8/normal läuft dort
+   voraussichtlich mit deutlich mehr Zeitbedarf (größere Optimizer-Pässe),
+   W4A16/`grq` bleibt CUDA-empfohlen.
+
 ## Offen / Grenzen
 
 - NPU-Inferenz + Sige5-Messung (Hardware, HER-4).
-- LFM2.5-230M W8A8/normal: erledigt (s. o.). **grq/W4A16 auf reinem CPU-Host
-  nicht praktikabel** (siehe Befund oben) — für W4A16 CUDA-Host oder deutlich
-  größeren x86-Host einplanen.
+- LFM2.5-230M und LFM2.5-350M W8A8/normal: erledigt (350M via GitHub-Actions-
+  Build-Host, s. o.). **grq/W4A16 auf reinem CPU-Host nicht praktikabel**
+  (siehe Befund oben) — für W4A16 CUDA-Host einplanen.
 - Produktionskonvertierung Qwen2.5-1.5B/1,8B auf größerem Host (RAM ≥ 8 GB
   empfohlen, besser CUDA) — Skript ist bereit, `--dry-run` gegen echtes
   Modell wurde hier gezeigt; W4A16/grq braucht die CUDA-/Größen-Einschränkung.
