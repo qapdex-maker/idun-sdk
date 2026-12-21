@@ -74,7 +74,12 @@ jobs:
           # auto_gptq darf auf dem GPU-losen Runner keine CUDA-Extension bauen.
           BUILD_CUDA_EXT=0 pip install auto_gptq==0.7.1
           pip install "https://github.com/airockchip/rknn-llm/raw/main/rkllm-toolkit/packages/rkllm_toolkit-1.3.1-cp312-cp312-linux_x86_64.whl"
-          pip install "huggingface_hub[cli]"
+          # kernels ist auf den Runner-Images vorinstalliert und aktiviert in
+          # transformers 5.8.0 (hub_kernels-Integration) einen Import-Pfad, der
+          # beim Import von transformers.activations crasht
+          # ("Either a revision or a version must be specified").
+          # Die bewaehrte lokale Konfiguration hat kein kernels installiert.
+          pip uninstall -y kernels
           python -c "from rkllm.api import RKLLM; print('rkllm-toolkit import ok')"
 
       - name: Modell von Hugging Face laden
