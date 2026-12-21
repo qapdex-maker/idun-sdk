@@ -52,6 +52,9 @@ Vorbereitung für lokale 1–4B-Inferenz auf RK3576/Sige5: HF-Modell →
   Server: Trefferquote, Latenz, tokens/s, JSON/MD-Ergebnis.
 - `docs/idun-one/EVAL_PLAN.md` — Eval-Plan (Sige5/NPU vs CPU): Testfälle,
   Metriken, Verfahren, Akzeptanz.
+- `docs/idun-one/bench/eval_set.json` — gehaltener Eval-Set (32 Fälle:
+  23 Triage, 5 Format, 4 Edge/Review), keine Duplikate mit dem
+  Kalibrierdatensatz.
 - `tests/test_rkllm_convert.py` — Tests mit fake RKLLM-Toolkit.
 - `docs/idun-one/bench/run_cpu_bench.sh` — drei llama.cpp-Läufe und Tokens/s-Ausgabe.
 - `docs/idun-one/bench/cpu_fallback.md` — x86-Messung, Reproduktion, Sige5-Plan.

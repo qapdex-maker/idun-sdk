@@ -41,6 +41,10 @@ Geklont: 2026-08-27, aktualisiert bis 2026-12-21. Quelle der Wahrheit = GitHub, 
   (Trefferquote, Latenz, tokens/s, JSON/MD; Mock-Test 3/3).
   **Manueller Import** (`scripts/import_calibration_drafts.py`): rohe
   Paare → Chat-Template-Rendering + Validierung, Parity bestanden.
+- **Eval-Set** (`docs/idun-one/bench/eval_set.json`): 32 Fälle (23 Triage,
+  5 Format, 4 Edge/Review), gehalten und duplikatfrei gegen den
+  Kalibrierdatensatz geprüft; Harness-Scoring exact/contains/regex/manual
+  (manual → Review, nicht in der Quote).
 - **HF-Upload** (21.12.): `Qapdex/idun-one-rkllm-models` (public) —
   `.rkllm` (2.051.409.748 B), Manifest, README (Lizenzen, „kein HF-modell
   ladebar"). Verifiziert: LFS-OID == SHA-256, Größe identisch (Tree-API).
