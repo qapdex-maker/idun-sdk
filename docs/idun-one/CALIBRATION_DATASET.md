@@ -59,8 +59,16 @@ Modell), 1 Quant-Vergleich (W4A16 vs. W8A8). Targets sind plausibel
 kurze Antworten; die Triage-Samples bleiben Ein-Token-Antworten.
 
 Der Datensatz ist die Grundlage für die Re-Quantisierung der 1,5B über den
-Build-Host-Workflow (Dataset-Input `data/quant/data_quant_qwen25_1.5b.json`);
-Verifikation (Größe/SHA) und Dokumentation folgen nach dem Lauf.
+Build-Host-Workflow (Dataset-Input `data/quant/data_quant_qwen25_1.5b.json`):
+
+**Re-Quantisierung durchgeführt (2026-12-21)** — Run 50717208188 (success),
+Konvertierung ~4,5 min (02:54:13 → 02:58:40). Artefakt
+`Qwen2.5-1.5B-Instruct_W8A8_RK3576.rkllm`, 2.051.409.748 Bytes,
+SHA-256 `683cc3006158e3d6a6a9e325f696dc99dd2e8d0c34c87cdfec946abfe4f719d2`
+(manifest-verifiziert; gleiche Größe wie der Vorlauf — gleiches
+Quantisierungsschema, andere Kalibrierskalen). Sie ersetzt in
+`idun-one-l1/out/` das Artefakt von Run 50714977962 (`b2f7ab82…`) für
+Produktionszwecke. Die Pipeline-Beispiel-Ausfuhrung bleibt als Größen-/Toolchain-Beweis dokumentiert.
 
 **Grenzen:** Die Samples sind handgestrichen, nicht maschinell generiert —
 Fehlklassifikationen (z. B. CLOUD/LOKAL) waren beim Review nicht beabsichtigt

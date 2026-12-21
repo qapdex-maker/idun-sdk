@@ -22,6 +22,11 @@ Geklont: 2026-08-27, aktualisiert bis 2026-12-21. Quelle der Wahrheit = GitHub, 
   war ein Skriptfehler bei der Dateiauswahl, kein Konvertierungsfehler).
   Qualitätseinstufung bleibt offen (Pipeline-Beispiel-Kalibrierdaten;
   Re-Quantisierung nach Produktionsdatensatz = nächster Schritt).
+- **Re-Quantisierung 1,5B mit Produktionsdatensatz**: Run 50717208188
+  (success), Konvertierung ~4,5 min. Artefakt überschreibt das aus
+  50714977962 in `idun-one-l1/out/`: SHA-256 `683cc300…f719d2`,
+  2.051.409.748 Bytes, manifest-verifiziert. Produktionsstand; Qualitäts-
+  evaluation weiter offen (Gerät/HER-4).
 - **Kalibrierdatensatz**: Anforderungen/Stand dokumentiert in
   `docs/idun-one/CALIBRATION_DATASET.md`; ROADMAP Item 5 + L1-Checkliste
   ergänzt. Die 4 Repo-Beispiele (`data/quant/data_quant_lfm25.json`) sind

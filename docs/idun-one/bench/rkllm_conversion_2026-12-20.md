@@ -159,6 +159,27 @@ die 4 Pipeline-Beispiele, keine domänenspezifischen 10–20 Prompts (s.
 `CALIBRATION_DATASET.md`, ROADMAP Item 5). Re-Quantisierung mit dem
 Produktionsdatensatz ist der nächste Schritt.
 
+## Re-Quantisierung: 1,5B mit Produktionsdatensatz (2026-12-21)
+
+Run 50717208188 (success), gleicher Workflow, `dataset` =
+`data/quant/data_quant_qwen25_1.5b.json` (12 Samples), sonst wie der
+Vierter Lauf: W8A8/normal, RK3576, 2 Kerne, optimization_level 0,
+max_context 2048, load float32.
+
+| Feld | Wert |
+|---|---|
+| Ausgabe | `Qwen2.5-1.5B-Instruct_W8A8_RK3576.rkllm`, **2.051.409.748 Bytes** |
+| SHA-256 | `683cc3006158e3d6a6a9e325f696dc99dd2e8d0c34c87cdfec946abfe4f719d2` (manifest-verifiziert) |
+| Laufzeit | ~4,5 min (02:54:13 → 02:58:40) — schneller als der Vorlauf (andere Kalibrierstichproben) |
+| Host | GitHub Actions `ubuntu-latest`, 16 GB RAM |
+
+Die Größe ist identisch zum Vorlauf (gleiches Quantisierungsschema), die
+SHA-256 weicht ab — die Kalibrierdaten ändern die Gewichte/Skalen. Dieses
+Artefakt ist der Produktionsstand (ersetzt das Vorlauf-Artefakt in
+`idun-one-l1/out/`); der Vorlauf bleibt als Größen-/Toolchain-Beweis
+erhalten. **Qualität weiterhin nicht gemessen** (Gerät/HER-4) — der Datensatz
+ist jetzt produktionsnah, die Evaluation folgt im Benchmark.
+
 ## Offen / Grenzen
 
 - NPU-Inferenz + Sige5-Messung (Hardware, HER-4).
