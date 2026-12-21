@@ -31,6 +31,10 @@ Geklont: 2026-08-27, aktualisiert bis 2026-12-21. Quelle der Wahrheit = GitHub, 
   Artefakt SHA-256 `0e354343…a5a5c`, 2.051.409.748 Bytes, manifest-verifiziert;
   auf `Qapdex/idun-one-rkllm-models` (HF) veroeffentlicht (LFS-OID == SHA,
   README englisch/YAML). ersetzt die 12-Sample-Version online.
+- **B) Generierungs-Workflow** (`scripts/generate_calibration_drafts.py`):
+  Drafts via HF Inference Providers, Template-Rendering verifiziert
+  (byte-identisch). API-Aufruf derzeit 403 (keine Inference-Berechtigung/
+  Credits für Qapdex) — nach Berechtigung/Credits nutzbar.
 - **HF-Upload** (21.12.): `Qapdex/idun-one-rkllm-models` (public) —
   `.rkllm` (2.051.409.748 B), Manifest, README (Lizenzen, „kein HF-modell
   ladebar"). Verifiziert: LFS-OID == SHA-256, Größe identisch (Tree-API).

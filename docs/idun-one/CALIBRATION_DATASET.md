@@ -92,6 +92,39 @@ und sollten gegen die echte Produktions-Verteilung geprüft werden, bevor
 der Datensatz als verbindlich gilt. Umfang 12 ist der untere Rand der
 10–20-Anforderung; für finale Re-Quantisierung 15–20 empfohlen.
 
+## B) Automatische Drafts: Generierungs-Workflow (Skript)
+
+`scripts/generate_calibration_drafts.py` (idun-sdk): generiert Drafts über die
+HF Inference Providers (`router.huggingface.co/v1`) mit einem starken
+Draft-Modell, rendert die Prompts mit dem Chat-Template des Zielmodells
+(verifiziert: Rendering für Qwen2.5-1.5B ist byte-identisch mit dem
+bestehenden Dataset) und schreibt Drafts bzw. merged mit `--merge`.
+
+Ablauf: Drafts generieren -> Review (Summary/JSON) -> Merge ->
+Commit/Push -> Re-Quant-Lauf (Workflow). Das Skript committet und pusht
+nicht selbst.
+
+Aufruf:
+```
+python scripts/generate_calibration_drafts.py \
+  --model Qwen/Qwen2.5-1.5B-Instruct \
+  --draft-model Qwen/Qwen2.5-72B-Instruct \
+  --count 8 --output /tmp/drafts.json
+# Review, dann mergen:
+python scripts/generate_calibration_drafts.py ... --merge \
+  data/quant/data_quant_qwen25_1.5b.json
+```
+
+**Status 2026-12-21:** Template-Rendering verifiziert (byte-identisch).
+Der API-Aufruf ist derzeit blockiert: `403 Insufficient permissions to call
+Inference Providers on behalf of user Qapdex` (Free-Tier ohne
+Inference-Credits/Berechtigung). Nach Berechtigung/Credits (oder passendem
+Token) funktionsfähig; dann Drafts generieren, reviewen, mergen, Re-Quant
+triggern.
+
+Caveats: `--system` muss zum Produktionsbetrieb passen; Drafts brauchen
+Review; Sprache/Domäne per `--lang`/`--domain`; Klassen über `--classes`.
+
 ## Einordnung / Grenzen
 
 - Kalibrierdaten ändern **nicht** die Toolchain-Aussagen (Architektur-
