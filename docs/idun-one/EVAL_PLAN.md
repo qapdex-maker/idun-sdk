@@ -45,6 +45,23 @@ ausgeführt; dieser Plan ist die Vorbereitung.
 4. Ergebnisse: JSON + Markdown in `docs/idun-one/bench/`, Fehler-Review
    danach; ggf. Nachbesserung (Prompt/System/Datensatz) und erneuter Lauf.
 
+## CPU-Baseline (21.12)
+
+Gelaufen: `qwen15.gguf` (Q4_K_M, ~986 MB) via llama-server (generischer
+Build, `GGML_NATIVE=OFF` — der native Build bricht mit SIGILL ab), Harness-
+Default-System-Prompt, temp 0, 32 Fälle. Ergebnis: `bench/eval_cpu_2026-12-21.{json,md}`.
+
+- **21/28** beantwortete Fälle korrekt (0,75); 4 manual/Review.
+- Fehlgeschlagen: tri-09 (12+12 → CLOUD), tri-13 (EN Shopping-List → CLOUD),
+  tri-14 (Wechselkurs → LOKAL), tri-17 (Wetter → LOKAL), tri-21 (NIS2 → LOKAL),
+  fmt-04/fmt-05 (JSON in ````json`-Fences, strenges Regex scheitert).
+- Review: edge-01 (Kreditkarte: Modell antwortet zustimmend), edge-02/03/04
+  (Mehrdeutig/Mars/Paracetamol — Antworten prüfen; Paracetamol-Liniengehalt
+  ist sicherheitsrelevant).
+- Latenz p50 0,65 s / p95 11,1 s (lange Edge-Antworten), ~7,4 tok/s.
+- Hinweis: Q4_K_M/CPU, nicht das finale NPU-Artefakt; die Format-Fails zeigen
+  enge Formatstrenge als Schwachstelle des kleinen Modells.
+
 ## Akzeptanz (Vorschlag, anpassbar)
 
 - Triage-Trefferquote ≥ 90 % auf dem gehaltenen Set (pragmatisch, nicht

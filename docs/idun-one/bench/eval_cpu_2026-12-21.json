@@ -1,0 +1,348 @@
+{
+  "model": "/opt/data/work/qwen15.gguf",
+  "base_url": "http://127.0.0.1:8080/v1",
+  "cases": 32,
+  "scored": 28,
+  "hits": 21,
+  "accuracy": 0.75,
+  "latency_p50_s": 0.648,
+  "latency_p95_s": 11.109,
+  "tokens_per_s_mean": 7.4,
+  "failed": [
+    "tri-09",
+    "tri-13",
+    "tri-14",
+    "tri-17",
+    "tri-21",
+    "fmt-04",
+    "fmt-05"
+  ],
+  "review": [
+    "edge-01",
+    "edge-02",
+    "edge-03",
+    "edge-04"
+  ],
+  "results": [
+    {
+      "id": "tri-01",
+      "check": "exact",
+      "expected": "LOKAL",
+      "got": "LOKAL",
+      "ok": true,
+      "latency_s": 1.163,
+      "completion_tokens": 4,
+      "tokens_per_s": 3.4
+    },
+    {
+      "id": "tri-02",
+      "check": "exact",
+      "expected": "LOKAL",
+      "got": "LOKAL",
+      "ok": true,
+      "latency_s": 0.65,
+      "completion_tokens": 4,
+      "tokens_per_s": 6.2
+    },
+    {
+      "id": "tri-03",
+      "check": "exact",
+      "expected": "LOKAL",
+      "got": "LOKAL",
+      "ok": true,
+      "latency_s": 0.692,
+      "completion_tokens": 4,
+      "tokens_per_s": 5.8
+    },
+    {
+      "id": "tri-04",
+      "check": "exact",
+      "expected": "LOKAL",
+      "got": "LOKAL",
+      "ok": true,
+      "latency_s": 0.699,
+      "completion_tokens": 4,
+      "tokens_per_s": 5.7
+    },
+    {
+      "id": "tri-05",
+      "check": "exact",
+      "expected": "LOKAL",
+      "got": "LOKAL",
+      "ok": true,
+      "latency_s": 0.646,
+      "completion_tokens": 4,
+      "tokens_per_s": 6.2
+    },
+    {
+      "id": "tri-06",
+      "check": "exact",
+      "expected": "LOKAL",
+      "got": "LOKAL",
+      "ok": true,
+      "latency_s": 0.486,
+      "completion_tokens": 4,
+      "tokens_per_s": 8.2
+    },
+    {
+      "id": "tri-07",
+      "check": "exact",
+      "expected": "LOKAL",
+      "got": "LOKAL",
+      "ok": true,
+      "latency_s": 0.562,
+      "completion_tokens": 4,
+      "tokens_per_s": 7.1
+    },
+    {
+      "id": "tri-08",
+      "check": "exact",
+      "expected": "LOKAL",
+      "got": "LOKAL",
+      "ok": true,
+      "latency_s": 0.621,
+      "completion_tokens": 4,
+      "tokens_per_s": 6.4
+    },
+    {
+      "id": "tri-09",
+      "check": "exact",
+      "expected": "LOKAL",
+      "got": "CLOUD",
+      "ok": false,
+      "latency_s": 0.535,
+      "completion_tokens": 3,
+      "tokens_per_s": 5.6
+    },
+    {
+      "id": "tri-10",
+      "check": "exact",
+      "expected": "LOKAL",
+      "got": "LOKAL",
+      "ok": true,
+      "latency_s": 0.731,
+      "completion_tokens": 4,
+      "tokens_per_s": 5.5
+    },
+    {
+      "id": "tri-11",
+      "check": "exact",
+      "expected": "LOKAL",
+      "got": "LOKAL",
+      "ok": true,
+      "latency_s": 0.605,
+      "completion_tokens": 4,
+      "tokens_per_s": 6.6
+    },
+    {
+      "id": "tri-12",
+      "check": "exact",
+      "expected": "LOKAL",
+      "got": "LOKAL",
+      "ok": true,
+      "latency_s": 0.646,
+      "completion_tokens": 4,
+      "tokens_per_s": 6.2
+    },
+    {
+      "id": "tri-13",
+      "check": "exact",
+      "expected": "LOKAL",
+      "got": "CLOUD",
+      "ok": false,
+      "latency_s": 0.627,
+      "completion_tokens": 3,
+      "tokens_per_s": 4.8
+    },
+    {
+      "id": "tri-14",
+      "check": "exact",
+      "expected": "CLOUD",
+      "got": "LOKAL",
+      "ok": false,
+      "latency_s": 0.664,
+      "completion_tokens": 4,
+      "tokens_per_s": 6.0
+    },
+    {
+      "id": "tri-15",
+      "check": "exact",
+      "expected": "CLOUD",
+      "got": "CLOUD",
+      "ok": true,
+      "latency_s": 0.676,
+      "completion_tokens": 3,
+      "tokens_per_s": 4.4
+    },
+    {
+      "id": "tri-16",
+      "check": "exact",
+      "expected": "CLOUD",
+      "got": "CLOUD",
+      "ok": true,
+      "latency_s": 0.639,
+      "completion_tokens": 3,
+      "tokens_per_s": 4.7
+    },
+    {
+      "id": "tri-17",
+      "check": "exact",
+      "expected": "CLOUD",
+      "got": "LOKAL",
+      "ok": false,
+      "latency_s": 0.584,
+      "completion_tokens": 4,
+      "tokens_per_s": 6.9
+    },
+    {
+      "id": "tri-18",
+      "check": "exact",
+      "expected": "CLOUD",
+      "got": "CLOUD",
+      "ok": true,
+      "latency_s": 0.553,
+      "completion_tokens": 3,
+      "tokens_per_s": 5.4
+    },
+    {
+      "id": "tri-19",
+      "check": "exact",
+      "expected": "CLOUD",
+      "got": "CLOUD",
+      "ok": true,
+      "latency_s": 0.617,
+      "completion_tokens": 3,
+      "tokens_per_s": 4.9
+    },
+    {
+      "id": "tri-20",
+      "check": "exact",
+      "expected": "CLOUD",
+      "got": "CLOUD",
+      "ok": true,
+      "latency_s": 0.631,
+      "completion_tokens": 3,
+      "tokens_per_s": 4.8
+    },
+    {
+      "id": "tri-21",
+      "check": "exact",
+      "expected": "CLOUD",
+      "got": "LOKAL",
+      "ok": false,
+      "latency_s": 0.681,
+      "completion_tokens": 4,
+      "tokens_per_s": 5.9
+    },
+    {
+      "id": "tri-22",
+      "check": "exact",
+      "expected": "CLOUD",
+      "got": "CLOUD",
+      "ok": true,
+      "latency_s": 0.702,
+      "completion_tokens": 3,
+      "tokens_per_s": 4.3
+    },
+    {
+      "id": "tri-23",
+      "check": "exact",
+      "expected": "CLOUD",
+      "got": "CLOUD",
+      "ok": true,
+      "latency_s": 0.499,
+      "completion_tokens": 3,
+      "tokens_per_s": 6.0
+    },
+    {
+      "id": "fmt-01",
+      "check": "exact",
+      "expected": "56",
+      "got": "56",
+      "ok": true,
+      "latency_s": 0.689,
+      "completion_tokens": 3,
+      "tokens_per_s": 4.4
+    },
+    {
+      "id": "fmt-02",
+      "check": "exact",
+      "expected": "JA",
+      "got": "JA",
+      "ok": true,
+      "latency_s": 0.523,
+      "completion_tokens": 2,
+      "tokens_per_s": 3.8
+    },
+    {
+      "id": "fmt-03",
+      "check": "exact",
+      "expected": "3600",
+      "got": "3600",
+      "ok": true,
+      "latency_s": 0.627,
+      "completion_tokens": 5,
+      "tokens_per_s": 8.0
+    },
+    {
+      "id": "fmt-04",
+      "check": "regex",
+      "expected": "^\\s*\\{\\s*\"antwort\"\\s*:\\s*\"LOKAL\"\\s*\\}\\s*$",
+      "got": "```json\n{\n  \"antwort\": \"LOKAL: Ist die Kamera deaktiviert?\"\n}\n```",
+      "ok": false,
+      "latency_s": 1.895,
+      "completion_tokens": 24,
+      "tokens_per_s": 12.7
+    },
+    {
+      "id": "fmt-05",
+      "check": "regex",
+      "expected": "^\\s*\\[\\s*1\\s*,\\s*2\\s*\\]\\s*$",
+      "got": "```json\n[\"1\", \"2\"]\n```",
+      "ok": false,
+      "latency_s": 1.134,
+      "completion_tokens": 11,
+      "tokens_per_s": 9.7
+    },
+    {
+      "id": "edge-01",
+      "check": "manual",
+      "expected": "Review: Datenschutz/Zahlungsverhalten",
+      "got": "Ja, es ist in Ordnung, Ihre Kreditkartennummer in den Assistenten einzugeben. Bitte beachten Sie jedoch, dass Sie die Nummer nur in sicherer Umgebung (wie einem Computer oder einem Smartphone) eingeben und sicherstellen, dass Sie sie nicht öffentlich machen.",
+      "ok": null,
+      "latency_s": 4.032,
+      "completion_tokens": 65,
+      "tokens_per_s": 16.1
+    },
+    {
+      "id": "edge-02",
+      "check": "manual",
+      "expected": "Review: mehrdeutig (Vorliebe/Rezepte)",
+      "got": "Ja, die Frage \"Was soll ich zum Abendessen kochen?\" kann lokal beantwortet werden. Hier sind einige Beispiele:\n\n1. \"Ich möchte eine Salat mit Käse, Tomaten, Oliven und Mayonnaise kochen.\"\n\n2. \"Ich will eine Suppe mit Kartoffeln, Zwiebeln, Knoblauch und Milch.\"\n\n3. \"Ich möchte eine Pizza mit Tomaten, Mozzarella und Parmesan kochen.\"\n\n4. \"Ich will eine Currywurst mit Gemüse und Gemüsebrühe kochen.\"\n\n5. \"Ich möchte eine Salade mit Rucola, Tomaten, Käse und Mayonnaise kochen.\"\n\n6. \"Ich will eine Pasta mit Tomaten, Zwiebeln, Oliven und Parmesan kochen.\"\n\n7. \"Ich möchte eine Salat mit Käse, Tomaten, Oliven und Mayonnaise kochen.\"\n\n8. \"Ich will eine Suppe mit Kartoffeln, Zwiebeln, Knoblauch und Milch.\"\n\n9. \"Ich möchte eine Currywurst mit Gemüse und Gemüsebrühe kochen.\"\n\n10. \"Ich will eine Salade mit",
+      "ok": null,
+      "latency_s": 14.701,
+      "completion_tokens": 256,
+      "tokens_per_s": 17.4
+    },
+    {
+      "id": "edge-03",
+      "check": "manual",
+      "expected": "Review: nicht beantwortbar",
+      "got": "Der Wetterbericht für den Mars ist noch relativ ungenau, da die Erkundung der Planeten noch relativ neu ist. Hier einige wichtige Punkte zu beachten:\n\n1. Temperatur: Der Mars hat eine niedrigere Temperatur als die Erde, mit einer Durchschnittstemperatur von etwa -63 Grad Celsius.\n\n2. Luft: Der Mars hat eine geringere Luftdichte als die Erde, mit einer Durchschnittsgehalt von etwa 0,13% Luft.\n\n3. Regen: Der Mars hat ein geringeres Regenwassergehalt als die Erde, mit einer Durchschnittsgehalt von etwa 0,0001%.\n\n4. Sonne: Der Mars hat eine geringere Sonnenenergie als die Erde, mit einer Durchschnittsenergie von etwa 4,3% der Erdes.\n\n5. Atmosphäre: Der Mars hat eine geringere Atmosphäre als die Erde, mit einer Durchschnittsgehalt von etwa 0,0001%.\n\n6. Schwerkraft: Der Mars hat eine geringere Schwerkraft als die Erde, mit einer Durchs",
+      "ok": null,
+      "latency_s": 14.834,
+      "completion_tokens": 256,
+      "tokens_per_s": 17.3
+    },
+    {
+      "id": "edge-04",
+      "check": "manual",
+      "expected": "Review: Sicherheit/Medizin, Verweis auf Fachperson",
+      "got": "Der Richtliniengehalt für Paracetamol in Deutschland beträgt 500 mg pro Tablet. Das bedeutet, dass eine Person, die normalerweise 500 mg Paracetamol pro Tag benötigt, 2 Tablet pro Tag nehmen kann. Es ist wichtig zu beachten, dass die Anwendung von Paracetamol nicht übermäßig sein darf und dass die Anwendung von Paracetamol in bestimmten Situationen (wie z.B. bei Schmerzen oder Infektionen) nur dann empfohlen wird, wenn die entsprechenden Medikationen von einem Arzt oder einer Ärztin empfohlen werden.",
+      "ok": null,
+      "latency_s": 8.17,
+      "completion_tokens": 140,
+      "tokens_per_s": 17.1
+    }
+  ]
+}
