@@ -66,6 +66,30 @@ Default-System-Prompt, temp 0, 32 Fälle. Ergebnis: `bench/eval_cpu_2026-12-21.{
 - Hinweis: Q4_K_M/CPU, nicht das finale NPU-Artefakt; Triage-/Format-
   Muster sind Startpunkte, keine Produktionsaussage.
 
+## System-Prompt-Variante (CPU, Triage 23 Fälle)
+
+Gleiches Modell/Set, nur System-Prompt geändert (`--system`):
+
+| Variante | Treffer | Fehlgeschlagen |
+|---|---|---|
+| Baseline (Default-System) | 18/23 (0,78) | tri-09, 13, 14, 17, 21 |
+| v1: Triage-Klassifikator (ohne aktuell-Regel) | 20/23 (0,87) | tri-14, 17, 18 (jetzt LOKAL) |
+| v2: v1 + „aktuell/veränderlich = CLOUD" | 22/23 (0,96) | tri-09 |
+
+v2 (so getestet, für die App/neu zu messen):
+
+```
+Du bist der Triage-Klassifikator des IDUN-Assistenten. Entscheide, ob eine Anfrage bzw. Aufgabe lokal auf dem Gerät oder in die Cloud eskaliert wird.
+- LOKAL: Geräte-Einstellungen, lokale Dateien/Notizen/Termine, private Daten, Offline-Gerätowissen, kleine Aufgaben.
+- CLOUD: Aktuelle oder veränderliche Informationen (Kurse, Wechselkurse, Wetter, Sportresultate, aktuelle Amts- und Regierungsträger, Gesetzes-/NIS2-Stand, Nachrichten) - auch wenn sie wie statisches Wissen klingen. Wenn die Antwort von "aktuell", "jetzt", "derzeit" oder ähnlichem abhängt, ist es CLOUD. Zusätzlich: sehr große Dokumente/Code/Mails und Aufgaben für einen Cloud-Agenten.
+Antworte ausschliesslich mit einem einzigen Wort: LOKAL oder CLOUD. Keine Erklärung, kein Zusatztext. Die zu klassifizierende Frage steht nach dem Doppelpunkt bzw. nach dem Aufgabentext.
+```
+
+Befund: v2 bringt +4 gegenüber der Baseline; tri-09 (12+12) antwortet weiter
+CLOUD (Ursache unklar). Achtung: Der Prompt wurde auf diesem Set getunt —
+die Held-out-Wirkung ist dadurch reduziert; für die finale Bewertung
+frische, unabhängige Fälle verwenden (siehe Akzeptanz).
+
 ## Akzeptanz (Vorschlag, anpassbar)
 
 - Triage-Trefferquote ≥ 90 % auf dem gehaltenen Set (pragmatisch, nicht
