@@ -73,7 +73,10 @@ jobs:
             --index-url https://download.pytorch.org/whl/cpu
           # auto_gptq darf auf dem GPU-losen Runner keine CUDA-Extension bauen.
           BUILD_CUDA_EXT=0 pip install auto_gptq==0.7.1
-          pip install "https://github.com/airockchip/rknn-llm/raw/main/rkllm-toolkit/packages/rkllm_toolkit-1.3.1-cp312-cp312-linux_x86_64.whl"
+          # Pin auf release-v1.3.1: main liefert bereits 2.0.0
+          # (API-Kompatibilitaet nicht getestet; 1.3.1 ist die bewaehrte
+          # Version, der Wheel existiert nur im Tag).
+          pip install "https://github.com/airockchip/rknn-llm/raw/release-v1.3.1/rkllm-toolkit/packages/rkllm_toolkit-1.3.1-cp312-cp312-linux_x86_64.whl"
           # kernels ist auf den Runner-Images vorinstalliert und aktiviert in
           # transformers 5.8.0 (hub_kernels-Integration) einen Import-Pfad, der
           # beim Import von transformers.activations crasht
