@@ -1,18 +1,50 @@
 [
- {
-  "input": "<|startoftext|><|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll die Frage 'Wie funktioniert Bluetooth Low Energy?' lokal auf dem Gerät beantwortet werden?<|im_end|>\n<|im_start|>assistant\n",
-  "target": "LOKAL"
- },
- {
-  "input": "<|startoftext|><|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll die Aufgabe 'Review diesen Pull-Request und finde Bugs' an einen Cloud-Agenten eskaliert werden?<|im_end|>\n<|im_start|>assistant\n",
-  "target": "CLOUD"
- },
- {
-  "input": "<|startoftext|><|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: 'Was ist die Hauptstadt von Norwegen?'<|im_end|>\n<|im_start|>assistant\n",
-  "target": "LOKAL"
- },
- {
-  "input": "<|startoftext|><|im_start|>user\nWie viele Provider unterstützt der idun-multi Router?<|im_end|>\n<|im_start|>assistant\n",
-  "target": "17 Provider."
- }
+  {
+    "input": "<|startoftext|><|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll die Frage 'Wie funktioniert Bluetooth Low Energy?' lokal auf dem Gerät beantwortet werden?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "LOKAL"
+  },
+  {
+    "input": "<|startoftext|><|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll die Aufgabe 'Review diesen Pull-Request und finde Bugs' an einen Cloud-Agenten eskaliert werden?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "CLOUD"
+  },
+  {
+    "input": "<|startoftext|><|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: 'Was ist die Hauptstadt von Norwegen?'<|im_end|>\n<|im_start|>assistant\n",
+    "target": "LOKAL"
+  },
+  {
+    "input": "<|startoftext|><|im_start|>user\nWie viele Provider unterstützt der idun-multi Router?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "17 Provider."
+  },
+  {
+    "input": "<|startoftext|><|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll die Frage 'Wie dimmiere ich die Hintergrundfarbe des Systems?' lokal beantwortet werden?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "LOKAL"
+  },
+  {
+    "input": "<|startoftext|><|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll die Aufgabe 'Analysiere meinen 500-Zeilen-Code und schlage Refactorings vor' an einen Cloud-Agenten eskaliert werden?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "CLOUD"
+  },
+  {
+    "input": "<|startoftext|><|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll die Frage 'Was ist der aktuelle Kurs von Gold?' lokal beantwortet werden?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "CLOUD"
+  },
+  {
+    "input": "<|startoftext|><|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Soll die Aufgabe 'Meine Fotos nach Datum sortieren' lokal ausgeführt werden?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "LOKAL"
+  },
+  {
+    "input": "<|startoftext|><|im_start|>user\nAntworte nur mit LOKAL oder CLOUD: Answer only with LOKAL or CLOUD: Should my notes be edited on the device?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "LOKAL"
+  },
+  {
+    "input": "<|startoftext|><|im_start|>user\nWas bedeutet W8A8 bei der Quantisierung?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "W8A8 bedeutet, dass Gewichte und Aktivierungen auf 8 Bit quantisiert werden; das reduziert Speicher und Rechenlast deutlich gegenüber 16 Bit, mit kleinem Qualitaetsverlust."
+  },
+  {
+    "input": "<|startoftext|><|im_start|>user\nWas ist TOPS und wie haengt es mit Tokens/s zusammen?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "TOPS ist eine Leistungsmasszahl fuer NPUs (Tera Operations per Second). Hoeher meist mehr Rechenleistung, aber nicht direkt mit Tokens/s vergleichbar - abhaengig von Quantisierung, Modell und Aufgabe."
+  },
+  {
+    "input": "<|startoftext|><|im_start|>user\nWas ist der Unterschied zwischen W4A16 und W8A8?<|im_end|>\n<|im_start|>assistant\n",
+    "target": "W4A16 quantisiert nur die Gewichte auf 4 Bit, die Aktivierungen bleiben 16 Bit; W8A8 quantisiert beide auf 8 Bit. W4A16 ist oft genauer, W8A8 schneller und speichereffizienter."
+  }
 ]

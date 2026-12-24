@@ -45,11 +45,11 @@ ausgeführt; dieser Plan ist die Vorbereitung.
 4. Ergebnisse: JSON + Markdown in `docs/idun-one/bench/`, Fehler-Review
    danach; ggf. Nachbesserung (Prompt/System/Datensatz) und erneuter Lauf.
 
-## CPU-Baseline (21.12)
+## CPU-Baseline (24.12)
 
 Gelaufen: `qwen15.gguf` (Q4_K_M, ~986 MB) via llama-server (generischer
 Build, `GGML_NATIVE=OFF` — der native Build bricht mit SIGILL ab), Harness-
-Default-System-Prompt, temp 0, 32 Fälle. Ergebnis: `bench/eval_cpu_2026-12-21.{json,md}`.
+Default-System-Prompt, temp 0, 32 Fälle. Ergebnis: `bench/eval_cpu_2026-12-24.{json,md}`.
 
 - **22/31** beantwortete Fälle korrekt (0,71); streng == lenient
   (kein Fence-Effekt — die Format-Fails sind Inhalts-/Formatfehler, nicht

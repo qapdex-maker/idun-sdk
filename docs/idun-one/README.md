@@ -55,6 +55,11 @@ Vorbereitung für lokale 1–4B-Inferenz auf RK3576/Sige5: HF-Modell →
 - `docs/idun-one/bench/eval_set.json` — gehaltener Eval-Set (32 Fälle:
   23 Triage, 5 Format, 4 Edge/Review), keine Duplikate mit dem
   Kalibrierdatensatz.
+- `docs/idun-one/bench/eval_holdout_fresh.json` — Fresh-Holdout (10),
+  v2-Prompt 10/10; Baseline 7/10.
+- `docs/idun-one/bench/system_prompt_v2.txt` — v2-Prompt (getestet).
+- `docs/idun-one/SIGE5_RUNBOOK.md` — Akzeptanz-/Mess-Runbook fuer den
+  Sige5-Lauf (inkl. Messprotokoll/Stolperfallen).
 - `tests/test_rkllm_convert.py` — Tests mit fake RKLLM-Toolkit.
 - `docs/idun-one/bench/run_cpu_bench.sh` — drei llama.cpp-Läufe und Tokens/s-Ausgabe.
 - `docs/idun-one/bench/cpu_fallback.md` — x86-Messung, Reproduktion, Sige5-Plan.

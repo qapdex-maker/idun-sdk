@@ -129,6 +129,23 @@ triggern.
 Caveats: `--system` muss zum Produktionsbetrieb passen; Drafts brauchen
 Review; Sprache/Domäne per `--lang`/`--domain`; Klassen über `--classes`.
 
+## LFM2.5-350M (Zweitmodell) — Datensatz + CI-Re-Quant
+
+Datensatz `data/quant/data_quant_lfm25.json`: 12 Samples (4 bestehend +
+8 neu), LFM-Chat-Format
+`<|startoftext|><|im_start|>user\n…<|im_end|>\n<|im_start|>assistant\n`.
+Hinweis: LFM2.5-350M nutzt das Jinja-Tag `{% generation %}` (nicht im
+stdlib-Jinja2 verfügbar) — daher das bewährte Format der vorhandenen
+Samples statt Template-Rendering.
+
+Aktueller Build: Run 50714215116 (W8A8/normal, RK3576, 350M),
+508.278.644 B, SHA `2ef3cd82…db21287cc67`, manifest-verifiziert (mit den
+dann 4 Samples).
+
+CI-Re-Quant mit 12 Samples vorbereitet (nicht gestartet): Dispatch
+`LiquidAI/LFM2.5-350M`, Kontext 2048, Dataset `data_quant_lfm25.json`.
+Nach Freigabe starten; neuen SHA/Größe danach dokumentieren.
+
 ## Einordnung / Grenzen
 
 - Kalibrierdaten ändern **nicht** die Toolchain-Aussagen (Architektur-

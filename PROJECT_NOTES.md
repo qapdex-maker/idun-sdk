@@ -45,6 +45,12 @@ Geklont: 2026-08-27, aktualisiert bis 2026-12-21. Quelle der Wahrheit = GitHub, 
   5 Format, 4 Edge/Review), gehalten und duplikatfrei gegen den
   Kalibrierdatensatz geprüft; Harness-Scoring exact/contains/regex/manual
   (manual → Review, nicht in der Quote).
+- **LFM2.5-350M** (`data/quant/data_quant_lfm25.json`): 12 Samples (4 + 8
+  neu), LFM-Format (Template mit `{% generation %}` nicht stdlib-Jinja2-
+  fähig → bewährtes Format). CI-Re-Quant vorbereitet, noch nicht gestartet;
+  aktueller Build Run 50714215116, SHA `2ef3cd82…db21287cc67`.
+- **Fresh-Holdout** (`bench/eval_holdout_fresh.json`, 10 Fälle): Baseline
+  7/10, v2-Prompt 10/10 (CPU/Q4-KBaseline).
 - **HF-Upload** (21.12.): `Qapdex/idun-one-rkllm-models` (public) —
   `.rkllm` (2.051.409.748 B), Manifest, README (Lizenzen, „kein HF-modell
   ladebar"). Verifiziert: LFS-OID == SHA-256, Größe identisch (Tree-API).
