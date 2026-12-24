@@ -138,13 +138,16 @@ Hinweis: LFM2.5-350M nutzt das Jinja-Tag `{% generation %}` (nicht im
 stdlib-Jinja2 verfügbar) — daher das bewährte Format der vorhandenen
 Samples statt Template-Rendering.
 
-Aktueller Build: Run 50714215116 (W8A8/normal, RK3576, 350M),
-508.278.644 B, SHA `2ef3cd82…db21287cc67`, manifest-verifiziert (mit den
-dann 4 Samples).
+Aktueller Build: Run 51494130576 (W8A8/normal, RK3576, 350M, Kontext
+2048, Dataset 12 Samples), 508.278.644 B, SHA
+`3178b992b495f1217b4e26512689279a9cfae251bcda88f43bd81c077d2f7eb3`,
+manifest-verifiziert (Manifest im Artifact). Vorheriger Build: Run
+50714215116 (4 Samples), SHA `2ef3cd82…db21287cc67`.
 
-CI-Re-Quant mit 12 Samples vorbereitet (nicht gestartet): Dispatch
-`LiquidAI/LFM2.5-350M`, Kontext 2048, Dataset `data_quant_lfm25.json`.
-Nach Freigabe starten; neuen SHA/Größe danach dokumentieren.
+CI-Fix: Der Workflow installierte rkllm-toolkit 1.3.1 von `main`, wo der
+Wheel verschoben ist (404) → Pin auf `release-v1.3.1` (Commit c0fd493).
+Der fehlgeschlagene Run 51493652780 endete bei der Installation, nicht
+bei der Konvertierung.
 
 ## Einordnung / Grenzen
 

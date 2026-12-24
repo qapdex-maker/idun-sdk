@@ -47,8 +47,10 @@ Geklont: 2026-08-27, aktualisiert bis 2026-12-21. Quelle der Wahrheit = GitHub, 
   (manual → Review, nicht in der Quote).
 - **LFM2.5-350M** (`data/quant/data_quant_lfm25.json`): 12 Samples (4 + 8
   neu), LFM-Format (Template mit `{% generation %}` nicht stdlib-Jinja2-
-  fähig → bewährtes Format). CI-Re-Quant vorbereitet, noch nicht gestartet;
-  aktueller Build Run 50714215116, SHA `2ef3cd82…db21287cc67`.
+  fähig → bewährtes Format). CI-Re-Quant gestartet (Run 51494130576,
+  Erfolg): Artefakt 508.278.644 B, SHA
+  `3178b992b495f1217b4e26512689279a9cfae251bcda88f43bd81c077d2f7eb3`.
+  Workflow-Pin auf release-v1.3.1 (main 404te).
 - **Fresh-Holdout** (`bench/eval_holdout_fresh.json`, 10 Fälle): Baseline
   7/10, v2-Prompt 10/10 (CPU/Q4-KBaseline).
 - **HF-Upload** (21.12.): `Qapdex/idun-one-rkllm-models` (public) —
