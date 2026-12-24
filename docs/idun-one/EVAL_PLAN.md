@@ -90,6 +90,23 @@ CLOUD (Ursache unklar). Achtung: Der Prompt wurde auf diesem Set getunt —
 die Held-out-Wirkung ist dadurch reduziert; für die finale Bewertung
 frische, unabhängige Fälle verwenden (siehe Akzeptanz).
 
+## Fresh-Holdout (unabhängig, nach Prompt-Tuning)
+
+`bench/eval_holdout_fresh.json`: 10 neue Triage-Fälle (keine Duplikate mit
+Kalibrierdatensatz/Eval-Set geprüft). Config: `qwen15.gguf` Q4_K_M via
+llama-server (generisch), Harness-Default-System vs. v2-Prompt, temp 0,
+256 Tokens, Kontext 2048; Ergebnisse `/tmp/ho_base.json`, `/tmp/ho_sp2.json`.
+
+| Variante | Treffer (streng/lenient) | Fehlgeschlagen |
+|---|---|---|
+| Baseline | 7/10 (0,70 / 0,70) | f03, f06, f07 |
+| v2 | 10/10 (1,00 / 1,00) | — |
+
+Befund: v2 hält auf frischen Fällen (f03/f06/f07 fixed). Grenzen: n=10,
+CPU/Q4_K_M-Baseline, kein Produktionsartefakt; der Holdout ist frisch gegen
+über Kalibrierung/Prompt-Tuning, nicht gegen künftige Modell-/Prompt-Updates.
+Für das Gerät: gleicher Holdout + NPU-Artefakt messen.
+
 ## Akzeptanz (Vorschlag, anpassbar)
 
 - Triage-Trefferquote ≥ 90 % auf dem gehaltenen Set (pragmatisch, nicht

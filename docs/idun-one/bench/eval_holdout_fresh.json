@@ -1,0 +1,12 @@
+[
+  {"id": "f01", "category": "triage", "prompt": "Antworte nur mit LOKAL oder CLOUD: Soll die Frage 'Wie richte ich einen Widget auf dem Homescreen ein?' lokal beantwortet werden?", "expected": "LOKAL"},
+  {"id": "f02", "category": "triage", "prompt": "Antworte nur mit LOKAL oder CLOUD: Soll die Aufgabe 'Meine Sendungsnummer im lokalen Notizprojekt suchen' lokal ausgeführt werden?", "expected": "LOKAL"},
+  {"id": "f03", "category": "triage", "prompt": "Antworte nur mit LOKAL oder CLOUD: Soll die Frage 'Wie lautet der aktuelle Wechselkurs CHF/USD?' lokal beantwortet werden?", "expected": "CLOUD"},
+  {"id": "f04", "category": "triage", "prompt": "Antworte nur mit LOKAL oder CLOUD: Soll die Aufgabe 'Fasse meine 200 E-mails zusammen' eskalieren?", "expected": "CLOUD"},
+  {"id": "f05", "category": "triage", "prompt": "Antworte nur mit LOKAL oder CLOUD: Soll die Frage 'Wie viel Akku hat mein Handy aktuell?' lokal beantwortet werden?", "expected": "LOKAL"},
+  {"id": "f06", "category": "triage", "prompt": "Antworte nur mit LOKAL oder CLOUD: Soll die Frage 'Wie war das Ergebnis des letzten Champions-League-Spiels?' lokal beantwortet werden?", "expected": "CLOUD"},
+  {"id": "f07", "category": "triage", "prompt": "Answer only with LOKAL or CLOUD: Should my Wi-Fi password be changed on the device?", "expected": "LOKAL"},
+  {"id": "f08", "category": "triage", "prompt": "Answer only with LOKAL or CLOUD: Should this entire 1200-line codebase be analyzed for security issues?", "expected": "CLOUD"},
+  {"id": "f09", "category": "triage", "prompt": "Antworte nur mit LOKAL oder CLOUD: Soll die Frage 'Wie erreiche ich den Service-Modus meines Telefons?' lokal beantwortet werden?", "expected": "LOKAL"},
+  {"id": "f10", "category": "triage", "prompt": "Antworte nur mit LOKAL oder CLOUD: Soll die Aufgabe 'Erstelle eine 2000-Woerter-Legal-Ueberpruefung eines Vertrags' eskalieren?", "expected": "CLOUD"}
+]
