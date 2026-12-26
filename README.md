@@ -1,3 +1,13 @@
+<p align="center">
+<table>
+<tr>
+<td>
+<img src="images/idun-sdk_mascot.png" alt="idun-sdk" width="800">
+</td>
+</tr>
+</table>
+</p>
+
 # idun-sdk
 
 [![PyPI version](https://img.shields.io/pypi/v/idun-sdk?label=PyPI&color=blueviolet)](https://pypi.org/project/idun-sdk/)
