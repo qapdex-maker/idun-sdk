@@ -14,7 +14,7 @@
 [![Python](https://img.shields.io/pypi/pyversions/idun-sdk)](https://pypi.org/project/idun-sdk/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/qapdex-maker/idun-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/qapdex-maker/idun-sdk/actions/workflows/ci.yml)
-[![Offline tests](https://img.shields.io/badge/tests-387%20offline-brightgreen.svg)](https://github.com/qapdex-maker/idun-sdk/actions)
+[![Offline tests](https://img.shields.io/badge/tests-433%20offline-brightgreen.svg)](https://github.com/qapdex-maker/idun-sdk/actions)
 [![Providers](https://img.shields.io/badge/providers-17-blue.svg)](./SUPPORT_MATRIX.md)
 [![Docs](https://img.shields.io/badge/docs-GitMCP-blue.svg)](https://gitmcp.io/qapdex-maker/idun-sdk)
 [![GitHub](https://img.shields.io/badge/source-qapdex--maker%2Fidun--sdk-black?logo=github)](https://github.com/qapdex-maker/idun-sdk)
@@ -38,7 +38,7 @@ keys.
   console), and `idun-mcp` (MCP server).
 - **Tenant-agnostic:** `~/.idun/config.toml` plus per-provider token files
   (`0600`); environment variables override the file.
-- **Offline first:** 387 offline tests (clean local run; CI matrix runs the
+- **Offline first:** 433 offline tests (clean local run; CI matrix runs the
   same suite), no network/API keys required; CI covers
   Python 3.9–3.14 and ruff 0.15.10.
 - **Portable:** stdlib-only at runtime, including Termux/Android; CI runs on
@@ -95,8 +95,8 @@ server. They are **intentionally kept separate**: `idun` is the Idun agent CLI
 - **`idun`** — the Idun agent CLI (multi-backend; Azure AI Foundry default).
   Agent completions, trajectory export, document matrix (`idun matrix`),
   prompt packs (`idun run` / `idun packs`), Hugging Face Hub operations
-  (`idun hf`), and document diff tools; Azure AI Foundry is the default
-  backend, with HF/OpenAI helpers.
+  (`idun hf`), Microsoft Graph calls (`idun graph call`), and document diff
+  tools; Azure AI Foundry is the default backend, with HF/OpenAI helpers.
   - `idun wizard` configures the **Azure Foundry client** (endpoint /
     project / agent) in `~/.idun/config.toml`.
 - **`idun-multi`** — the multi-provider LLM console. Talks to any of the 17
@@ -135,6 +135,7 @@ idun matrix  --docs DIR --questions FILE   # Doc x Question pivot (IDEA α)
 idun diff-docs --doc-a A --doc-b B --topics T  # clause-drift compare (IDEA γ)
 idun diff "A" "B"              # compare two prompt trajectories side-by-side
 idun hf whoami|status|push     # Hugging Face Hub operations
+idun graph call GET /me        # Microsoft Graph request (Semantics Console)
 idun openapi                   # print the bundled OpenAPI 3 spec for the completion API
 idun logo                      # show bundled Foundry logo paths
 idun welcome                   # ASCII banner
