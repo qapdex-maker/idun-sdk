@@ -4,6 +4,17 @@ All notable changes to the Idun SDK are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project adheres
 to semantic versioning (`MAJOR.MINOR.PATCH`).
 
+## [Unreleased]
+
+### Added: `idun graph call` CLI subcommand
+
+- `idun graph call <method> <path>` matches the Semantics Console command
+  (`idun graph call {method} {path}`) and calls
+  `https://graph.microsoft.com/<version><path>`.
+- Token order: `--token`, `GRAPH_TOKEN`, `MS_GRAPH_TOKEN`, `~/.idun/graph.token`.
+- Supports `--api-version` / `--version` (`v1.0` default, `beta`), `--data` /
+  `--body` (JSON or `@file`), repeatable `--header`, and `--raw` / `--json`.
+
 ## [1.0.35] — 2026-12-19
 
 ### Fixed: `idun --version` and dynamic vision support footer

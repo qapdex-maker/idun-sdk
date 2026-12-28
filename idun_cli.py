@@ -9,6 +9,7 @@ Usage:
   idun chat                              # live interactive session (REPL)
   idun trace "your prompt"    # print agent trajectory (azure only, with steps)
   idun token [--status|--refresh|-f]   # inspect / rotate the stored Azure token
+  idun graph call GET /me     # Microsoft Graph request (Semantics Console)
 
 Stdlib-only; each backend has its own credential file (no single secret).
 """
@@ -270,6 +271,51 @@ def cmd_hf(args):
         return 0
     UI.err("unknown hf subcommand")
     return 1
+
+
+def cmd_graph(args):
+    """`idun graph call <method> <path>` — Microsoft Graph request."""
+    from idun.graph import (
+        GraphError,
+        build_graph_url,
+        format_response_body,
+        graph_request,
+        load_request_body,
+        normalize_method,
+        parse_header_flag,
+        resolve_graph_token,
+    )
+
+    sub = getattr(args, "graph_command", None)
+    if sub != "call":
+        UI.err("unknown graph subcommand")
+        return 1
+
+    try:
+        method = normalize_method(args.method)
+        url = build_graph_url(args.path, version=args.api_version)
+        token = resolve_graph_token(getattr(args, "token", None))
+        body = load_request_body(getattr(args, "data", None))
+        extra = [parse_header_flag(h) for h in (args.header or [])]
+    except GraphError as exc:
+        UI.err(str(exc))
+        return 1
+
+    try:
+        status, payload = graph_request(
+            method, url, token, body=body, extra_headers=extra)
+    except GraphError as exc:
+        UI.err(str(exc))
+        return 1
+
+    raw = bool(getattr(args, "raw", False))
+    text = format_response_body(payload, raw=raw)
+    if text:
+        print(text)
+    if status >= 400:
+        UI.err(f"Microsoft Graph HTTP {status} for {method} {url}")
+        return 1
+    return 0
 
 
 def cmd_token(args):
@@ -547,6 +593,47 @@ def build_parser() -> argparse.ArgumentParser:
     po.add_argument("--path", action="store_true", help="print the on-disk path instead of the spec")
     po.set_defaults(func=cmd_openapi)
 
+    pg = sub.add_parser(
+        "graph",
+        help="Microsoft Graph: call an API path",
+        description=("Microsoft Graph helper matching the Semantics Console "
+                     "command `idun graph call {method} {path}`.\n\n"
+                     "  idun graph call GET /me\n"
+                     "  idun graph call GET /me/events --api-version beta\n"
+                     "  idun graph call POST /me/events --data @event.json"),
+    )
+    graphsub = pg.add_subparsers(dest="graph_command", required=True)
+    pcall = graphsub.add_parser(
+        "call",
+        help="call Microsoft Graph (GET/POST/PATCH/PUT/DELETE/HEAD)",
+        description=("Call https://graph.microsoft.com/<version><path> with a "
+                     "bearer token.\n\n"
+                     "Token order: --token, GRAPH_TOKEN, MS_GRAPH_TOKEN, "
+                     "~/.idun/graph.token.\n\n"
+                     "Examples:\n"
+                     "  idun graph call GET /me\n"
+                     "  idun graph call get me/events\n"
+                     "  idun graph call POST /me/events --data '{\"subject\":\"Hi\"}'\n"
+                     "  idun graph call GET /users/{id} --header 'ConsistencyLevel: eventual'"),
+    )
+    pcall.add_argument("method", help="HTTP method (GET, POST, PATCH, PUT, DELETE, HEAD)")
+    pcall.add_argument("path", help="Graph path (/me) or full https://graph.microsoft.com/... URL")
+    pcall.add_argument("--version", "--api-version", dest="api_version",
+                       default="v1.0",
+                       help="Graph API version: v1.0 (default) or beta")
+    pcall.add_argument("--token", default=None,
+                       help="bearer token (otherwise GRAPH_TOKEN / MS_GRAPH_TOKEN)")
+    pcall.add_argument("--data", "--body", dest="data", default=None,
+                       help="JSON body, or @file, for POST/PATCH/PUT")
+    pcall.add_argument("--header", action="append", default=[],
+                       help="extra header as 'Key: Value' (repeatable)")
+    out = pcall.add_mutually_exclusive_group()
+    out.add_argument("--raw", action="store_true",
+                     help="print the response body unchanged")
+    out.add_argument("--json", action="store_true",
+                     help="pretty-print a JSON response (default when parseable)")
+    pg.set_defaults(func=cmd_graph)
+
     return p
 
 
@@ -615,7 +702,9 @@ def cmd_wizard(_args):
 def main():
     maybe_welcome()
     args = build_parser().parse_args()
-    args.func(args)
+    rc = args.func(args)
+    if isinstance(rc, int) and rc:
+        sys.exit(rc)
 
 
 if __name__ == "__main__":
